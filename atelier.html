@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140609">
+<title>ZÉMIRA 아틀리에 — 실사 스튜디오 커스텀</title>
+<meta name="description" content="ZÉMIRA 3D 아틀리에. 베이스 3종, 1·2·3단 앞트임 줄, 시그니처 참 11종, 12개월 탄생석, 한글·영문 네임 각인을 실물 화보 위에서 바로 조합해 보세요.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Hahmlet:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   ZÉMIRA ATELIER — 실사 스튜디오 2D 레이어 합성 커스텀 뷰어
+   딥 버건디 벨벳 · 골드 헤어라인 · 아이보리
+   ============================================================ */
+:root{
+  --bg:#0c0407; --panel:#140a0e; --line:rgba(217,180,126,.22); --line-soft:rgba(217,180,126,.13);
+  --gold:#d9b47e; --gold2:#f0d6a8; --gold3:#f8ead0; --gold-deep:#a17a45;
+  --ink:#f4e9d8; --ink2:#c2a9a0; --ink3:#907b78;
+  --serif:"Bodoni Moda","Pretendard",serif;
+  --kr:"Hahmlet","Noto Serif KR",serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:
+    radial-gradient(70% 40% at 80% 0%, rgba(90,20,36,.4) 0%, rgba(12,4,7,0) 62%),
+    var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.005em}
+button{font:inherit;color:inherit}
+a{color:inherit}
+img{-webkit-user-drag:none}
+::selection{background:rgba(217,180,126,.35)}
+
+/* ---------- top bar ---------- */
+.zbar{position:sticky;top:0;z-index:40;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 16px;background:rgba(12,4,7,.9);border-bottom:1px solid var(--line-soft);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.zbar a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.zbar-logo{display:flex;align-items:baseline;gap:9px;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.3em;color:#f6e7cc;padding-left:.3em;white-space:nowrap}
+.zbar-logo small{font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.26em;color:var(--gold);transform:translateY(-1px)}
+.zbar-back{font-size:12px;font-weight:600;color:#d9c3ae;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(30,13,20,.55);white-space:nowrap}
+.zbar-back:active{transform:scale(.97)}
+
+/* ---------- layout ---------- */
+.page{max-width:1320px;margin:0 auto;padding:0 0 170px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0}
+.stage-col{padding:14px 14px 0;min-width:0}
+.stage-col-in{position:sticky;top:70px}
+
+/* ---------- stage ---------- */
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#180810;
+  border:1px solid var(--line);box-shadow:0 34px 80px -46px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.3)}
+.stage .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage .fill[hidden]{display:none}
+.piece{position:absolute;inset:0;will-change:transform}
+.piece .layer{position:absolute;display:block;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
+.piece .layer[hidden]{display:none}
+.charm-slot{position:absolute;pointer-events:none}
+.charm-slot[hidden]{display:none}
+.charm-slot img{width:100%;height:auto;display:block;pointer-events:none}
+.charm-slot.mirror img{transform:scaleX(-1)}
+.engrave{position:absolute;left:50%;top:72.5%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;
+  color:#4a4f58;font-weight:700;letter-spacing:.01em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.18);
+  opacity:.92}
+.engrave.sans{font-family:"Pretendard Variable","Pretendard",sans-serif}
+.engrave.roman{font-family:"Bodoni Moda","Hahmlet",serif;font-weight:600;letter-spacing:.04em}
+.engrave[hidden]{display:none}
+
+.stage-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 13px 26px;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(8,3,5,.56) 0%,rgba(8,3,5,0) 100%)}
+.stage-brand{font-family:var(--serif);font-weight:600;font-size:clamp(12px,1.2vw,15px);letter-spacing:.26em;color:#f8ecda;text-shadow:0 1px 14px rgba(0,0,0,.85);white-space:nowrap}
+.stage-brand span{color:var(--gold2);font-style:italic;letter-spacing:.08em;margin-left:4px}
+.mode-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid rgba(236,205,150,.62);
+  background:rgba(16,7,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:clamp(10px,1vw,11.5px);font-weight:700;letter-spacing:.04em;color:var(--gold3);white-space:nowrap}
+.mode-badge i{width:6px;height:6px;border-radius:50%;background:#e9c98f;box-shadow:0 0 8px 1px rgba(233,201,143,.85);flex:none}
+.mode-badge.photo{border-color:rgba(236,205,150,.5)}
+.stage-bot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:26px 13px 11px;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,rgba(8,3,5,0) 0%,rgba(8,3,5,.62) 100%)}
+.stage-cap{font-family:var(--serif);font-size:clamp(8.5px,.85vw,10px);letter-spacing:.26em;color:rgba(240,214,168,.88);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.stage-live{font-size:clamp(10px,1vw,12px);font-weight:650;color:#f4e6cf;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.8);text-align:right;min-height:1em}
+
+/* ---------- stage foot (photo fitting etc.) ---------- */
+.stage-foot{padding:12px 2px 0}
+.stage-note{margin:12px 2px 0;font-size:11.5px;line-height:1.65;color:var(--ink3);word-break:keep-all}
+.stage-note b{color:var(--ink2);font-weight:650}
+.photobtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;
+  border:1px solid rgba(236,205,150,.42);background:linear-gradient(180deg,rgba(76,36,48,.72),rgba(34,15,23,.78));
+  color:#f8e7cd;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .2s,background .2s,transform .12s}
+.photobtn:hover{border-color:rgba(236,205,150,.8)}
+.photobtn:active{transform:scale(.992)}
+.photobtn svg{width:17px;height:17px;flex:none}
+.photobtn[aria-expanded="true"]{border-color:rgba(236,205,150,.8);background:linear-gradient(180deg,rgba(96,46,60,.86),rgba(46,21,31,.9))}
+.photo-msg{margin:8px 2px 0;font-size:12px;line-height:1.5;color:#f0c9a0}
+.photo-msg[hidden]{display:none}
+
+.fitbar{margin-top:10px;padding:11px 14px 6px;border-radius:14px;border:1px solid rgba(217,180,126,.24);
+  background:linear-gradient(180deg,rgba(50,23,34,.72),rgba(26,11,17,.78))}
+.fitbar[hidden]{display:none}
+.fitbar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.fitbar-head span{font-size:12px;font-weight:700;color:var(--gold2);letter-spacing:-.005em}
+.fitbar-head em{font-style:normal;font-weight:500;font-size:11px;color:var(--ink3);margin-left:6px}
+.fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.fit{display:flex;flex-direction:column;min-width:0;user-select:none;-webkit-user-select:none}
+.fit-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.fit-top b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.fit input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:transparent;accent-color:#d9b47e;cursor:pointer;touch-action:pan-y}
+.fit input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(90deg,rgba(217,180,126,.65),rgba(217,180,126,.22))}
+.fit input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;
+  background:linear-gradient(180deg,#f6ddb0,#bf9058);box-shadow:0 2px 8px -2px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.5)}
+.fit input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:rgba(217,180,126,.4)}
+.fit input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:0;background:linear-gradient(180deg,#f6ddb0,#bf9058)}
+.fit-actions{display:flex;gap:8px;margin-top:6px}
+.fit-actions button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(217,180,126,.28);background:rgba(18,7,11,.5);
+  color:var(--ink2);font-size:12px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fit-actions button.primary{background:linear-gradient(180deg,rgba(96,46,60,.9),rgba(44,20,30,.92));color:#f8e7cd;border-color:rgba(236,205,150,.6)}
+.fit-actions button:active{transform:scale(.98)}
+
+/* ---------- panel ---------- */
+.panel{padding:20px 20px 24px 16px;min-width:0}
+.kicker{margin:0 0 10px;font-family:var(--serif);font-size:10.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.intro h1{margin:0;font-family:var(--kr);font-weight:400;font-size:clamp(23px,2vw,30px);line-height:1.32;letter-spacing:-.02em;color:#f8ecdb}
+.intro h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:var(--gold2);letter-spacing:0;font-size:1.08em}
+.intro p.desc{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--ink2);word-break:keep-all}
+.disc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.disc span{font-size:11px;color:#e3ccb4;border:1px solid rgba(217,180,126,.24);border-radius:999px;padding:4px 9px;background:rgba(40,18,27,.5)}
+
+.sec{margin-top:26px;min-width:0}
+.sec-head{display:flex;align-items:baseline;gap:9px;margin:0 0 10px}
+.sec-head .num{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.04em}
+.sec-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.sec-note{margin-left:auto;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-left:6px}
+.sec-note.on{color:var(--gold2)}
+.subrow{margin-top:12px}
+.subrow+.subrow{margin-top:14px}
+.subhead{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.subhead small{font-weight:500;color:var(--ink3);font-size:11.5px;letter-spacing:-.005em}
+.tierstate{margin-left:auto;flex:none;font-size:11.5px;font-weight:650;color:var(--ink3);white-space:nowrap;letter-spacing:-.01em}
+.tierstate.on{color:var(--gold2)}
+.layernote{margin:9px 2px 0;font-size:11.5px;line-height:1.55;color:var(--ink3);letter-spacing:-.005em;word-break:keep-all}
+.layernote b{color:var(--gold2);font-weight:650}
+
+/* base cards */
+.base-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.base-card{position:relative;display:flex;flex-direction:column;gap:0;padding:0;border-radius:13px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(217,180,126,.18);background:linear-gradient(180deg,rgba(48,22,32,.7),rgba(27,12,18,.76));text-align:left;
+  transition:border-color .18s,box-shadow .18s,transform .1s;-webkit-tap-highlight-color:transparent}
+.base-card:active{transform:scale(.985)}
+.base-card .bc-thumb{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#1c0a10}
+.base-card .bc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.base-card:hover .bc-thumb img{transform:scale(1.05)}
+.base-card .bc-tt{display:flex;flex-direction:column;gap:2px;padding:9px 10px 10px}
+.base-card .bc-tt b{font-size:12.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.base-card .bc-tt i{font-style:normal;font-size:10.5px;color:var(--ink3);line-height:1.3}
+.base-card .bc-tt em{font-style:normal;font-family:var(--serif);font-size:11.5px;color:var(--gold2);margin-top:4px;font-weight:500}
+.base-card[aria-pressed="true"]{border-color:rgba(236,205,150,.9);box-shadow:0 0 0 1px rgba(236,205,150,.3) inset,0 12px 26px -14px rgba(0,0,0,.85);
+  background:linear-gradient(180deg,rgba(92,46,58,.9),rgba(44,20,30,.9))}
+.base-card[aria-pressed="true"]::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#efd09c;box-shadow:0 0 10px 1px rgba(239,208,156,.9)}
+
+/* chips */
+.chips{display:grid;gap:8px;min-width:0}
+.chips.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips.grid6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.chips.row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:-2px -2px 0;
+  -webkit-overflow-scrolling:touch;max-width:100%;min-width:0;scrollbar-width:none}
+.chips.row::-webkit-scrollbar{display:none}
+.chip{position:relative;display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 11px;border-radius:13px;
+  border:1px solid rgba(217,180,126,.17);background:linear-gradient(180deg,rgba(48,22,32,.70),rgba(27,12,18,.74));
+  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .18s,background .18s,box-shadow .18s,transform .1s}
+.chip:active{transform:scale(.985)}
+.chip[aria-pressed="true"]{border-color:rgba(236,205,150,.88);
+  background:linear-gradient(180deg,rgba(92,46,58,.92),rgba(44,20,30,.92));
+  box-shadow:0 0 0 1px rgba(236,205,150,.25) inset,0 8px 20px -10px rgba(0,0,0,.8)}
+.chip[aria-pressed="true"]::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:#efd09c;box-shadow:0 0 9px 1px rgba(239,208,156,.8)}
+.chip.multi[aria-pressed="true"]::after{display:none}
+.chip.multi:not([aria-pressed="true"]) .chip-n{display:none}
+.chip-n{display:none;position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;place-items:center;
+  background:linear-gradient(180deg,#f4d8a8,#c6955d);color:#25120b;font-size:11px;font-weight:800;font-family:var(--serif);
+  box-shadow:0 2px 8px -3px rgba(0,0,0,.8)}
+.chip.multi[aria-pressed="true"] .chip-n{display:grid}
+.chip-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#e9d3b0;
+  background:radial-gradient(circle at 32% 28%, rgba(255,236,205,.16), rgba(0,0,0,.25));border:1px solid rgba(217,180,126,.22);overflow:hidden}
+.chip-ic svg{width:19px;height:19px;display:block}
+.chip-tt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.chip-tt b{font-size:13px;font-weight:650;letter-spacing:-.012em;line-height:1.25;color:var(--ink);white-space:normal;word-break:keep-all}
+.chip-tt i{font-style:normal;font-size:10.5px;color:var(--ink3);white-space:normal;word-break:keep-all;line-height:1.3}
+.chip-add{font-size:11.5px;font-weight:600;color:var(--gold2);white-space:nowrap;margin-left:auto;padding-left:4px}
+
+/* charm chips (row cards) */
+.chips.row .chip.charm{flex:0 0 auto;width:104px;flex-direction:column;align-items:center;text-align:center;gap:5px;min-height:118px;padding:9px 6px 8px;border-radius:12px;scroll-snap-align:start}
+.chips.row .chip.charm .chip-thumb{height:48px;width:100%;display:grid;place-items:center;flex:none}
+.chips.row .chip.charm .chip-thumb img{max-height:48px;max-width:76px;width:auto;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.chips.row .chip.charm .chip-tt{align-items:center;width:100%}
+.chips.row .chip.charm .chip-tt b{font-size:12px;line-height:1.2}
+.chips.row .chip.charm .chip-add{margin:0;padding:0;font-size:11px;font-family:var(--serif);letter-spacing:.01em}
+.chips.row .chip.charm .chip-n{top:5px;right:5px;width:18px;height:18px;font-size:10px}
+
+/* birthstone chips */
+.chips.grid6 .chip.bio{flex-direction:column;align-items:center;gap:5px;min-height:76px;padding:8px 4px 7px;text-align:center;border-radius:12px}
+.chip.bio .stone{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -4px 7px rgba(0,0,0,.28), 0 0 0 1px rgba(154,113,55,.5), 0 4px 8px -4px rgba(0,0,0,.6)}
+.chip.bio .chip-tt{align-items:center;gap:0}
+.chip.bio .chip-tt b{font-size:11.5px;line-height:1.2}
+.chip.bio .chip-tt i{font-size:9.5px;font-family:var(--serif);letter-spacing:.06em}
+.chip.bio[aria-pressed="true"]::after{top:5px;right:5px;width:6px;height:6px}
+
+/* rowspec */
+.rowspec{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;border-radius:12px;
+  border:1px solid rgba(217,180,126,.14);background:rgba(30,13,20,.5)}
+.rs-k{flex:none;font-size:11px;font-weight:700;color:var(--gold2);letter-spacing:.02em;padding:3px 8px;border-radius:999px;border:1px solid rgba(217,180,126,.35)}
+.rs-v{flex:1;min-width:0;font-size:13px;font-weight:650;line-height:1.25;color:var(--ink)}
+.rs-v small{display:block;font-size:11px;color:var(--ink3);font-weight:500;letter-spacing:-.005em}
+.rs-fix{flex:none;font-size:11px;color:var(--ink3)}
+
+/* nameplate */
+.namebox{display:flex;gap:8px;align-items:stretch;min-width:0}
+.namefield{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 12px 7px;border-radius:13px;
+  border:1px solid rgba(217,180,126,.17);background:linear-gradient(180deg,rgba(48,22,32,.70),rgba(27,12,18,.74));transition:border-color .18s}
+.namefield:focus-within{border-color:rgba(236,205,150,.8)}
+.namefield>span{font-size:10.5px;color:var(--ink3);font-weight:600}
+.namefield input{width:100%;min-width:0;height:30px;border:0;outline:0;background:transparent;color:var(--ink);
+  font-size:17px;font-weight:650;font-family:inherit;padding:0;letter-spacing:-.01em}
+.namequick{display:flex;flex-direction:column;gap:5px;justify-content:center;flex:none}
+.qbtn{min-height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(217,180,126,.3);background:rgba(18,7,11,.5);
+  color:var(--ink2);font-size:12px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.qbtn:active{transform:scale(.96)}
+.fontrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.seg{min-height:42px;border-radius:11px;border:1px solid rgba(217,180,126,.17);background:linear-gradient(180deg,rgba(48,22,32,.70),rgba(27,12,18,.74));
+  color:var(--ink2);font-size:12.5px;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .18s,background .18s}
+.seg[aria-pressed="true"]{border-color:rgba(236,205,150,.88);background:linear-gradient(180deg,rgba(92,46,58,.92),rgba(44,20,30,.92));color:var(--ink);
+  box-shadow:0 0 0 1px rgba(236,205,150,.25) inset}
+.seg:active{transform:scale(.985)}
+
+/* bill */
+.bill{margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:12px 16px 6px;
+  background:linear-gradient(180deg,rgba(38,17,26,.72),rgba(19,8,13,.72))}
+.bill-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(217,180,126,.09);font-size:13px}
+.bill-row span{color:var(--ink2);min-width:0} .bill-row span i{font-style:normal;color:var(--ink3);margin-left:6px;font-size:11px}
+.bill-row b{font-weight:600;white-space:nowrap;color:var(--ink)}
+.bill-row b.up{color:var(--gold2)}
+.bill-total{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 7px;font-size:13px;color:var(--ink2)}
+.bill-total b{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--gold2);letter-spacing:.01em}
+.bill-range{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;padding:0 0 10px;font-size:11px;color:var(--ink3);text-align:center}
+.bill-range b{color:var(--gold2);font-weight:700}
+.bill-range i{font-style:normal;opacity:.6}
+.fineprint{font-size:11px;color:var(--ink3);line-height:1.6;margin:10px 4px 0}
+.reset{margin:10px 4px 0;padding:6px 0;border:0;background:transparent;color:var(--ink3);font-size:11.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reset:hover{color:var(--gold2)}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(16,7,11,.88),rgba(9,4,6,.97));border-top:1px solid rgba(217,180,126,.24);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.dock-top{display:flex;align-items:flex-end;gap:16px;flex:1;min-width:0}
+.dock-price span{display:block;font-size:10.5px;color:var(--ink3);margin-bottom:2px;white-space:nowrap}
+.dock-price strong{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1;color:var(--gold2);letter-spacing:.01em;white-space:nowrap}
+.dock-price strong small{font-size:13px;margin-left:2px;font-weight:500}
+.dock-lead{text-align:left;font-size:11px;color:var(--ink3);line-height:1.35;white-space:nowrap}
+.dock-lead b{display:block;font-size:12.5px;color:var(--ink);font-weight:650}
+.dock .cta{flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:13px;border:0;text-align:center;
+  background:linear-gradient(180deg,#f3d6a4,#c6955d 58%,#a27642);color:#23110a;font-weight:800;font-size:14.5px;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 12px 26px -12px rgba(226,178,108,.6), inset 0 1px 0 rgba(255,255,255,.55);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.dock .cta:active{transform:scale(.992);filter:brightness(.96)}
+
+/* modal (커스텀 주문서) */
+.zm-back{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(6,2,4,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.zm-back.open{display:flex}
+.zm{width:min(560px,100%);max-height:88dvh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;
+  border:1px solid rgba(226,193,140,.34);border-bottom:0;
+  background:radial-gradient(120% 44% at 50% 0%, rgba(94,30,46,.62) 0%, rgba(21,10,14,0) 70%),linear-gradient(180deg,#1c0c12 0%,#12070b 100%);
+  box-shadow:0 -24px 70px -20px rgba(0,0,0,.9);animation:zmUp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes zmUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.zm-head{position:relative;padding:20px 22px 12px;border-bottom:1px solid rgba(217,180,126,.16)}
+.zm-kicker{display:block;font-family:var(--serif);font-size:11px;letter-spacing:.26em;color:var(--gold);margin-bottom:7px}
+.zm-head h2{margin:0;font-family:var(--serif),var(--kr);font-weight:600;font-size:22px;color:#f8ecda;letter-spacing:.01em}
+.zm-head h2 small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--gold2);border:1px solid rgba(236,205,150,.45);border-radius:999px;padding:3px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.02em}
+.zm-head p{margin:7px 0 0;font-size:12px;line-height:1.5;color:#c4aba1;word-break:keep-all}
+.zm-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(217,180,126,.28);
+  background:rgba(18,7,11,.6);color:#ecd8b6;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.zm-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px 4px}
+.zm-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid rgba(217,180,126,.1)}
+.zm-row .k{font-size:12px;color:#b49b92;white-space:nowrap;flex:none}
+.zm-row .v{font-size:13px;font-weight:600;color:#f1e4d1;text-align:right;line-height:1.4;word-break:keep-all}
+.zm-row .v em{font-style:normal;color:#a98f86;font-weight:500;font-size:11.5px}
+.zm-row .v b{color:var(--gold2);font-weight:650}
+.zm-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;padding:14px 16px;border-radius:14px;
+  border:1px solid rgba(236,205,150,.4);background:linear-gradient(180deg,rgba(92,46,58,.6),rgba(44,20,30,.6))}
+.zm-total span{font-size:12.5px;color:#e2cdb8;font-weight:600}
+.zm-total strong{font-family:var(--serif);font-weight:600;font-size:28px;color:var(--gold2);letter-spacing:.01em}
+.zm-notes{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(217,180,126,.18);background:rgba(24,11,16,.66)}
+.zm-notes h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold2)}
+.zm-notes ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.zm-notes li{position:relative;padding-left:14px;font-size:12px;line-height:1.55;color:#c9b2a6;word-break:keep-all}
+.zm-notes li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.85}
+.zm-notes li b{color:#efd9b4;font-weight:650}
+.zm-foot{padding:12px 22px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(217,180,126,.16)}
+.zm-btn{min-height:50px;border-radius:14px;border:0;cursor:pointer;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.zm-btn.primary{background:linear-gradient(180deg,#f3d6a4,#c6955d 58%,#a27642);color:#23110a;box-shadow:0 10px 24px -14px rgba(226,178,108,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.zm-btn.ghost{background:rgba(24,11,16,.7);border:1px solid rgba(217,180,126,.28);color:#d5bfb1;font-weight:650;min-height:44px;font-size:13px}
+.zm-btn:active{transform:scale(.99)}
+.zm-copied{font-size:11.5px;color:var(--gold2);text-align:center;min-height:16px;margin:0}
+
+/* toast */
+.ztoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);z-index:60;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(236,205,150,.5);background:rgba(20,9,13,.92);color:var(--gold3);font-size:12.5px;font-weight:650;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);white-space:nowrap}
+.ztoast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr}
+  .stage-col{padding:10px 0 0}
+  .stage{border-radius:0;border-left:0;border-right:0}
+  .stage-col-in{position:static}
+  .stage-foot{padding:12px 16px 0}
+  .stage-note{margin:10px 2px 0}
+  .panel{padding:20px 16px 24px}
+  .dock-in{flex-direction:column;align-items:stretch;gap:8px}
+  .dock-top{justify-content:space-between;align-items:flex-end}
+  .dock-lead{text-align:right}
+  .dock .cta{width:100%}
+  .page{padding-bottom:168px}
+  .ztoast{bottom:150px}
+}
+@media (max-width:640px){
+  .stage-cap{display:none}
+  .stage-bot{justify-content:flex-end;padding:18px 12px 8px}
+  .stage-live{text-align:left;font-size:11px;line-height:1.35}
+}
+@media (max-width:520px){
+  .base-grid{grid-template-columns:1fr;gap:8px}
+  .base-card{flex-direction:row;align-items:stretch}
+  .base-card .bc-thumb{width:92px;flex:none;aspect-ratio:auto}
+  .base-card .bc-tt{padding:10px 12px;justify-content:center;flex:1}
+  .base-card .bc-tt em{margin-top:3px}
+  .chips.grid2{grid-template-columns:1fr 1fr}
+  .chips.grid6{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fit-grid{grid-template-columns:1fr 1fr}
+  .fit:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){ *{transition-duration:.001s!important;animation-duration:.001s!important} .piece{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="zbar">
+  <a class="zbar-logo" href="./index.html" aria-label="ZÉMIRA 브랜드 사이트로">ZÉMIRA<small>ATELIER</small></a>
+  <a class="zbar-back" href="./index.html">← 브랜드 스토리</a>
+</header>
+
+<main class="page">
+  <div class="layout">
+    <!-- ================= STAGE ================= -->
+    <section class="stage-col" aria-label="커스텀 미리보기">
+      <div class="stage-col-in">
+        <div class="stage" id="stage">
+          <img class="fill base" id="baseImg" alt="ZÉMIRA 실사 스튜디오 화보 — 선택하신 베이스와 조합" width="1200" height="675" decoding="async">
+          <img class="fill photo" id="photoImg" alt="내 펫 사진 미리보기" hidden>
+          <div class="piece" id="piece"></div>
+          <div class="stage-top">
+            <span class="stage-brand">ZÉMIRA<span>Atelier</span></span>
+            <span class="mode-badge" id="modeBadge"><i></i>실사 스튜디오 모드</span>
+          </div>
+          <div class="stage-bot">
+            <span class="stage-cap" id="stageCap">Argentium 935 · Burgundy Velvet Studio</span>
+            <span class="stage-live" id="stageLive" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <button type="button" class="photobtn" id="photoPick" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h2.6l1.5-2.2h7.8l1.5 2.2H20a1.4 1.4 0 0 1 1.4 1.4v8.2A1.4 1.4 0 0 1 20 19.2H4a1.4 1.4 0 0 1-1.4-1.4V9.6A1.4 1.4 0 0 1 4 8.2z"/><circle cx="12" cy="13.6" r="3.4"/></svg>
+            내 펫 사진으로 입혀보기
+          </button>
+          <p class="photo-msg" id="photoMsg" role="status" aria-live="polite" hidden></p>
+          <div class="fitbar" id="fitbar" hidden>
+            <div class="fitbar-head">
+              <span>사진 위 위치·크기 조정 <em>AI 가상 피팅은 런칭 시 제공</em></span>
+            </div>
+            <div class="fit-grid">
+              <label class="fit"><span class="fit-top"><span>↔ 좌우</span><b id="fitVX">0%</b></span>
+                <input type="range" id="fitX" min="-35" max="35" step="1" value="0" aria-label="좌우 위치"></label>
+              <label class="fit"><span class="fit-top"><span>↕ 위아래</span><b id="fitVY">+20%</b></span>
+                <input type="range" id="fitY" min="-45" max="45" step="1" value="20" aria-label="위아래 위치"></label>
+              <label class="fit"><span class="fit-top"><span>⤢ 크기</span><b id="fitVS">74%</b></span>
+                <input type="range" id="fitS" min="30" max="130" step="1" value="74" aria-label="크기"></label>
+            </div>
+            <div class="fit-actions">
+              <button type="button" id="fitReset">초기화</button>
+              <button type="button" class="primary" id="photoExit">스튜디오로 돌아가기</button>
+            </div>
+          </div>
+          <p class="stage-note" id="stageNote"><b>실사 스튜디오 모드</b> — 지금 보시는 화면은 실제 스튜디오 화보를 레이어로 합성한 2D 미리보기입니다. 옵션을 바꾸면 위 화보가 실시간으로 다시 조합됩니다. 런칭 시에는 공방 CAD(.glb)를 적용한 실사 3D 뷰어로 전환될 예정입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL ================= -->
+    <section class="panel" aria-label="커스텀 옵션">
+      <div class="intro">
+        <p class="kicker">ZÉMIRA Custom Atelier</p>
+        <h1>세 단계로 완성하는 <em>나만의 한 벌</em></h1>
+        <p class="desc">① 베이스 → ② 가운데 앞트임 줄 → ③ 파츠(참)·각인 순서로 고릅니다. 모든 구성은 아젠티움 935 실버로 1:1 주문제작됩니다.</p>
+        <div class="disc"><span>아젠티움 935 실버</span><span>베이스 3종</span><span>1·2·3단 고정 규격</span><span>시그니처 참 11종</span><span>12개월 탄생석</span><span>한글·영문 각인</span></div>
+      </div>
+
+      <section class="sec" id="step1">
+        <div class="sec-head"><span class="num">01</span><h2>베이스 선택</h2><span class="sec-note">3종 · 앞장식 100% 공용</span></div>
+        <div class="base-grid" id="grpBase" role="group" aria-label="베이스"></div>
+        <p class="layernote">앞장식 3줄과 참은 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환됩니다. 고양이 슬림 코드에는 목에 걸리면 스스로 분리되는 <b>자석 브레이크어웨이</b>가 기본 적용됩니다.</p>
+      </section>
+
+      <section class="sec" id="step2">
+        <div class="sec-head"><span class="num">02</span><h2>가운데 앞트임 줄</h2><span class="sec-note" id="layerNote">1줄 · 기본 체인만</span></div>
+        <div class="rowspec">
+          <span class="rs-k">1단</span>
+          <span class="rs-v">실버 커브 체인<small>기본 고정 · 가장 짧은 길이</small></span>
+          <span class="rs-fix">고정</span>
+        </div>
+        <div class="subrow">
+          <p class="subhead"><span>2단 <small>중간 길이 · +1.2cm</small></span><span class="tierstate" id="tier2State">없음</span></p>
+          <div class="chips grid2" id="grpTier2" role="group" aria-label="2단 줄 (중간 길이 +1.2cm)"></div>
+        </div>
+        <div class="subrow">
+          <p class="subhead"><span>3단 <small>긴 길이 · +2.4cm · 진주 제외</small></span><span class="tierstate" id="tier3State">없음</span></p>
+          <div class="chips grid2" id="grpTier3" role="group" aria-label="3단 줄 (긴 길이 +2.4cm · 진주 제외)"></div>
+        </div>
+        <p class="layernote" id="layerSummary"></p>
+      </section>
+
+      <section class="sec" id="step3">
+        <div class="sec-head"><span class="num">03</span><h2>파츠(참) &amp; 각인</h2><span class="sec-note">11종 · O링당 최대 2개</span></div>
+        <div class="subrow">
+          <p class="subhead"><span>왼쪽 O링 참 <small id="cntL">0 / 2</small></span></p>
+          <div class="chips row" id="grpCharmL" role="group" aria-label="왼쪽 O링 참"></div>
+        </div>
+        <div class="subrow">
+          <p class="subhead"><span>오른쪽 O링 참 <small id="cntR">0 / 2</small></span></p>
+          <div class="chips row" id="grpCharmR" role="group" aria-label="오른쪽 O링 참"></div>
+        </div>
+        <div class="subrow">
+          <p class="subhead"><span>탄생석 <small>12개월 · 원형 참 / 밀그레인 참 / 네임택 스톤에 반영</small></span></p>
+          <div class="chips grid6" id="grpBio" role="group" aria-label="탄생석"></div>
+        </div>
+        <div class="subrow">
+          <p class="subhead"><span>네임택 각인 <small id="npNote">각인 · 끈끈이</small></span></p>
+          <div class="namebox">
+            <label class="namefield">
+              <span>이름 (한글·영문 최대 10자)</span>
+              <input type="text" id="nameInput" value="끈끈이" maxlength="10" autocomplete="off" spellcheck="false" placeholder="예: 끈끈이 / COCO" aria-label="네임택 이름">
+            </label>
+            <div class="namequick">
+              <button type="button" class="qbtn" data-nm="끈끈이">끈끈이</button>
+              <button type="button" class="qbtn" data-nm="COCO">COCO</button>
+            </div>
+          </div>
+          <div class="fontrow" role="group" aria-label="각인 서체">
+            <button type="button" class="seg" id="fontSans" data-font="sans" aria-pressed="true">산세리프 각인</button>
+            <button type="button" class="seg" id="fontRoman" data-font="roman" aria-pressed="false">로만 세리프 각인</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bill" aria-label="선택 요약">
+        <div class="bill-row"><span>기본 세트 <i>O링 2개 · 1단 실버 커브 체인(고정)</i></span><b>199,000원</b></div>
+        <div id="billRows"></div>
+        <div class="bill-total"><span>총 예상 금액</span><b id="billTotal">319,000원</b></div>
+        <div class="bill-range"><span>스타터 <b>19.9만</b></span><i>~</i><span>풀 커스텀 <b>53.9만</b> (넓은 가죽 칼라·3줄 레이어드·참 4종 기준)</span></div>
+      </section>
+      <p class="fineprint">프로토타입 예상가입니다 (부가세 포함). 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 기준이며, 스톤 등급·사이즈·체인 길이에 따라 견적이 달라집니다. 실물 제작 전 디자인 컨펌을 거칩니다.</p>
+      <button type="button" class="reset" id="resetBtn">조합 초기화</button>
+    </section>
+  </div>
+</main>
+
+<footer class="dock" id="dock">
+  <div class="dock-in">
+    <div class="dock-top">
+      <div class="dock-price"><span>총 예상 금액</span><strong id="dockTotal">319,000<small>원</small></strong></div>
+      <div class="dock-lead">예상 제작 납기<b>5~7영업일 · 1:1 주문제작</b></div>
+    </div>
+    <button type="button" class="cta" id="cta" aria-haspopup="dialog">커스텀 주문서 확인하기 (데모)</button>
+  </div>
+</footer>
+
+<!-- ================= 커스텀 주문서 (데모) 모달 ================= -->
+<div class="zm-back" id="zmBack" aria-hidden="true">
+  <div class="zm" role="dialog" aria-modal="true" aria-labelledby="zmTitle">
+    <div class="zm-head">
+      <span class="zm-kicker">ZÉMIRA ATELIER</span>
+      <h2 id="zmTitle">커스텀 주문서<small>DEMO</small></h2>
+      <p>아래 스펙은 지금 아틀리에에서 조합하신 구성입니다. 런칭 전 데모 화면이라 실제 주문·결제는 진행되지 않습니다.</p>
+      <button type="button" class="zm-x" id="zmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="zm-body" id="zmBody"></div>
+    <div class="zm-foot">
+      <p class="zm-copied" id="zmCopied" role="status" aria-live="polite"></p>
+      <button type="button" class="zm-btn primary" id="zmCopy">주문서 텍스트 복사하기</button>
+      <button type="button" class="zm-btn ghost" id="zmClose2">아틀리에로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<div class="ztoast" id="ztoast" role="status" aria-live="polite"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<script>
+/* ============================================================
+   ZÉMIRA ATELIER — 실사 스튜디오 2D 레이어 합성 엔진
+   모든 레이어는 마스터 화보(1200×675, 16:9)와 같은 좌표계 위에서 겹칩니다.
+   ============================================================ */
+(function(){
+'use strict';
+var W=1200, H=675;
+var LINES = {"line1": {"file": "assets/layers/line1-chain.webp", "x": 300.9, "y": 290.2, "w": 594, "h": 72}, "pearl2": {"file": "assets/layers/line2-pearl.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 159}, "station3": {"file": "assets/layers/line3-station.webp", "x": 309.8, "y": 361.6, "w": 578, "h": 196}, "station2": {"file": "assets/layers/line2-station.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 150}, "pave2": {"file": "assets/layers/line2-pave.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 158}, "pave3": {"file": "assets/layers/line3-pave.webp", "x": 309.8, "y": 358.0, "w": 578, "h": 200}, "dchain2": {"file": "assets/layers/line2-chain.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 170}, "dchain3": {"file": "assets/layers/line3-chain.webp", "x": 309.8, "y": 358.0, "w": 578, "h": 206}};
+var CHARMS = {"crest": {"file": "assets/layers/charm-crest.webp", "w": 121.4, "h": 150.0, "ox": -97.3, "oy": -10.7}, "milgrain": {"file": "assets/layers/charm-milgrain-orig.webp", "w": 76.8, "h": 116.1, "ox": -25.0, "oy": -10.7}, "heart": {"file": "assets/layers/charm-heart.webp", "w": 73.2, "h": 114.3, "ox": -76.6, "oy": 0.0}, "bone": {"file": "assets/layers/charm-bone.webp", "w": 135.7, "h": 105.4, "ox": -103.3, "oy": 0.0}, "star": {"file": "assets/layers/charm-star.webp", "w": 93.8, "h": 132.1, "ox": -96.0, "oy": 0.0}, "birthstone": {"file": "assets/layers/charm-birthstone-orig.webp", "w": 64.3, "h": 105.4, "ox": -67.1, "oy": 0.0}, "facetHeart": {"file": "assets/layers/charm-facetheart.webp", "w": 75.9, "h": 117.9, "ox": -102.9, "oy": 0.0}, "sunburst": {"file": "assets/layers/charm-sunburst.webp", "w": 87.5, "h": 117.9, "ox": -83.9, "oy": 0.0}, "lockkey": {"file": "assets/layers/charm-lockkey.webp", "w": 113.4, "h": 133.9, "ox": -99.5, "oy": 0.0}, "pearlDrop": {"file": "assets/layers/charm-pearldrop.webp", "w": 68.8, "h": 141.1, "ox": -96.8, "oy": 0.0}, "nameplate": {"file": "assets/layers/charm-nameplate.webp", "w": 78.6, "h": 153.6, "ox": -76.1, "oy": 0.0}};
+var MAC = 1200/1344;
+
+var CAT = {
+  base: [
+    {id:'cord',    name:'고양이 슬림 코드',   sub:'1.8mm 나파 가죽 · 베이비 핑크 · 자석 브레이크어웨이', short:'기본 포함', add:0,     img:'assets/layers/base-cord-pink.jpg'},
+    {id:'leather', name:'강아지 넓은 가죽 칼라', sub:'천연 가죽 · 블랙 · 실버 엔드캡·리벳',           short:'+65,000원', add:65000, img:'assets/layers/base-leather-black.jpg'},
+    {id:'chain',   name:'풀 실버 체인',        sub:'아젠티움 935 실버 넥 체인',                     short:'+45,000원', add:45000, img:'assets/layers/base-chain-silver.jpg'}
+  ],
+  tiers: {
+    2: [
+      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 진주 한 줄',          add:30000, layer:'pearl2',   ic:'lPearl'},
+      {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤', add:45000, layer:'station2', ic:'lStation'},
+      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',           add:40000, layer:'pave2',    ic:'lPave'},
+      {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',     add:15000, layer:'dchain2',   ic:'lChain'}
+    ],
+    3: [
+      {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤', add:45000, layer:'station3', ic:'lStation'},
+      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',           add:40000, layer:'pave3',    ic:'lPave'},
+      {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',     add:15000, layer:'dchain3',   ic:'lChain'}
+    ]
+  },
+  charm: [
+    {id:'crest',       name:'황실 크레스트 코인', sub:'밀그레인 · 왕관 사자 양각', add:45000},
+    {id:'heart',       name:'하트 컷',          sub:'화이트 스톤 · 베젤 세팅',   add:35000},
+    {id:'bone',        name:'뼈다귀',           sub:'하트 컷 2석 · 유광 바',     add:40000},
+    {id:'star',        name:'별',               sub:'마퀴즈 5개 방사형',         add:50000},
+    {id:'birthstone',  name:'원형 탄생석',      sub:'12개월 탄생석 베젤',        add:30000, numbered:true},
+    {id:'nameplate',   name:'오벌 네임택',      sub:'이름 각인 + 탄생석 1알',    add:25000, numbered:true},
+    {id:'facetHeart',  name:'조각 하트',        sub:'다면 실버 + 스톤 1알',      add:45000},
+    {id:'sunburst',    name:'선버스트 코인',    sub:'밀그레인 · 방사 음각 라인',  add:40000},
+    {id:'lockkey',     name:'자물쇠 & 열쇠',    sub:'파베 라인 · 18C 시그니처',  add:50000},
+    {id:'pearlDrop',   name:'아코야 진주 드롭', sub:'스톤 1알 + 둥근 진주',      add:45000},
+    {id:'milgrainBio', name:'밀그레인 탄생석',  sub:'초미세 밀그레인 테두리',    add:35000, numbered:true, spriteKey:'milgrain'}
+  ],
+  bio: [
+    {id:'garnet',    m:1,  name:'가넷',        sw:'radial-gradient(circle at 34% 30%,#ffc1c9 0%,#8c1024 58%,#3e0710 100%)'},
+    {id:'amethyst',  m:2,  name:'아메시스트',  sw:'radial-gradient(circle at 34% 30%,#ecd9ff 0%,#7b43c4 58%,#331a5c 100%)'},
+    {id:'aquamarine',m:3,  name:'아쿠아마린',  sw:'radial-gradient(circle at 34% 30%,#e6fbff 0%,#4fb6d4 58%,#1d5a72 100%)'},
+    {id:'diamond',   m:4,  name:'다이아몬드',  sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfdcee 58%,#8698b4 100%)'},
+    {id:'emerald',   m:5,  name:'에메랄드',    sw:'radial-gradient(circle at 34% 30%,#d6ffe9 0%,#1c8a5a 58%,#0a3c28 100%)'},
+    {id:'moonstone', m:6,  name:'진주·문스톤', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#dfe3ee 58%,#a6adc0 100%)'},
+    {id:'ruby',      m:7,  name:'루비',        sw:'radial-gradient(circle at 34% 30%,#ffd3da 0%,#c11e3a 58%,#5c0a18 100%)'},
+    {id:'peridot',   m:8,  name:'페리도트',    sw:'radial-gradient(circle at 34% 30%,#f3ffc4 0%,#86ad24 58%,#3f5510 100%)'},
+    {id:'sapphire',  m:9,  name:'블루 사파이어', sw:'radial-gradient(circle at 34% 30%,#cfdcff 0%,#1e46b8 58%,#0c1c5c 100%)'},
+    {id:'tourmaline',m:10, name:'핑크 투르말린', sw:'radial-gradient(circle at 34% 30%,#ffe4ec 0%,#d95f86 58%,#7a2846 100%)'},
+    {id:'citrine',   m:11, name:'시트린',      sw:'radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)'},
+    {id:'tanzanite', m:12, name:'탄자나이트',  sw:'radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)'}
+  ]
+};
+var BASE_PRICE = 199000;
+
+var ICONS = {
+  lPearl:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="4.2" cy="8.8" r="1.7"/><circle cx="8.4" cy="12.6" r="1.9"/><circle cx="12.6" cy="14.2" r="1.95"/><circle cx="16.8" cy="12.6" r="1.9"/><circle cx="20.0" cy="8.8" r="1.6"/></svg>',
+  lPave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.6 7.2c3 3.6 15.8 3.6 18.8 0"/><path d="M7 11.9l1.5 2 1.5-2-1.5-2z"/><path d="M12 13.5l1.5 2 1.5-2-1.5-2z"/><path d="M17 11.9l1.5 2 1.5-2-1.5-2z"/></svg>',
+  lChain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8.6c3 4.2 15 4.2 18 0"/><path d="M3 14.4c3 4.2 15 4.2 18 0"/></svg>',
+  lStation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.8 8.2c3 4.6 15.4 4.6 18.4 0" stroke-width="1.2"/><rect x="5.6" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 7.4 12.4)"/><rect x="10.2" y="12.4" width="3.6" height="3.6" rx="1" transform="rotate(45 12 14.2)"/><rect x="14.8" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 16.6 12.4)"/></svg>'
+};
+
+// 황실 O링 6시 방향 앵커 (마스터 좌표 → 1200 기준). 0 = 안쪽 기본, 1 = 두 번째 참
+var ANCH = {
+  L: [{x:303*MAC, y:400*MAC}, {x:372*MAC, y:390*MAC}],
+  R: [{x:1070*MAC, y:398*MAC}, {x:977*MAC, y:390*MAC}]
+};
+var LINE_ORDER = ['line1'];   // 동적 레이어는 아래에서 조립
+
+var KEY='zemira.atelier.v2';
+var DEFAULTS={base:'leather', tier2:'pearl', tier3:'station', charmL:['crest'], charmR:['milgrainBio'], bio:'sapphire', name:'끈끈이', font:'sans'};
+var state = JSON.parse(JSON.stringify(DEFAULTS));
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function byId(list,id){ for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]; return null; }
+function bioMonth(){ var b=byId(CAT.bio, state.bio)||CAT.bio[8]; return b.m; }
+function pad2(n){ return (n<10?'0':'')+n; }
+function charmObj(id){ return byId(CAT.charm,id); }
+function charmSpriteKey(id){ if(id==='milgrainBio') return 'milgrain'; return id; }
+function charmFile(id){
+  var c=charmObj(id); if(!c) return null;
+  if(c.numbered) return 'assets/layers/charm-'+charmSpriteKey(id)+'-'+pad2(bioMonth())+'.webp';
+  return CHARMS[charmSpriteKey(id)].file;
+}
+
+/* ---------------- persistence ---------------- */
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY); if(!raw) return;
+    var o=JSON.parse(raw);
+    if(o && typeof o==='object'){
+      if(byId(CAT.base,o.base)) state.base=o.base;
+      state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
+      state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
+      if(Array.isArray(o.charmL)) state.charmL=o.charmL.filter(function(x){return charmObj(x);}).slice(0,2);
+      if(Array.isArray(o.charmR)) state.charmR=o.charmR.filter(function(x){return charmObj(x);}).slice(0,2);
+      if(byId(CAT.bio,o.bio)) state.bio=o.bio;
+      if(typeof o.name==='string' && o.name.length<=10) state.name=o.name;
+      if(o.font==='sans'||o.font==='roman') state.font=o.font;
+    }
+  }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------------- build DOM layers ---------------- */
+var piece=$('piece');
+var lineEls={}, slotEls={}, slotEngrave={};
+function buildStage(){
+  var order=['line1','pearl2','station2','station3','pave2','pave3','dchain2','dchain3'];
+  order.forEach(function(k){
+    var info=LINES[k]; if(!info) return;
+    var im=document.createElement('img');
+    im.className='layer'; im.alt=''; im.decoding='async'; im.src=info.file; im.hidden=true;
+    im.style.left=(info.x/W*100)+'%'; im.style.top=(info.y/H*100)+'%'; im.style.width=(info.w/W*100)+'%';
+    piece.appendChild(im); lineEls[k]=im;
+  });
+  lineEls['line1'].hidden=false;
+  // charm slots: behind slot first, primary on top
+  [['L',1],['L',0],['R',1],['R',0]].forEach(function(pair){
+    var side=pair[0], idx=pair[1], key=side+idx;
+    var slot=document.createElement('div'); slot.className='charm-slot'+(side==='R'?' mirror':''); slot.hidden=true;
+    var im=document.createElement('img'); im.alt=''; im.decoding='async'; slot.appendChild(im);
+    var eg=document.createElement('span'); eg.className='engrave'; eg.hidden=true; slot.appendChild(eg);
+    piece.appendChild(slot);
+    slotEls[key]={el:slot,img:im}; slotEngrave[key]=eg;
+  });
+}
+
+function placement(side, idx, spriteKey){
+  var c=CHARMS[spriteKey]; var A=ANCH[side][idx];
+  var left, top;
+  if(side==='L'){ left=A.x + c.ox; top=A.y + c.oy; }
+  else { left=A.x - c.w - c.ox; top=A.y + c.oy; }
+  return {left:left, top:top, w:c.w, h:c.h};
+}
+
+/* ---------------- render stage ---------------- */
+var baseImg=$('baseImg');
+function renderBase(){
+  var b=byId(CAT.base, state.base)||CAT.base[0];
+  if(baseImg.getAttribute('src')!==b.img) baseImg.src=b.img;
+  baseImg.alt='ZÉMIRA 실사 스튜디오 화보 — '+b.name+' 조합';
+}
+function renderLines(){
+  for(var k in lineEls) lineEls[k].hidden = (k!=='line1');
+  if(state.tier2){ var t2=byId(CAT.tiers[2],state.tier2); if(t2 && lineEls[t2.layer]) lineEls[t2.layer].hidden=false; }
+  if(state.tier3){ var t3=byId(CAT.tiers[3],state.tier3); if(t3 && lineEls[t3.layer]) lineEls[t3.layer].hidden=false; }
+}
+function renderCharms(){
+  var sides={L:state.charmL, R:state.charmR};
+  ['L','R'].forEach(function(side){
+    for(var i=0;i<2;i++){
+      var key=side+i, obj=slotEls[key], cid=sides[side][i];
+      if(!cid){ obj.el.hidden=true; obj.img.removeAttribute('src'); continue; }
+      var sk=charmSpriteKey(cid), file=charmFile(cid);
+      var p=placement(side, i, sk);
+      obj.el.style.left=(p.left/W*100)+'%'; obj.el.style.top=(p.top/H*100)+'%'; obj.el.style.width=(p.w/W*100)+'%';
+      obj.el.hidden=false;
+      if(obj.img.getAttribute('src')!==file) obj.img.src=file;
+      var eg=slotEngrave[key];
+      if(eg){
+        if(cid==='nameplate'){
+          eg.hidden=false;
+          eg.textContent = state.name || ' ';
+          eg.className='engrave '+(state.font==='roman'?'roman':'sans');
+          fitEngrave(eg, obj.el);
+        } else eg.hidden=true;
+      }
+    }
+  });
+}
+function fitEngrave(eg, slotEl){
+  var w=slotEl.getBoundingClientRect().width; if(!w) return;
+  var fs=w*0.235; eg.style.fontSize=fs+'px';
+  var maxW=w*0.66, guard=0;
+  while(eg.getBoundingClientRect().width>maxW && fs>5 && guard++<24){ fs*=0.93; eg.style.fontSize=fs+'px'; }
+}
+
+/* ---------------- summary / pricing ---------------- */
+function charmSum(list){ var s=0; for(var i=0;i<list.length;i++){ var c=charmObj(list[i]); if(c) s+=c.add; } return s; }
+function charmNames(list){ var o=[]; for(var i=0;i<list.length;i++){ var c=charmObj(list[i]); if(c) o.push(c.name); } return o; }
+function totalPrice(){
+  var bt=byId(CAT.base,state.base)||CAT.base[0];
+  var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
+  return BASE_PRICE + bt.add + (t2?t2.add:0) + (t3?t3.add:0) + charmSum(state.charmL) + charmSum(state.charmR);
+}
+function billRow(label, sub, add){
+  var right = add>0 ? '<b class="up">+'+fmt(add)+'원</b>' : '<b>기본 포함</b>';
+  return '<div class="bill-row"><span>'+label+' <i>'+sub+'</i></span>'+right+'</div>';
+}
+function charmBillRow(label, list){
+  if(!list.length) return '<div class="bill-row"><span>'+label+' <i>없음</i></span><b>—</b></div>';
+  return '<div class="bill-row"><span>'+label+' '+list.length+'개 <i>'+charmNames(list).join(' + ')+'</i></span><b class="up">+'+fmt(charmSum(list))+'원</b></div>';
+}
+function updateBill(){
+  var bt=byId(CAT.base,state.base)||CAT.base[0];
+  var rows='';
+  rows+=billRow('베이스', bt.name, bt.add);
+  var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
+  rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm', t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
+  rows+= t3 ? billRow('3단', t3.name+' · 긴 길이 +2.4cm', t3.add) : '<div class="bill-row"><span>3단 <i>없음</i></span><b>—</b></div>';
+  rows+=charmBillRow('왼쪽 O링 참', state.charmL);
+  rows+=charmBillRow('오른쪽 O링 참', state.charmR);
+  var bio=byId(CAT.bio,state.bio)||CAT.bio[8];
+  rows+=billRow('탄생석', bio.m+'월 '+bio.name, 0);
+  var fn=state.font==='roman'?'로만 세리프':'산세리프';
+  rows+=billRow('네임택 각인', (state.name||'—')+' · '+fn, 0);
+  $('billRows').innerHTML=rows;
+  var t=totalPrice();
+  $('billTotal').textContent=fmt(t)+'원';
+  $('dockTotal').innerHTML=fmt(t)+'<small>원</small>';
+}
+
+/* ---------------- chips ---------------- */
+function renderBaseChips(){
+  var h='';
+  CAT.base.forEach(function(b){
+    h+='<button type="button" class="base-card" data-base="'+b.id+'" aria-pressed="false">'
+      +'<span class="bc-thumb"><img src="'+b.img+'" alt="" loading="lazy"></span>'
+      +'<span class="bc-tt"><b>'+b.name+'</b><i>'+b.sub+'</i><em>'+b.short+'</em></span></button>';
+  });
+  $('grpBase').innerHTML=h;
+}
+function chipLayer(item, tier){
+  return '<button type="button" class="chip multi" data-group="tier'+tier+'" data-id="'+item.id+'" aria-pressed="false">'
+    +'<span class="chip-n">'+tier+'단</span>'
+    +'<span class="chip-ic">'+(ICONS[item.ic]||'')+'</span>'
+    +'<span class="chip-tt"><b>'+item.name+'</b><i>'+item.sub+'</i></span>'
+    +'<span class="chip-add">+'+fmt(item.add)+'원</span></button>';
+}
+function renderTierChips(){
+  var h=''; CAT.tiers[2].forEach(function(it){ h+=chipLayer(it,2); }); $('grpTier2').innerHTML=h;
+  h=''; CAT.tiers[3].forEach(function(it){ h+=chipLayer(it,3); }); $('grpTier3').innerHTML=h;
+}
+function charmThumb(id){
+  return charmFile(id);
+}
+function renderCharmChips(){
+  if(!state.bio) state.bio='sapphire';
+  var h='';
+  CAT.charm.forEach(function(c){
+    var n = c.id==='nameplate' ? '' : '';
+    h+='<button type="button" class="chip multi charm" data-group="charmL" data-id="'+c.id+'" aria-pressed="false">'
+      +'<span class="chip-n"></span>'
+      +'<span class="chip-thumb"><img src="'+charmFile(c.id)+'" alt="" data-thumb="'+c.id+'" loading="lazy"></span>'
+      +'<span class="chip-tt"><b>'+c.name+'</b></span>'
+      +'<span class="chip-add">+'+fmt(c.add)+'</span></button>';
+  });
+  $('grpCharmL').innerHTML=h;
+  h=h.replace(/data-group="charmL"/g,'data-group="charmR"');
+  $('grpCharmR').innerHTML=h;
+}
+function renderBioChips(){
+  var h='';
+  CAT.bio.forEach(function(b){
+    h+='<button type="button" class="chip bio" data-group="bio" data-id="'+b.id+'" aria-pressed="false">'
+      +'<span class="stone" style="background:'+b.sw+'"></span>'
+      +'<span class="chip-tt"><b>'+b.name+'</b><i>'+pad2(b.m)+'월</i></span></button>';
+  });
+  $('grpBio').innerHTML=h;
+}
+function updateCharmThumbs(){
+  var imgs=document.querySelectorAll('img[data-thumb]');
+  var month=pad2(bioMonth());
+  for(var i=0;i<imgs.length;i++){
+    var id=imgs[i].getAttribute('data-thumb'), c=charmObj(id);
+    if(c && c.numbered){
+      var src='assets/layers/charm-'+charmSpriteKey(id)+'-'+month+'.webp';
+      if(imgs[i].getAttribute('src')!==src) imgs[i].src=src;
+    }
+  }
+}
+function layerSummaryHTML(){
+  var a=byId(CAT.tiers[2], state.tier2), b=byId(CAT.tiers[3], state.tier3);
+  if(!a && !b) return '<b>1줄</b> 구성 · 기본 실버 커브 체인(1단)만 표시 · 켜진 칩을 다시 누르면 해제';
+  if(a && b) return '<b>3줄</b> 레이어드 · 1단 실버 체인 → <b>2단 '+a.name+'</b> → <b>3단 '+b.name+'</b> · 3단이 가장 긴 U자 드레이프';
+  if(a) return '<b>2줄</b> 레이어드 · 1단 실버 커브 체인 → <b>2단 '+a.name+'</b> · 중간 길이(+1.2cm) U자 드레이프';
+  return '<b>2줄</b> 레이어드 · 1단 실버 커브 체인 → <b>3단 '+b.name+'</b> · 긴 길이(+2.4cm) U자 드레이프 (2단 비움)';
+}
+function syncUI(){
+  // base
+  var bcs=document.querySelectorAll('#grpBase .base-card');
+  for(var i=0;i<bcs.length;i++) bcs[i].setAttribute('aria-pressed', bcs[i].getAttribute('data-base')===state.base?'true':'false');
+  // tiers
+  ['grpTier2','grpTier3'].forEach(function(cid, idx){
+    var tier=idx+2, sel=state['tier'+tier];
+    var bs=document.querySelectorAll('#'+cid+' .chip');
+    for(var j=0;j<bs.length;j++) bs[j].setAttribute('aria-pressed', bs[j].getAttribute('data-id')===sel?'true':'false');
+  });
+  var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3), tcnt=(t2?1:0)+(t3?1:0);
+  $('tier2State').textContent = t2 ? t2.name : '없음'; $('tier2State').classList.toggle('on', !!t2);
+  $('tier3State').textContent = t3 ? t3.name : '없음'; $('tier3State').classList.toggle('on', !!t3);
+  $('layerNote').textContent = tcnt===0 ? '1줄 · 기본 체인만' : (tcnt===1 ? '2줄 레이어드' : '3줄 풀 레이어드');
+  $('layerNote').classList.toggle('on', tcnt>0);
+  $('layerSummary').innerHTML=layerSummaryHTML();
+  // charms
+  [['grpCharmL','charmL'],['grpCharmR','charmR']].forEach(function(pair){
+    var bs=document.querySelectorAll('#'+pair[0]+' .chip'), list=state[pair[1]];
+    for(var j=0;j<bs.length;j++){
+      var id=bs[j].getAttribute('data-id'), k=list.indexOf(id);
+      bs[j].setAttribute('aria-pressed', k>=0?'true':'false');
+      var bn=bs[j].querySelector('.chip-n'); if(bn) bn.textContent = k>=0?String(k+1):'';
+    }
+  });
+  $('cntL').textContent = state.charmL.length ? (state.charmL.length+' / 2 · '+charmNames(state.charmL).join(' + ')) : '0 / 2 · 비어 있음';
+  $('cntR').textContent = state.charmR.length ? (state.charmR.length+' / 2 · '+charmNames(state.charmR).join(' + ')) : '0 / 2 · 비어 있음';
+  // bio
+  var bs=document.querySelectorAll('#grpBio .chip');
+  for(var b=0;b<bs.length;b++) bs[b].setAttribute('aria-pressed', bs[b].getAttribute('data-id')===state.bio?'true':'false');
+  // engraving / font
+  $('fontSans').setAttribute('aria-pressed', state.font==='sans'?'true':'false');
+  $('fontRoman').setAttribute('aria-pressed', state.font==='roman'?'true':'false');
+  var hasName = state.charmL.indexOf('nameplate')>=0 || state.charmR.indexOf('nameplate')>=0;
+  $('npNote').textContent = hasName ? (state.name ? '각인 · '+state.name : '이름을 입력해 주세요') : '네임택 참을 고르면 적용';
+  $('npNote').classList.toggle('on', hasName);
+  var inp=$('nameInput'); if(inp && document.activeElement!==inp && inp.value!==state.name) inp.value=state.name;
+  // live caption
+  var bt=byId(CAT.base,state.base)||CAT.base[0];
+  var parts=[bt.name];
+  parts.push(tcnt===0 ? '1줄' : (tcnt===1 ? '2줄 레이어드' : '3줄 레이어드'));
+  var allc=charmNames(state.charmL).concat(charmNames(state.charmR));
+  if(allc.length) parts.push(allc.join(' · '));
+  $('stageLive').textContent=parts.join('  ·  ');
+}
+
+/* ---------------- state mutations ---------------- */
+function refreshAll(){ renderBase(); renderLines(); renderCharms(); updateCharmThumbs(); syncUI(); updateBill(); save(); }
+function toggleTier(tier, id){
+  var list=CAT.tiers[tier], k='tier'+tier;
+  if(!byId(list,id)) return;
+  state[k] = (state[k]===id) ? '' : id;
+  refreshAll();
+}
+function toggleCharm(side, id){
+  if(!charmObj(id)) return;
+  var other = side==='charmL' ? 'charmR' : 'charmL';
+  var arr=state[side].slice(), idx=arr.indexOf(id);
+  if(idx>=0){ arr.splice(idx,1); }
+  else {
+    if(id==='nameplate'){
+      var k=state[other].indexOf('nameplate');
+      if(k>=0){ var o=state[other].slice(); o.splice(k,1); state[other]=o; }
+    }
+    if(arr.length>=2) arr.shift();
+    arr.push(id);
+  }
+  state[side]=arr;
+  refreshAll();
+  var cont=$(side==='charmL'?'grpCharmL':'grpCharmR');
+  var bt=cont.querySelector('button.chip[data-id="'+id+'"]');
+  if(bt){ var cr=cont.getBoundingClientRect(), br=bt.getBoundingClientRect();
+    if(br.left<cr.left) cont.scrollLeft += (br.left-cr.left)-8;
+    else if(br.right>cr.right) cont.scrollLeft += (br.right-cr.right)+8; }
+}
+
+function refreshThumbsOnBio(){
+  updateCharmThumbs(); renderCharms();
+}
+
+/* ---------------- event wiring ---------------- */
+function wireEvents(){
+  $('grpBase').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('base-card'))) el=el.parentNode;
+    if(!el || el===this) return;
+    var id=el.getAttribute('data-base'); if(!byId(CAT.base,id)) return;
+    state.base=id; refreshAll();
+  });
+  $('grpTier2').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+    if(!el || el===this) return; toggleTier(2, el.getAttribute('data-id'));
+  });
+  $('grpTier3').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+    if(!el || el===this) return; toggleTier(3, el.getAttribute('data-id'));
+  });
+  $('grpCharmL').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+    if(!el || el===this) return; toggleCharm('charmL', el.getAttribute('data-id'));
+  });
+  $('grpCharmR').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+    if(!el || el===this) return; toggleCharm('charmR', el.getAttribute('data-id'));
+  });
+  $('grpBio').addEventListener('click', function(e){
+    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+    if(!el || el===this) return;
+    var id=el.getAttribute('data-id'); if(!byId(CAT.bio,id)) return;
+    state.bio=id; refreshAll();
+  });
+  $('nameInput').addEventListener('input', function(){
+    var v=this.value.replace(/[\r\n]/g,'').slice(0,10);
+    if(v!==this.value) this.value=v;
+    state.name=v; save();
+    var hasName=state.charmL.indexOf('nameplate')>=0 || state.charmR.indexOf('nameplate')>=0;
+    $('npNote').textContent = hasName ? (state.name ? '각인 · '+state.name : '이름을 입력해 주세요') : '네임택 참을 고르면 적용';
+    renderCharms(); updateBill();
+  });
+  $('fontSans').addEventListener('click', function(){ state.font='sans'; refreshAll(); });
+  $('fontRoman').addEventListener('click', function(){ state.font='roman'; refreshAll(); });
+  var qbs=document.querySelectorAll('.qbtn');
+  for(var q=0;q<qbs.length;q++) qbs[q].addEventListener('click', function(){
+    state.name=this.getAttribute('data-nm'); $('nameInput').value=state.name; refreshAll();
+  });
+  $('resetBtn').addEventListener('click', function(){
+    state=JSON.parse(JSON.stringify(DEFAULTS)); $('nameInput').value=state.name;
+    refreshAll(); toast('조합을 처음 상태로 되돌렸습니다.');
+  });
+  window.addEventListener('resize', function(){
+    ['L0','L1','R0','R1'].forEach(function(k){ var eg=slotEngrave[k]; if(eg && !eg.hidden) fitEngrave(eg, slotEls[k].el); });
+  });
+}
+
+/* ---------------- toast ---------------- */
+var toastT=0;
+function toast(msg){
+  var t=$('ztoast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* ---------------- photo fitting ---------------- */
+var photo={active:false, x:0, y:20, s:74};
+var photoImg=$('photoImg'), photoInput=$('photoInput'), fitbar=$('fitbar'), photoMsg=$('photoMsg'), modeBadge=$('modeBadge'), stageCap=$('stageCap');
+function applyPhoto(){
+  if(photo.active){
+    piece.style.transform='translate('+photo.x+'%, '+photo.y+'%) scale('+(photo.s/100)+')';
+  } else {
+    piece.style.transform='';
+  }
+}
+function fitLabels(){
+  $('fitVX').textContent=photo.x+'%';
+  $('fitVY').textContent=(photo.y>0?'+':'')+photo.y+'%';
+  $('fitVS').textContent=photo.s+'%';
+}
+function enterPhoto(){
+  photo.active=true;
+  baseImg.hidden=true; photoImg.hidden=false;
+  fitbar.hidden=false; $('photoPick').setAttribute('aria-expanded','true');
+  modeBadge.classList.add('photo'); modeBadge.innerHTML='<i></i>내 펫 사진 미리보기';
+  stageCap.textContent='Photo Preview · Photo Fit';
+  $('photoPick').style.display='none';
+  fitLabels(); applyPhoto();
+}
+function exitPhoto(){
+  photo.active=false;
+  baseImg.hidden=false; photoImg.hidden=true; photoImg.removeAttribute('src');
+  fitbar.hidden=true; photoInput.value='';
+  $('photoPick').style.display=''; $('photoPick').setAttribute('aria-expanded','false');
+  modeBadge.classList.remove('photo'); modeBadge.innerHTML='<i></i>실사 스튜디오 모드';
+  stageCap.textContent='Argentium 935 · Burgundy Velvet Studio';
+  photoMsg.hidden=true; photoMsg.textContent='';
+  applyPhoto();
+}
+function showPhotoMsg(t){ photoMsg.textContent=t||''; photoMsg.hidden=!t; }
+function wirePhoto(){
+  $('photoPick').addEventListener('click', function(){ photoInput.click(); });
+  photoInput.addEventListener('change', function(){
+    var f=photoInput.files && photoInput.files[0]; photoInput.value='';
+    if(!f) return;
+    if(f.type && !/^image\//i.test(f.type)){ showPhotoMsg('사진 파일(JPG·PNG)만 올릴 수 있어요.'); return; }
+    var rd=new FileReader();
+    rd.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        if(!im.naturalWidth){ showPhotoMsg('사진을 불러오지 못했어요. 다른 사진으로 해주세요.'); return; }
+        photoImg.src=im.src; enterPhoto();
+      };
+      im.onerror=function(){ showPhotoMsg('이 사진은 열 수 없어요. JPG·PNG 사진으로 다시 골라주세요.'); };
+      im.src=String(rd.result);
+    };
+    rd.onerror=function(){ showPhotoMsg('사진을 읽지 못했어요. 다시 선택해 주세요.'); };
+    rd.readAsDataURL(f);
+  });
+  $('photoExit').addEventListener('click', exitPhoto);
+  function bind(id, key){
+    var el=$(id);
+    el.addEventListener('input', function(){ photo[key]=parseFloat(el.value); fitLabels(); applyPhoto(); });
+  }
+  bind('fitX','x'); bind('fitY','y'); bind('fitS','s');
+  $('fitReset').addEventListener('click', function(){
+    photo.x=0; photo.y=20; photo.s=74;
+    $('fitX').value=photo.x; $('fitY').value=photo.y; $('fitS').value=photo.s;
+    fitLabels(); applyPhoto();
+  });
+}
+
+/* ---------------- order sheet modal ---------------- */
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function zmRow(k, v){ return '<div class="zm-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'; }
+function buildSpec(){
+  var bt=byId(CAT.base,state.base)||CAT.base[0];
+  var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
+  var bio=byId(CAT.bio,state.bio)||CAT.bio[8];
+  var nL=charmNames(state.charmL), nR=charmNames(state.charmR);
+  var fontName = state.font==='roman' ? '로만 세리프' : '산세리프';
+  var hasName = state.charmL.indexOf('nameplate')>=0 || state.charmR.indexOf('nameplate')>=0;
+  var total = totalPrice();
+  var lines=[], html='';
+  lines.push('ZÉMIRA 커스텀 주문서 (데모)');
+  lines.push('· 베이스: '+bt.name+(bt.add?' (+'+fmt(bt.add)+'원)':' (기본 포함)'));
+  html+=zmRow('베이스', esc(bt.name)+(bt.add?' <b>+'+fmt(bt.add)+'원</b>':' <em>· 기본 포함</em>'));
+  lines.push('· 1단: 실버 커브 체인 (기본 고정 포함)');
+  html+=zmRow('1단', '실버 커브 체인 <em>· 1단 고정</em>');
+  if(t2){ lines.push('· 2단: '+t2.name+' (+'+fmt(t2.add)+'원)'); html+=zmRow('2단', esc(t2.name)+' <em>· 중간 길이 +1.2cm</em> <b>+'+fmt(t2.add)+'원</b>'); }
+  else html+=zmRow('2단', '<em>없음</em>');
+  if(t3){ lines.push('· 3단: '+t3.name+' (+'+fmt(t3.add)+'원)'); html+=zmRow('3단', esc(t3.name)+' <em>· 긴 길이 +2.4cm</em> <b>+'+fmt(t3.add)+'원</b>'); }
+  else html+=zmRow('3단', '<em>없음</em>');
+  var sL = state.charmL.length ? esc(nL.join(' + '))+' <b>+'+fmt(charmSum(state.charmL))+'원</b>' : '<em>비어 있음</em>';
+  var sR = state.charmR.length ? esc(nR.join(' + '))+' <b>+'+fmt(charmSum(state.charmR))+'원</b>' : '<em>비어 있음</em>';
+  lines.push('· 왼쪽 O링 참: '+(nL.length?nL.join(' + '):'없음')+(state.charmL.length?' (+'+fmt(charmSum(state.charmL))+'원)':''));
+  lines.push('· 오른쪽 O링 참: '+(nR.length?nR.join(' + '):'없음')+(state.charmR.length?' (+'+fmt(charmSum(state.charmR))+'원)':''));
+  html+=zmRow('왼쪽 O링 참', sL); html+=zmRow('오른쪽 O링 참', sR);
+  lines.push('· 탄생석: '+bio.m+'월 '+bio.name);
+  html+=zmRow('탄생석', bio.m+'월 '+esc(bio.name)+' <em>· 탄생석 참 / 네임택 스톤</em>');
+  var nm = hasName ? (esc(state.name||'—')+' <em>· '+fontName+' 각인</em>') : '<em>네임택 참 미선택</em>';
+  lines.push('· 네임택 각인: '+(hasName?(state.name||'—')+' ('+fontName+')':'네임택 참 미선택'));
+  html+=zmRow('네임택 각인', nm);
+  html+='<div class="zm-total"><span>총 예상 금액 <em style="font-style:normal;font-weight:500;font-size:11px;color:#b49b92">(VAT 포함)</em></span><strong>'+fmt(total)+'원</strong></div>';
+  html+='<div class="zm-notes"><h3>런칭 시 안내</h3><ul>'
+    +'<li><b>실사 3D 렌더</b> — 공방 CAD(.glb)를 적용하면 런칭 시 이 화면이 실물과 같은 질감의 실사 3D 뷰어로 전환됩니다. (지금은 실물 화보 레이어 합성 2D)</li>'
+    +'<li><b>AI 가상 피팅</b> — 내 펫 사진을 올리면 선택하신 조합을 착용한 화보를 런칭 시 AI 피팅으로 받아보실 수 있습니다. (데모에서는 사진 위에 얹어 미리보기)</li>'
+    +'<li><b>1:1 주문제작</b> — 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 기준, 예상 제작 납기 5~7영업일. 실물 제작 전 디자인 컨펌을 거칩니다.</li>'
+    +'<li><b>예상가 안내</b> — 스톤 등급·사이즈·체인 길이에 따라 최종 견적이 달라질 수 있습니다.</li>'
+    +'<li><b>결제 안내</b> — 이 데모 페이지에서는 주문·결제가 진행되지 않습니다.</li>'
+    +'</ul></div>';
+  lines.push('· 총 예상 금액: '+fmt(total)+'원 (VAT 포함)');
+  lines.push('· 견적 기준: 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 · 1:1 주문제작 (예상 납기 5~7영업일)');
+  lines.push('※ 데모 화면입니다. 실제 주문·결제는 런칭 후 가능합니다.');
+  return {html:html, text:lines.join('\n')};
+}
+var lastSheetText='';
+function wireModal(){
+  var back=$('zmBack'), body=$('zmBody'), copied=$('zmCopied');
+  function openModal(){
+    var spec=buildSpec(); body.innerHTML=spec.html; lastSheetText=spec.text; copied.textContent='';
+    body.scrollTop=0; back.classList.add('open'); back.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden'; $('zmClose2').focus();
+  }
+  function closeModal(){ back.classList.remove('open'); back.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  $('cta').addEventListener('click', openModal);
+  $('zmClose').addEventListener('click', closeModal);
+  $('zmClose2').addEventListener('click', closeModal);
+  back.addEventListener('click', function(e){ if(e.target===back) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && back.classList.contains('open')) closeModal(); });
+  $('zmCopy').addEventListener('click', function(){
+    function done(){ copied.textContent='주문서 텍스트가 복사되었습니다. 런칭 후에는 이 내용이 그대로 공방으로 전달됩니다.'; }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=lastSheetText; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(err){ copied.textContent='복사가 지원되지 않는 환경입니다. 주문서 내용을 화면에서 확인해 주세요.'; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastSheetText).then(done, fallback); }
+    else fallback();
+  });
+}
+
+/* ---------------- preload sprites ---------------- */
+function preload(){
+  var urls=[];
+  CAT.charm.forEach(function(c){ var f=charmFile(c.id); if(f && urls.indexOf(f)<0) urls.push(f); });
+  Object.keys(LINES).forEach(function(k){ if(urls.indexOf(LINES[k].file)<0) urls.push(LINES[k].file); });
+  CAT.base.forEach(function(b){ if(urls.indexOf(b.img)<0) urls.push(b.img); });
+  ['birthstone','milgrain','nameplate'].forEach(function(k){
+    for(var m=1;m<=12;m++){ var u='assets/layers/charm-'+k+'-'+pad2(m)+'.webp'; if(urls.indexOf(u)<0) urls.push(u); }
+  });
+  urls.forEach(function(u){ var i=new Image(); i.src=u; });
+}
+
+/* ---------------- boot ---------------- */
+load();
+renderBaseChips(); renderTierChips(); renderCharmChips(); renderBioChips();
+buildStage();
+refreshAll();
+wireEvents(); wirePhoto(); wireModal(); preload();
+window.__zm = { state:function(){ return state; }, set:function(k,v){ state[k]=v; refreshAll(); }, toggleCharm:toggleCharm, toggleTier:toggleTier, total:totalPrice };
+})();
+</script>
+</body>
+</html>
