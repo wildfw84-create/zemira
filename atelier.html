@@ -474,6 +474,7 @@ img{-webkit-user-drag:none}
         <div class="sec-head"><span class="num">01</span><h2>베이스 선택</h2><span class="sec-note">3종 · 앞장식 100% 공용</span></div>
         <div class="base-grid" id="grpBase" role="group" aria-label="베이스"></div>
         <div class="colbar" id="colLeather" hidden></div>
+        <div class="colbar" id="colCord" hidden></div>
         <p class="layernote">앞장식 3줄과 참은 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환됩니다. 고양이 슬림 코드에는 목에 걸리면 스스로 분리되는 <b>자석 브레이크어웨이</b>가 기본 적용됩니다.</p>
       </section>
 
@@ -613,10 +614,19 @@ var LEATHERS = [
  {k:'taupe',    name:'에토프 브라운', sub:'웜 토프·카멜',          sw:'assets/layers/swatch-leather-taupe.webp',    css:'radial-gradient(circle at 34% 30%,#c9a983 0%,#8b7157 58%,#4a3a2b 100%)'},
  {k:'ivory',    name:'크림 아이보리', sub:'소프트 크림',            sw:'assets/layers/swatch-leather-ivory.webp',    css:'radial-gradient(circle at 34% 30%,#fffaf0 0%,#e2d6bf 58%,#a89a80 100%)'}
 ];
+/* 고양이 슬림 코드 5컬러 — 베이비 핑크가 기본, 나머지 4색은 픽셀 리컬러 WebP */
+var CORDS = [
+ {k:'pink',     name:'베이비 핑크',  sub:'시그니처 소프트 핑크', sw:'assets/layers/swatch-cord-pink.webp',     css:'radial-gradient(circle at 34% 30%,#f8dfe3 0%,#e7bcc3 58%,#b88d96 100%)'},
+ {k:'ivory',    name:'크림 아이보리', sub:'소프트 크림',          sw:'assets/layers/swatch-cord-ivory.webp',    css:'radial-gradient(circle at 34% 30%,#fffaf0 0%,#e8dfd1 58%,#a89a80 100%)'},
+ {k:'black',    name:'젯 블랙',      sub:'클래식 블랙 나파',      sw:'assets/layers/swatch-cord-black.webp',    css:'radial-gradient(circle at 34% 30%,#4a4a50 0%,#262424 58%,#070708 100%)'},
+ {k:'burgundy', name:'딥 버건디',    sub:'ZÉMIRA 시그니처 와인', sw:'assets/layers/swatch-cord-burgundy.webp', css:'radial-gradient(circle at 34% 30%,#a2354d 0%,#5c1625 58%,#2a0710 100%)'},
+ {k:'forest',   name:'포레스트 그린', sub:'딥 포레스트 그린',      sw:'assets/layers/swatch-cord-forest.webp',   css:'radial-gradient(circle at 34% 30%,#3f7a5e 0%,#1f4232 58%,#0b1c14 100%)'}
+];
 
 var CAT = {
   base: [
-    {id:'cord',    name:'고양이 슬림 코드',   sub:'1.8mm 나파 가죽 · 베이비 핑크 · 자석 브레이크어웨이', short:'기본 포함', add:0,     img:'assets/layers/base-cord-pink.jpg'},
+    {id:'cord',    name:'고양이 슬림 코드',   sub:'1.8mm 나파 가죽 5컬러 · 자석 브레이크어웨이', short:'기본 포함', add:0,     img:'assets/layers/base-cord-pink.jpg',
+      imgs:{pink:'assets/layers/base-cord-pink.jpg', ivory:'assets/layers/base-cord-ivory.webp', black:'assets/layers/base-cord-black.webp', burgundy:'assets/layers/base-cord-burgundy.webp', forest:'assets/layers/base-cord-forest.webp'}},
     {id:'leather', name:'강아지 넓은 가죽 칼라', sub:'천연 나파 가죽 4컬러 · 실버 엔드캡·리벳', short:'+65,000원', add:65000, img:'assets/layers/base-leather-black.jpg',
       imgs:{black:'assets/layers/base-leather-black.jpg', burgundy:'assets/layers/base-leather-burgundy.webp', taupe:'assets/layers/base-leather-taupe.webp', ivory:'assets/layers/base-leather-ivory.webp'}},
     {id:'chain',   name:'풀 실버 체인',        sub:'아젠티움 935 실버 넥 체인',                     short:'+45,000원', add:45000, img:'assets/layers/base-chain-silver.jpg'}
@@ -658,7 +668,7 @@ var ICONS = {
 };
 
 var KEY='zemira.atelier.v4';
-var DEFAULTS={base:'leather', leatherCol:'black', tier2:'pearl', tier3:'station', tier2Col:'w', tier3Col:'w',
+var DEFAULTS={base:'leather', leatherCol:'black', cordCol:'pink', tier2:'pearl', tier3:'station', tier2Col:'w', tier3Col:'w',
   charmL:['crest'], charmR:['milgrainBio'],
   slotCol:{L0:'w', L1:'w', R0:'09', R1:'w'},
   name:'끈끈이', font:'sans'};
@@ -672,10 +682,12 @@ function charmObj(id){ return byId(CAT.charm,id); }
 function charmData(id){ var c=charmObj(id); return c ? CHARMS[c.sprite] : null; }
 function stoneBy(k){ for(var i=0;i<STONES.length;i++) if(STONES[i].k===k) return STONES[i]; return STONES[0]; }
 function leatherBy(k){ for(var i=0;i<LEATHERS.length;i++) if(LEATHERS[i].k===k) return LEATHERS[i]; return LEATHERS[0]; }
+function cordBy(k){ for(var i=0;i<CORDS.length;i++) if(CORDS[i].k===k) return CORDS[i]; return CORDS[0]; }
 function stoneLabel(k){ if(!k || k==='w') return STONES[0].short; var o=stoneBy(k); if(o.k===k) return parseInt(k,10)+'월 '+o.name; return STONES[0].short; }
 function baseLabel(b){
   b = b || byId(CAT.base, state.base) || CAT.base[0];
   if(b.id==='leather') return b.name+' ('+leatherBy(state.leatherCol).name+')';
+  if(b.id==='cord') return b.name+' ('+cordBy(state.cordCol).name+')';
   return b.name;
 }
 function lineColorLabel(layer){
@@ -696,6 +708,7 @@ function load(){
     var o=JSON.parse(raw); if(!o || typeof o!=='object') return;
     if(byId(CAT.base,o.base)) state.base=o.base;
     if(typeof o.leatherCol==='string' && leatherBy(o.leatherCol).k===o.leatherCol) state.leatherCol=o.leatherCol;
+    if(typeof o.cordCol==='string' && cordBy(o.cordCol).k===o.cordCol) state.cordCol=o.cordCol;
     state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
     state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
     if(Array.isArray(o.charmL)) state.charmL=o.charmL.filter(function(x){return charmObj(x);}).slice(0,2);
@@ -743,7 +756,13 @@ function charmSrc(side, idx, id){
 
 /* ---------------- render stage ---------------- */
 var baseImg=$('baseImg');
-function baseFile(b){ if(b.imgs) return b.imgs[leatherBy(state.leatherCol).k] || b.img; return b.img; }
+function baseFile(b){
+  if(b.imgs){
+    var key = (b.id==='cord') ? cordBy(state.cordCol).k : leatherBy(state.leatherCol).k;
+    return b.imgs[key] || b.img;
+  }
+  return b.img;
+}
 function renderBase(){
   var b=byId(CAT.base, state.base)||CAT.base[0];
   var src=baseFile(b);
@@ -912,9 +931,10 @@ function layerSummaryHTML(){
 /* ---------------- stone / leather colour bars ---------------- */
 function dotsHTML(kind, cur, attr){
   var h='<span class="dots">';
-  if(kind==='leather'){
-    LEATHERS.forEach(function(o){
-      h+='<button type="button" class="dot leather'+(o.k===cur?' on':'')+'" data-kind="leather" '+attr+' data-col="'+o.k+'" title="'+o.name+'" aria-label="'+o.name+' · '+o.sub+'" aria-pressed="'+(o.k===cur)+'" style="background-image:url(\''+o.sw+'\')"></button>';
+  if(kind==='leather' || kind==='cord'){
+    var list = (kind==='cord') ? CORDS : LEATHERS;
+    list.forEach(function(o){
+      h+='<button type="button" class="dot leather'+(o.k===cur?' on':'')+'" data-kind="'+kind+'" '+attr+' data-col="'+o.k+'" title="'+o.name+'" aria-label="'+o.name+' · '+o.sub+'" aria-pressed="'+(o.k===cur)+'" style="background-image:url(\''+o.sw+'\')"></button>';
     });
     return h+'</span>';
   }
@@ -931,6 +951,14 @@ function renderColBars(){
       elL.hidden=false;
       elL.innerHTML='<span class="cb-tag">가죽 컬러</span>'+dotsHTML('leather', state.leatherCol, 'data-leather="1"')+'<em class="cb-name">'+lc.name+' <small>'+lc.sub+'</small></em>';
     } else { elL.hidden=true; elL.innerHTML=''; }
+  }
+  var elC=$('colCord');
+  if(elC){
+    if(state.base==='cord'){
+      var cc=cordBy(state.cordCol);
+      elC.hidden=false;
+      elC.innerHTML='<span class="cb-tag">코드 컬러</span>'+dotsHTML('cord', state.cordCol, 'data-cord="1"')+'<em class="cb-name">'+cc.name+' <small>'+cc.sub+'</small></em>';
+    } else { elC.hidden=true; elC.innerHTML=''; }
   }
   var el2=$('colTier2');
   var t2=byId(CAT.tiers[2], state.tier2);
@@ -1078,10 +1106,11 @@ function wireEvents(){
     while(el && el!==this && !(el.classList && el.classList.contains('dot'))) el=el.parentNode;
     if(!el || el===this) return;
     var col=el.getAttribute('data-col'), kind=el.getAttribute('data-kind');
-    var t=el.getAttribute('data-tier'), sl=el.getAttribute('data-slot'), lth=el.getAttribute('data-leather');
+    var t=el.getAttribute('data-tier'), sl=el.getAttribute('data-slot'), lth=el.getAttribute('data-leather'), crd=el.getAttribute('data-cord');
     if(t){ state['tier'+t+'Col']=col; }
     else if(sl){ state.slotCol[sl]=col; }
     else if(lth){ state.leatherCol=leatherBy(col).k; }
+    else if(crd){ state.cordCol=cordBy(col).k; }
     refreshAll();
   });
   $('nameInput').addEventListener('input', function(){
