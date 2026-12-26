@@ -188,8 +188,8 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 .sig-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
 .sig-tile{border:1px solid var(--line);background:var(--ivory);border-radius:0;display:flex;flex-direction:column;min-width:0;transition:border-color .25s}
 .sig-tile:hover{border-color:rgba(61,12,25,.45)}
-.sig-img{aspect-ratio:4/5;display:grid;place-items:center;padding:16px;overflow:hidden}
-.sig-img img{max-height:84%;max-width:74%;width:auto;height:auto;object-fit:contain;transition:transform .3s}
+.sig-img{aspect-ratio:4/5;overflow:hidden;background:#f5f1e8}
+.sig-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .3s}
 .sig-tile:hover .sig-img img{transform:scale(1.03)}
 .sig-tt{padding:16px 16px 18px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px}
 .sig-tt h3{grid-column:1/-1;margin:0;font-family:var(--kr-display);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
@@ -554,19 +554,19 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
       <div class="sig-tiles">
         <article class="sig-tile reveal">
-          <div class="sig-img"><img src="assets/layers/charm-heart-w.webp" alt="하트 컷 참" width="82" height="128" loading="lazy"></div>
+          <div class="sig-img"><img src="assets/sig_heart.jpg" alt="하트 컷 참 — 하트 컷 화이트 다이아몬드 베젤과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
           <div class="sig-tt"><h3>하트 컷</h3><span>화이트 스톤 · 베젤 세팅</span><em>+35,000</em></div>
         </article>
         <article class="sig-tile reveal d1">
-          <div class="sig-img"><img src="assets/layers/charm-star-w.webp" alt="별 참" width="105" height="148" loading="lazy"></div>
+          <div class="sig-img"><img src="assets/sig_star.jpg" alt="별 참 — 마퀴즈 컷 다이아몬드 5개 방사형 베젤과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
           <div class="sig-tt"><h3>별</h3><span>마퀴즈 5개 방사형</span><em>+50,000</em></div>
         </article>
         <article class="sig-tile reveal d2">
-          <div class="sig-img"><img src="assets/layers/charm-nameplate-w.webp" alt="오벌 네임택 참" width="88" height="172" loading="lazy"></div>
+          <div class="sig-img"><img src="assets/sig_nameplate.jpg" alt="오벌 네임택 참 — 유광 오벌 실버 네임택과 상단 블루 사파이어 탄생석, 일자형 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
           <div class="sig-tt"><h3>오벌 네임택</h3><span>이름 각인 + 탄생석 1알</span><em>+25,000</em></div>
         </article>
         <article class="sig-tile reveal d3">
-          <div class="sig-img"><img src="assets/layers/charm-crest.webp" alt="황실 크레스트 코인 참" width="121" height="165" loading="lazy"></div>
+          <div class="sig-img"><img src="assets/sig_crest.jpg" alt="황실 크레스트 코인 참 — 밀그레인 테두리, 왕관과 방패, 사자 양각 코인과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
           <div class="sig-tt"><h3>황실 크레스트 코인</h3><span>밀그레인 · 왕관 사자 양각</span><em>+45,000</em></div>
         </article>
       </div>
@@ -629,7 +629,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
           </blockquote>
         </div>
         <figure class="her-fig reveal d1">
-          <img src="assets/fine-jewelry-charms-4.jpg" alt="버건디 벨벳 트레이 위에 놓인 선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1200" height="675" loading="lazy">
+          <img src="assets/fine-jewelry-charms-4.jpg" alt="버건디 벨벳 트레이 위에 놓인 선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1344" height="756" loading="lazy">
           <figcaption><b>Fine Jewelry Charms</b><span>Sunburst · Padlock &amp; Key · Hoop · Roman Bar</span></figcaption>
         </figure>
       </div>
@@ -763,7 +763,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
         <figure class="lb-item w7 reveal">
           <button type="button" class="lb-shot wide" data-lb="3" aria-label="화보 크게 보기: 베젤 일체형 5종 참 컬렉션">
-            <img src="assets/bezel-collection-5.jpg" alt="버건디 벨벳 트레이 위 베젤 일체형 참 다섯 개: 하트 컷, 뼈다귀, 별, 원형 탄생석, COCO 오벌 네임택" width="1200" height="675" loading="lazy">
+            <img src="assets/bezel-collection-5.jpg" alt="버건디 벨벳 트레이 위 베젤 일체형 참 다섯 개: 하트 컷, 뼈다귀, 별, 원형 탄생석, COCO 오벌 네임택" width="1344" height="756" loading="lazy">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption class="lb-cap">
@@ -775,7 +775,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
         <figure class="lb-item w5 reveal d1">
           <button type="button" class="lb-shot sq" data-lb="4" aria-label="화보 크게 보기: 시그니처 참 4종 세트">
-            <img src="assets/signature-charms-4.jpg" alt="황실 크레스트 코인, 사파이어 베젤, 파베 뼈다귀, 아코야 진주 드롭 참 네 개" width="1080" height="810" loading="lazy">
+            <img src="assets/signature-charms-4.jpg" alt="황실 크레스트 코인, 사파이어 베젤, 파베 뼈다귀, 아코야 진주 드롭 참 네 개" width="1152" height="864" loading="lazy">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption class="lb-cap">
@@ -787,7 +787,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
         <figure class="lb-item w7 reveal">
           <button type="button" class="lb-shot wide" data-lb="5" aria-label="화보 크게 보기: 파인 주얼리 참 4종 세트">
-            <img src="assets/fine-jewelry-charms-4.jpg" alt="선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1200" height="675" loading="lazy">
+            <img src="assets/fine-jewelry-charms-4.jpg" alt="선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1344" height="756" loading="lazy">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption class="lb-cap">
@@ -799,7 +799,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
         <figure class="lb-item w5 reveal d1">
           <button type="button" class="lb-shot wide" data-lb="6" aria-label="화보 크게 보기: 블랙 가죽 칼라 3줄 레이어드">
-            <img src="assets/hero-black-leather.jpg" alt="블랙 가죽 칼라에 실버 커브 체인, 아코야 진주 줄, 스테이션 파베 줄 3줄 레이어드와 황실 크레스트 코인, 사파이어 참" width="1200" height="675" loading="lazy">
+            <img src="assets/hero-black-leather.jpg" alt="블랙 가죽 칼라에 실버 커브 체인, 아코야 진주 줄, 스테이션 파베 줄 3줄 레이어드와 황실 크레스트 코인, 사파이어 참" width="1344" height="756" loading="lazy">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption class="lb-cap">
@@ -821,7 +821,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
 
       <div class="arch-grid">
         <article class="base-card reveal">
-          <figure class="bc-img"><img src="assets/layers/base-cord-pink.jpg" alt="베이비 핑크 고양이 슬림 코드와 실버 O링" width="1200" height="675" loading="lazy"></figure>
+          <figure class="bc-img"><img src="assets/arch-base-cord.jpg" alt="베이비 핑크 고양이 슬림 코드와 실버 O링" width="1344" height="756" loading="lazy"></figure>
           <div class="bc-body">
             <span class="tag">Base 01 — Cat</span>
             <h3>고양이 슬림 코드</h3>
@@ -833,7 +833,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
           </div>
         </article>
         <article class="base-card reveal d1">
-          <figure class="bc-img"><img src="assets/layers/base-leather-black.jpg" alt="블랙 넓은 가죽 칼라와 실버 엔드캡·리벳·O링" width="1200" height="675" loading="lazy"></figure>
+          <figure class="bc-img"><img src="assets/arch-base-leather-black.jpg" alt="블랙 넓은 가죽 칼라와 실버 엔드캡·리벳·O링" width="1344" height="756" loading="lazy"></figure>
           <div class="bc-body">
             <span class="tag">Base 02 — Dog</span>
             <h3>강아지 넓은 가죽 칼라</h3>
@@ -845,7 +845,7 @@ body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-
           </div>
         </article>
         <article class="base-card reveal d2">
-          <figure class="bc-img"><img src="assets/layers/base-chain-silver.jpg" alt="아젠티움 935 실버 넥 체인과 O링" width="1200" height="675" loading="lazy"></figure>
+          <figure class="bc-img"><img src="assets/arch-base-chain-silver.jpg" alt="아젠티움 935 실버 넥 체인과 O링" width="1344" height="756" loading="lazy"></figure>
           <div class="bc-body">
             <span class="tag">Base 03 — Chain</span>
             <h3>풀 실버 체인</h3>
