@@ -9,14 +9,14 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400..500;1,400..500&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400..500;1,400..500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ============================================================
    ZÉMIRA ATELIER — 실사 스튜디오 2D 레이어 합성 커스텀 뷰어
    명품 하이 주얼리 하우스 UI — 아이보리 #f5f1e8 · 잉크 #1d1c1c
    딥 와인 #170609 — 스테이지 · 모달 강조 · CTA 포인트
-   radius 0 · 1px 헤어라인 · Bodoni Moda / Noto Serif KR / Pretendard
+   radius 0 · 1px 헤어라인 · Bodoni Moda (영문) / Pretendard (한글 고딕)
    ============================================================ */
 :root{
   --white:#fcfbf8; --ivory:#f5f1e8; --stone:#eae4d8;
@@ -25,10 +25,11 @@
   --cream:#fbf6ec; --on-d-2:#ded5c8; --on-d-3:rgba(232,221,205,.6);
   --gold:#9a7b46; --gold-soft:#c8ad80;
   --line:rgba(29,28,28,.16); --line-soft:rgba(29,28,28,.09); --line-on-dark:rgba(200,173,128,.24);
-  --display:"Bodoni Moda","Noto Serif KR",serif;
-  --kr-display:"Noto Serif KR",serif;
-  --display-it:"Cormorant Garamond","Noto Serif KR",serif;
-  --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --serif:"Bodoni Moda","Cormorant Garamond","Pretendard",-apple-system,sans-serif;
+  --display:var(--serif);
+  --kr-display:var(--serif);
+  --display-it:"Cormorant Garamond","Bodoni Moda","Pretendard",-apple-system,sans-serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -70,7 +71,7 @@ img{-webkit-user-drag:none}
   color:#4a4f58;font-weight:700;letter-spacing:.01em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.18);
   opacity:.92}
 .engrave.sans{font-family:"Pretendard Variable","Pretendard",sans-serif}
-.engrave.roman{font-family:"Bodoni Moda","Noto Serif KR",serif;font-weight:600;letter-spacing:.04em}
+.engrave.roman{font-family:var(--serif);font-weight:600;letter-spacing:.04em}
 .engrave[hidden]{display:none}
 
 .stage-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px 26px;pointer-events:none;z-index:3;
@@ -326,6 +327,8 @@ img{-webkit-user-drag:none}
   -webkit-tap-highlight-color:transparent;transition:transform .1s}
 .dot:active{transform:scale(.92)}
 .dot.on{box-shadow:0 0 0 2px var(--white), 0 0 0 3px var(--ink)}
+.dot.leather{width:26px;height:26px;background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:0}
+.cb-name small{font-size:10px;color:var(--ink-3);margin-left:4px;letter-spacing:0}
 .slotcols{display:flex;flex-direction:column;gap:0}
 .slotcols:empty{display:none}
 .sce{margin-top:8px;padding:8px 10px 9px;border-radius:0;border:1px solid var(--line);background:var(--white)}
@@ -466,6 +469,7 @@ img{-webkit-user-drag:none}
       <section class="sec" id="step1">
         <div class="sec-head"><span class="num">01</span><h2>베이스 선택</h2><span class="sec-note">3종 · 앞장식 100% 공용</span></div>
         <div class="base-grid" id="grpBase" role="group" aria-label="베이스"></div>
+        <div class="colbar" id="colLeather" hidden></div>
         <p class="layernote">앞장식 3줄과 참은 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환됩니다. 고양이 슬림 코드에는 목에 걸리면 스스로 분리되는 <b>자석 브레이크어웨이</b>가 기본 적용됩니다.</p>
       </section>
 
@@ -574,7 +578,7 @@ img{-webkit-user-drag:none}
 'use strict';
 var W=1200, H=675;
 var LINES = {"line1":{"file":"assets/layers/line1-chain.webp","x":300.9,"y":290.2,"w":594,"h":72},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":327.7,"y":345.5,"w":537,"h":159},"station3":{"file":"assets/layers/line3-station.webp","x":309.8,"y":361.6,"w":578,"h":196,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":327.7,"y":345.5,"w":537,"h":150,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":327.7,"y":345.5,"w":537,"h":158,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":309.8,"y":358.0,"w":578,"h":200,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":327.7,"y":345.5,"w":537,"h":170},"dchain3":{"file":"assets/layers/line3-chain.webp","x":309.8,"y":358.0,"w":578,"h":206}};
-var CHARMS = {"crest":{"file":"assets/layers/charm-crest.webp","w":108.0,"h":147.3,"gx":60.0,"gy":23.1,"sw":121,"sh":165},"milgrain":{"file":"assets/layers/charm-milgrain-w.webp","w":70.5,"h":108.9,"gx":39.0,"gy":23.1,"sw":79,"sh":122,"stem":"charm-milgrain","stone":true},"heart":{"file":"assets/layers/charm-heart-w.webp","w":73.2,"h":114.3,"gx":39.56,"gy":23.56,"sw":82,"sh":128,"stem":"charm-heart","stone":true},"bone":{"file":"assets/layers/charm-bone-w.webp","w":135.7,"h":105.4,"gx":76.48,"gy":30.98,"sw":152,"sh":118,"stem":"charm-bone","stone":true},"star":{"file":"assets/layers/charm-star-w.webp","w":93.8,"h":132.1,"gx":51.74,"gy":21.85,"sw":105,"sh":148,"stem":"charm-star","stone":true},"birthstone":{"file":"assets/layers/charm-birthstone-w.webp","w":64.3,"h":105.4,"gx":35.04,"gy":23.08,"sw":72,"sh":118,"stem":"charm-birthstone","stone":true},"nameplate":{"file":"assets/layers/charm-nameplate-w.webp","w":78.6,"h":153.6,"gx":43.94,"gy":25.03,"sw":88,"sh":172,"stem":"charm-nameplate","stone":true},"facetHeart":{"file":"assets/layers/charm-facetheart-w.webp","w":75.9,"h":121.4,"gx":60.0,"gy":23.1,"sw":85,"sh":136,"stem":"charm-facetheart","stone":true},"sunburst":{"file":"assets/layers/charm-sunburst-w.webp","w":87.5,"h":127.7,"gx":49.0,"gy":23.1,"sw":98,"sh":143,"stem":"charm-sunburst","stone":true},"lockkey":{"file":"assets/layers/charm-lockkey.webp","w":113.4,"h":147.3,"gx":66.0,"gy":23.1,"sw":127,"sh":165,"dual":62.5,"gx1":31.0,"gx2":101.0},"pearlDrop":{"file":"assets/layers/charm-pearldrop-w-pw.webp","w":66.1,"h":130.4,"gx":40.0,"gy":23.1,"sw":74,"sh":146,"stem":"charm-pearldrop","stone":true,"pearl":true}};
+var CHARMS = {"crest":{"file":"assets/layers/charm-crest.webp","w":108.0,"h":147.3,"gx":60.0,"gy":23.1,"sw":121,"sh":165},"milgrain":{"file":"assets/layers/charm-milgrain-w.webp","w":70.5,"h":108.9,"gx":39.0,"gy":23.1,"sw":79,"sh":122,"stem":"charm-milgrain","stone":true},"heart":{"file":"assets/layers/charm-heart-w.webp","w":73.2,"h":114.3,"gx":39.56,"gy":23.56,"sw":82,"sh":128,"stem":"charm-heart","stone":true},"bone":{"file":"assets/layers/charm-bone-w.webp","w":135.7,"h":105.4,"gx":76.48,"gy":30.98,"sw":152,"sh":118,"stem":"charm-bone","stone":true},"star":{"file":"assets/layers/charm-star-w.webp","w":93.8,"h":132.1,"gx":51.74,"gy":21.85,"sw":105,"sh":148,"stem":"charm-star","stone":true},"birthstone":{"file":"assets/layers/charm-birthstone-w.webp","w":64.3,"h":105.4,"gx":35.04,"gy":23.08,"sw":72,"sh":118,"stem":"charm-birthstone","stone":true},"nameplate":{"file":"assets/layers/charm-nameplate-w.webp","w":78.6,"h":153.6,"gx":43.94,"gy":25.03,"sw":88,"sh":172,"stem":"charm-nameplate","stone":true},"facetHeart":{"file":"assets/layers/charm-facetheart-w.webp","w":75.9,"h":121.4,"gx":60.0,"gy":23.1,"sw":85,"sh":136,"stem":"charm-facetheart","stone":true},"sunburst":{"file":"assets/layers/charm-sunburst-w.webp","w":87.5,"h":127.7,"gx":49.0,"gy":23.1,"sw":98,"sh":143,"stem":"charm-sunburst","stone":true},"lockkey":{"file":"assets/layers/charm-lockkey.webp","w":113.4,"h":147.3,"gx":66.0,"gy":23.1,"sw":127,"sh":165,"dual":62.5,"gx1":31.0,"gx2":101.0},"pearlDrop":{"file":"assets/layers/charm-pearldrop-w.webp","w":63.4,"h":132.1,"gx":35.0,"gy":23.1,"sw":71,"sh":148,"stem":"charm-pearldrop","stone":true}};
 var SC = 1200/1344;
 
 /* ---------- O링 기하 (1200×675 캔버스 좌표) ---------- */
@@ -598,20 +602,24 @@ var STONES = [
  {k:'11', name:'시트린',      sw:'radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)'},
  {k:'12', name:'탄자나이트',  sw:'radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)'}
 ];
-var PEARLS = [
- {k:'pw', name:'화이트 진주', sw:'radial-gradient(circle at 34% 30%,#fffaf2 0%,#f0e4cf 58%,#cbb795 100%)'},
- {k:'pb', name:'블랙 진주',   sw:'radial-gradient(circle at 34% 30%,#9a9ea8 0%,#2c2e34 56%,#0e0f12 100%)'}
+/* 아코야 진주는 화이트 단일 */
+var LEATHERS = [
+ {k:'black',    name:'젯 블랙',      sub:'클래식 블랙 나파',    sw:'assets/layers/swatch-leather-black.webp',    css:'radial-gradient(circle at 34% 30%,#4a4a50 0%,#1a1a1d 58%,#070708 100%)'},
+ {k:'burgundy', name:'딥 버건디',    sub:'ZÉMIRA 시그니처 와인',   sw:'assets/layers/swatch-leather-burgundy.webp', css:'radial-gradient(circle at 34% 30%,#a2354d 0%,#5e1526 58%,#2a0710 100%)'},
+ {k:'taupe',    name:'에토프 브라운', sub:'웜 토프·카멜',          sw:'assets/layers/swatch-leather-taupe.webp',    css:'radial-gradient(circle at 34% 30%,#c9a983 0%,#8b7157 58%,#4a3a2b 100%)'},
+ {k:'ivory',    name:'크림 아이보리', sub:'소프트 크림',            sw:'assets/layers/swatch-leather-ivory.webp',    css:'radial-gradient(circle at 34% 30%,#fffaf0 0%,#e2d6bf 58%,#a89a80 100%)'}
 ];
 
 var CAT = {
   base: [
     {id:'cord',    name:'고양이 슬림 코드',   sub:'1.8mm 나파 가죽 · 베이비 핑크 · 자석 브레이크어웨이', short:'기본 포함', add:0,     img:'assets/layers/base-cord-pink.jpg'},
-    {id:'leather', name:'강아지 넓은 가죽 칼라', sub:'천연 가죽 · 블랙 · 실버 엔드캡·리벳',           short:'+65,000원', add:65000, img:'assets/layers/base-leather-black.jpg'},
+    {id:'leather', name:'강아지 넓은 가죽 칼라', sub:'천연 나파 가죽 4컬러 · 실버 엔드캡·리벳', short:'+65,000원', add:65000, img:'assets/layers/base-leather-black.jpg',
+      imgs:{black:'assets/layers/base-leather-black.jpg', burgundy:'assets/layers/base-leather-burgundy.webp', taupe:'assets/layers/base-leather-taupe.webp', ivory:'assets/layers/base-leather-ivory.webp'}},
     {id:'chain',   name:'풀 실버 체인',        sub:'아젠티움 935 실버 넥 체인',                     short:'+45,000원', add:45000, img:'assets/layers/base-chain-silver.jpg'}
   ],
   tiers: {
     2: [
-      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 진주 한 줄 · 화이트/블랙', add:30000, layer:'pearl2',   ic:'lPearl'},
+      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 화이트 아코야 진주 한 줄', add:30000, layer:'pearl2',   ic:'lPearl'},
       {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤',     add:45000, layer:'station2', ic:'lStation'},
       {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',               add:40000, layer:'pave2',    ic:'lPave'},
       {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',         add:15000, layer:'dchain2',   ic:'lChain'}
@@ -645,11 +653,10 @@ var ICONS = {
   lStation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.8 8.2c3 4.6 15.4 4.6 18.4 0" stroke-width="1.2"/><rect x="5.6" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 7.4 12.4)"/><rect x="10.2" y="12.4" width="3.6" height="3.6" rx="1" transform="rotate(45 12 14.2)"/><rect x="14.8" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 16.6 12.4)"/></svg>'
 };
 
-var KEY='zemira.atelier.v3';
-var DEFAULTS={base:'leather', tier2:'pearl', tier3:'station', tier2Col:'pw', tier3Col:'w',
+var KEY='zemira.atelier.v4';
+var DEFAULTS={base:'leather', leatherCol:'black', tier2:'pearl', tier3:'station', tier2Col:'w', tier3Col:'w',
   charmL:['crest'], charmR:['milgrainBio'],
   slotCol:{L0:'w', L1:'w', R0:'09', R1:'w'},
-  slotPearl:{L0:'pw', L1:'pw', R0:'pw', R1:'pw'},
   name:'끈끈이', font:'sans'};
 var state = JSON.parse(JSON.stringify(DEFAULTS));
 
@@ -660,20 +667,21 @@ function pad2(n){ return (n<10?'0':'')+n; }
 function charmObj(id){ return byId(CAT.charm,id); }
 function charmData(id){ var c=charmObj(id); return c ? CHARMS[c.sprite] : null; }
 function stoneBy(k){ for(var i=0;i<STONES.length;i++) if(STONES[i].k===k) return STONES[i]; return STONES[0]; }
-function pearlBy(k){ for(var i=0;i<PEARLS.length;i++) if(PEARLS[i].k===k) return PEARLS[i]; return PEARLS[0]; }
+function leatherBy(k){ for(var i=0;i<LEATHERS.length;i++) if(LEATHERS[i].k===k) return LEATHERS[i]; return LEATHERS[0]; }
 function stoneLabel(k){ if(!k || k==='w') return STONES[0].short; var o=stoneBy(k); if(o.k===k) return parseInt(k,10)+'월 '+o.name; return STONES[0].short; }
-function pearlLabel(k){ return pearlBy(k).name; }
+function baseLabel(b){
+  b = b || byId(CAT.base, state.base) || CAT.base[0];
+  if(b.id==='leather') return b.name+' ('+leatherBy(state.leatherCol).name+')';
+  return b.name;
+}
 function lineColorLabel(layer){
-  if(layer==='pearl2') return pearlLabel(state.tier2Col);
   if(layer==='station2'||layer==='pave2') return stoneLabel(state.tier2Col);
   if(layer==='station3'||layer==='pave3') return stoneLabel(state.tier3Col);
   return '';
 }
 function slotColorLabel(side, idx, id){
-  var d=charmData(id); if(!d || !(d.stone||d.pearl)) return '';
-  var k=side+idx; var s=stoneLabel(state.slotCol[k]);
-  if(d.pearl) s += ' · '+pearlLabel(state.slotPearl[k]);
-  return s;
+  var d=charmData(id); if(!d || !d.stone) return '';
+  var k=side+idx; return stoneLabel(state.slotCol[k]);
 }
 function defaultStone(id){ return (id==='birthstone'||id==='milgrainBio') ? '09' : 'w'; }
 
@@ -683,6 +691,7 @@ function load(){
     var raw=localStorage.getItem(KEY); if(!raw) return;
     var o=JSON.parse(raw); if(!o || typeof o!=='object') return;
     if(byId(CAT.base,o.base)) state.base=o.base;
+    if(typeof o.leatherCol==='string' && leatherBy(o.leatherCol).k===o.leatherCol) state.leatherCol=o.leatherCol;
     state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
     state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
     if(Array.isArray(o.charmL)) state.charmL=o.charmL.filter(function(x){return charmObj(x);}).slice(0,2);
@@ -690,7 +699,6 @@ function load(){
     if(typeof o.tier2Col==='string') state.tier2Col=o.tier2Col;
     if(typeof o.tier3Col==='string') state.tier3Col=o.tier3Col;
     if(o.slotCol && typeof o.slotCol==='object'){ ['L0','L1','R0','R1'].forEach(function(k){ if(typeof o.slotCol[k]==='string') state.slotCol[k]=o.slotCol[k]; }); }
-    if(o.slotPearl && typeof o.slotPearl==='object'){ ['L0','L1','R0','R1'].forEach(function(k){ if(typeof o.slotPearl[k]==='string') state.slotPearl[k]=o.slotPearl[k]; }); }
     if(typeof o.name==='string' && o.name.length<=10) state.name=o.name;
     if(o.font==='sans'||o.font==='roman') state.font=o.font;
   }catch(e){}
@@ -726,20 +734,20 @@ function charmSrc(side, idx, id){
   if(!d.stone) return d.file;
   var k=side+idx;
   var col=stoneBy(state.slotCol[k]).k;
-  if(d.pearl){ var p=pearlBy(state.slotPearl[k]).k; return 'assets/layers/'+d.stem+'-'+col+'-'+p+'.webp'; }
   return 'assets/layers/'+d.stem+'-'+col+'.webp';
 }
 
 /* ---------------- render stage ---------------- */
 var baseImg=$('baseImg');
+function baseFile(b){ if(b.imgs) return b.imgs[leatherBy(state.leatherCol).k] || b.img; return b.img; }
 function renderBase(){
   var b=byId(CAT.base, state.base)||CAT.base[0];
-  if(baseImg.getAttribute('src')!==b.img) baseImg.src=b.img;
-  baseImg.alt='ZÉMIRA 실사 스튜디오 화보 — '+b.name+' 조합';
+  var src=baseFile(b);
+  if(baseImg.getAttribute('src')!==src) baseImg.src=src;
+  baseImg.alt='ZÉMIRA 실사 스튜디오 화보 — '+baseLabel(b)+' 조합';
 }
 function lineSrc(key){
   var info=LINES[key];
-  if(key==='pearl2') return state.tier2Col==='pb' ? info.file.replace('.webp','-b.webp') : info.file;
   if(info && info.stone){
     var col = (key==='station2'||key==='pave2') ? state.tier2Col : state.tier3Col;
     var ok=false; for(var i=0;i<STONES.length;i++) if(STONES[i].k===col) ok=true;
@@ -751,8 +759,7 @@ function isStoneKey(k){ for(var i=0;i<STONES.length;i++) if(STONES[i].k===k) ret
 function normalizeTierCol(tier){
   var t=byId(CAT.tiers[tier], state['tier'+tier]); var k='tier'+tier+'Col';
   if(!t) return;
-  if(t.layer==='pearl2'){ if(!(state[k]==='pw'||state[k]==='pb')) state[k]='pw'; }
-  else if(t.layer==='station2'||t.layer==='pave2'||t.layer==='station3'||t.layer==='pave3'){ if(!isStoneKey(state[k])) state[k]='w'; }
+  if(t.layer==='station2'||t.layer==='pave2'||t.layer==='station3'||t.layer==='pave3'){ if(!isStoneKey(state[k])) state[k]='w'; }
 }
 function renderLines(){
   for(var k in lineEls) lineEls[k].hidden = (k!=='line1');
@@ -840,10 +847,11 @@ function charmBillRow(label, list, side){
 function updateBill(){
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var rows='';
-  rows+=billRow('베이스', bt.name, bt.add);
+  rows+=billRow('베이스', baseLabel(bt), bt.add);
   var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
-  rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm · '+lineColorLabel(t2.layer), t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
-  rows+= t3 ? billRow('3단', t3.name+' · 긴 길이 +2.4cm · '+lineColorLabel(t3.layer), t3.add) : '<div class="bill-row"><span>3단 <i>없음</i></span><b>—</b></div>';
+  var l2c=t2?lineColorLabel(t2.layer):'', l3c=t3?lineColorLabel(t3.layer):'';
+  rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm'+(l2c?' · '+l2c:''), t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
+  rows+= t3 ? billRow('3단', t3.name+' · 긴 길이 +2.4cm'+(l3c?' · '+l3c:''), t3.add) : '<div class="bill-row"><span>3단 <i>없음</i></span><b>—</b></div>';
   rows+=charmBillRow('왼쪽 O링 참', state.charmL, 'L');
   rows+=charmBillRow('오른쪽 O링 참', state.charmR, 'R');
   var fn=state.font==='roman'?'로만 세리프':'산세리프';
@@ -897,24 +905,34 @@ function layerSummaryHTML(){
   return '<b>2줄</b> 레이어드 · 1단 실버 커브 체인 → <b>3단 '+b.name+'</b> · 긴 길이(+2.4cm) U자 드레이프 (2단 비움)';
 }
 
-/* ---------------- stone / pearl colour bars ---------------- */
+/* ---------------- stone / leather colour bars ---------------- */
 function dotsHTML(kind, cur, attr){
-  var list = kind==='stone' ? STONES : PEARLS;
   var h='<span class="dots">';
-  list.forEach(function(o){
+  if(kind==='leather'){
+    LEATHERS.forEach(function(o){
+      h+='<button type="button" class="dot leather'+(o.k===cur?' on':'')+'" data-kind="leather" '+attr+' data-col="'+o.k+'" title="'+o.name+'" aria-label="'+o.name+' · '+o.sub+'" aria-pressed="'+(o.k===cur)+'" style="background-image:url(\''+o.sw+'\')"></button>';
+    });
+    return h+'</span>';
+  }
+  STONES.forEach(function(o){
     h+='<button type="button" class="dot'+(o.k===cur?' on':'')+'" data-kind="'+kind+'" '+attr+' data-col="'+o.k+'" title="'+o.name+'" aria-label="'+o.name+'" aria-pressed="'+(o.k===cur)+'" style="background:'+o.sw+'"></button>';
   });
   return h+'</span>';
 }
 function renderColBars(){
+  var elL=$('colLeather');
+  if(elL){
+    if(state.base==='leather'){
+      var lc=leatherBy(state.leatherCol);
+      elL.hidden=false;
+      elL.innerHTML='<span class="cb-tag">가죽 컬러</span>'+dotsHTML('leather', state.leatherCol, 'data-leather="1"')+'<em class="cb-name">'+lc.name+' <small>'+lc.sub+'</small></em>';
+    } else { elL.hidden=true; elL.innerHTML=''; }
+  }
   var el2=$('colTier2');
   var t2=byId(CAT.tiers[2], state.tier2);
   if(t2 && (t2.layer==='station2'||t2.layer==='pave2')){
     el2.hidden=false;
     el2.innerHTML='<span class="cb-tag">2단 스톤 컬러</span>'+dotsHTML('stone', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+stoneLabel(state.tier2Col)+'</em>';
-  } else if(t2 && t2.layer==='pearl2'){
-    el2.hidden=false;
-    el2.innerHTML='<span class="cb-tag">2단 진주</span>'+dotsHTML('pearl', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+pearlLabel(state.tier2Col)+'</em>';
   } else { el2.hidden=true; el2.innerHTML=''; }
   var el3=$('colTier3');
   var t3=byId(CAT.tiers[3], state.tier3);
@@ -929,11 +947,10 @@ function renderColBars(){
     for(var i=0;i<2;i++){
       var cid=list[i]; if(!cid) continue;
       var c=charmObj(cid), d=charmData(cid); if(!c||!d) continue;
-      if(!(d.stone||d.pearl)) continue;
+      if(!d.stone) continue;
       var k=side+i, lab=(side==='L'?'좌':'우')+(i+1);
-      h+='<div class="sce"><div class="sce-head"><b>'+lab+'</b> '+c.name+' <em class="cb-name">'+stoneLabel(state.slotCol[k])+(d.pearl?' · '+pearlLabel(state.slotPearl[k]):'')+'</em></div>';
+      h+='<div class="sce"><div class="sce-head"><b>'+lab+'</b> '+c.name+' <em class="cb-name">'+stoneLabel(state.slotCol[k])+'</em></div>';
       h+='<div class="sce-row"><span class="sce-tag">스톤</span>'+dotsHTML('stone', state.slotCol[k], 'data-slot="'+k+'"')+'</div>';
-      if(d.pearl) h+='<div class="sce-row"><span class="sce-tag">진주</span>'+dotsHTML('pearl', state.slotPearl[k], 'data-pearl="'+k+'"')+'</div>';
       h+='</div>';
     }
     host.innerHTML=h;
@@ -971,7 +988,7 @@ function syncUI(){
   $('npNote').classList.toggle('on', hasName);
   var inp=$('nameInput'); if(inp && document.activeElement!==inp && inp.value!==state.name) inp.value=state.name;
   var bt=byId(CAT.base,state.base)||CAT.base[0];
-  var parts=[bt.name];
+  var parts=[baseLabel(bt)];
   parts.push(tcnt===0 ? '1줄' : (tcnt===1 ? '2줄 레이어드' : '3줄 레이어드'));
   var allc=charmNames(state.charmL).concat(charmNames(state.charmR));
   if(allc.length) parts.push(allc.join(' · '));
@@ -1001,13 +1018,13 @@ function toggleCharm(side, id){
     if(arr.length>=2){
       arr.shift();
       var s0=side.charAt(5).toUpperCase()+'0', s1=side.charAt(5).toUpperCase()+'1';
-      state.slotCol[s0]=state.slotCol[s1]; state.slotPearl[s0]=state.slotPearl[s1];
+      state.slotCol[s0]=state.slotCol[s1];
     }
     arr.push(id);
     var sd=side==='charmL'?'L':'R';
     var nk=sd+(arr.length-1);
     var d=charmData(id);
-    if(d && d.stone){ state.slotCol[nk]=defaultStone(id); if(d.pearl) state.slotPearl[nk]='pw'; }
+    if(d && d.stone){ state.slotCol[nk]=defaultStone(id); }
   }
   state[side]=arr;
   refreshAll();
@@ -1057,10 +1074,10 @@ function wireEvents(){
     while(el && el!==this && !(el.classList && el.classList.contains('dot'))) el=el.parentNode;
     if(!el || el===this) return;
     var col=el.getAttribute('data-col'), kind=el.getAttribute('data-kind');
-    var t=el.getAttribute('data-tier'), sl=el.getAttribute('data-slot'), pl=el.getAttribute('data-pearl');
+    var t=el.getAttribute('data-tier'), sl=el.getAttribute('data-slot'), lth=el.getAttribute('data-leather');
     if(t){ state['tier'+t+'Col']=col; }
-    else if(sl){ if(kind==='pearl') state.slotPearl[sl]=col; else state.slotCol[sl]=col; }
-    else if(pl){ state.slotPearl[pl]=col; }
+    else if(sl){ state.slotCol[sl]=col; }
+    else if(lth){ state.leatherCol=leatherBy(col).k; }
     refreshAll();
   });
   $('nameInput').addEventListener('input', function(){
@@ -1183,8 +1200,8 @@ function buildSpec(){
   var sL = state.charmL.length ? esc(sideStr('L', state.charmL))+' <b>+'+fmt(charmSum(state.charmL))+'원</b>' : '<em>비어 있음</em>';
   var sR = state.charmR.length ? esc(sideStr('R', state.charmR))+' <b>+'+fmt(charmSum(state.charmR))+'원</b>' : '<em>비어 있음</em>';
   lines.push('ZÉMIRA 커스텀 주문서 (데모)');
-  lines.push('· 베이스: '+bt.name+(bt.add?' (+'+fmt(bt.add)+'원)':' (기본 포함)'));
-  html+=zmRow('베이스', esc(bt.name)+(bt.add?' <b>+'+fmt(bt.add)+'원</b>':' <em>· 기본 포함</em>'));
+  lines.push('· 베이스: '+baseLabel(bt)+(bt.add?' (+'+fmt(bt.add)+'원)':' (기본 포함)'));
+  html+=zmRow('베이스', esc(baseLabel(bt))+(bt.add?' <b>+'+fmt(bt.add)+'원</b>':' <em>· 기본 포함</em>'));
   lines.push('· 1단: 실버 커브 체인 (기본 고정 포함)');
   html+=zmRow('1단', '실버 커브 체인 <em>· 1단 고정</em>');
   if(t2){
@@ -1203,7 +1220,7 @@ function buildSpec(){
   var nm = hasName ? (esc(state.name||'—')+' <em>· '+fontName+' 각인</em>') : '<em>네임택 참 미선택</em>';
   lines.push('· 네임택 각인: '+(hasName?(state.name||'—')+' ('+fontName+')':'네임택 참 미선택'));
   html+=zmRow('네임택 각인', nm);
-  html+='<div class="zm-total"><span>총 예상 금액 <em style="font-style:normal;font-weight:400;font-size:11px;color:#857e76">(VAT 포함)</em></span><strong>'+fmt(total)+'원</strong></div>';
+  html+='<div class="zm-total"><span>총 예상 금액 <em style="font-style:normal;font-weight:500;font-size:11px;color:#b49b92">(VAT 포함)</em></span><strong>'+fmt(total)+'원</strong></div>';
   html+='<div class="zm-notes"><h3>런칭 시 안내</h3><ul>'
     +'<li><b>실사 3D 렌더</b> — 공방 CAD(.glb)를 적용하면 런칭 시 이 화면이 실물과 같은 질감의 실사 3D 뷰어로 전환됩니다. (지금은 실물 화보 레이어 합성 2D)</li>'
     +'<li><b>AI 가상 피팅</b> — 내 펫 사진을 올리면 선택하신 조합을 착용한 화보를 런칭 시 AI 피팅으로 받아보실 수 있습니다. (데모에서는 사진 위에 얹어 미리보기)</li>'
@@ -1249,7 +1266,7 @@ function preload(){
   var urls=[];
   CAT.charm.forEach(function(c){ var d=CHARMS[c.sprite]; if(d && d.file && urls.indexOf(d.file)<0) urls.push(d.file); });
   Object.keys(LINES).forEach(function(k){ if(urls.indexOf(LINES[k].file)<0) urls.push(LINES[k].file); });
-  CAT.base.forEach(function(b){ if(urls.indexOf(b.img)<0) urls.push(b.img); });
+  CAT.base.forEach(function(b){ if(urls.indexOf(b.img)<0) urls.push(b.img); if(b.imgs) for(var k in b.imgs) if(urls.indexOf(b.imgs[k])<0) urls.push(b.imgs[k]); });
   urls.forEach(function(u){ var i=new Image(); i.src=u; });
 }
 
