@@ -81,7 +81,7 @@ img{-webkit-user-drag:none}
 .stage-bot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:26px 13px 11px;pointer-events:none;z-index:3;
   background:linear-gradient(180deg,rgba(8,3,5,0) 0%,rgba(8,3,5,.62) 100%)}
 .stage-cap{font-family:var(--serif);font-size:clamp(8.5px,.85vw,10px);letter-spacing:.26em;color:rgba(240,214,168,.88);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.stage-live{font-size:clamp(10px,1vw,12px);font-weight:650;color:#f4e6cf;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.8);text-align:right;min-height:1em}
+.stage-live{font-size:clamp(10px,1vw,12px);font-weight:650;color:#f4e6cf;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.8);text-align:right;min-height:1em;min-width:0;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- stage foot (photo fitting etc.) ---------- */
 .stage-foot{padding:12px 2px 0}
@@ -314,25 +314,80 @@ img{-webkit-user-drag:none}
   opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);white-space:nowrap}
 .ztoast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1023px){
-  .layout{grid-template-columns:1fr}
-  .stage-col{padding:10px 0 0}
-  .stage{border-radius:0;border-left:0;border-right:0}
-  .stage-col-in{position:static}
-  .stage-foot{padding:12px 16px 0}
-  .stage-note{margin:10px 2px 0}
-  .panel{padding:20px 16px 24px}
-  .dock-in{flex-direction:column;align-items:stretch;gap:8px}
-  .dock-top{justify-content:space-between;align-items:flex-end}
-  .dock-lead{text-align:right}
-  .dock .cta{width:100%}
-  .page{padding-bottom:168px}
-  .ztoast{bottom:150px}
-}
-@media (max-width:640px){
-  .stage-cap{display:none}
-  .stage-bot{justify-content:flex-end;padding:18px 12px 8px}
-  .stage-live{text-align:left;font-size:11px;line-height:1.35}
+/* ---------- stage photo chip (mobile overlay) ---------- */
+.stage-chip{display:none;position:absolute;left:10px;bottom:10px;z-index:4;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(236,205,150,.55);background:rgba(16,7,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:var(--gold3);font-size:11px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.stage-chip svg{width:13px;height:13px;flex:none}
+.stage-chip:active{transform:scale(.97)}
+
+/* ---------- mobile step tabs ---------- */
+.ptabs{display:none}
+.ptab{flex:1;min-width:0;min-height:36px;padding:0 6px;border-radius:10px;border:1px solid rgba(217,180,126,.2);
+  background:linear-gradient(180deg,rgba(48,22,32,.7),rgba(27,12,18,.76));color:var(--ink2);font-size:12px;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.ptab[aria-selected="true"]{border-color:rgba(236,205,150,.9);background:linear-gradient(180deg,rgba(92,46,58,.94),rgba(44,20,30,.94));color:var(--ink);
+  box-shadow:0 0 0 1px rgba(236,205,150,.25) inset}
+
+/* ---------- per-part stone / pearl colour pickers ---------- */
+.colbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 0;padding:7px 10px;border-radius:11px;
+  border:1px solid rgba(217,180,126,.16);background:rgba(26,11,17,.55)}
+.colbar[hidden]{display:none}
+.cb-tag{font-size:11px;font-weight:700;color:var(--gold2);letter-spacing:-.005em;white-space:nowrap}
+.cb-name{font-style:normal;font-size:11px;color:var(--ink2);margin-left:auto;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dot{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);cursor:pointer;flex:none;
+  box-shadow:inset 0 -3px 5px rgba(0,0,0,.3), inset 0 1px 1px rgba(255,255,255,.5), 0 1px 3px rgba(0,0,0,.5);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s}
+.dot:active{transform:scale(.92)}
+.dot.on{box-shadow:0 0 0 2px #140a0e, 0 0 0 3.5px #f0d6a8, 0 1px 4px rgba(0,0,0,.6)}
+.slotcols{display:flex;flex-direction:column;gap:0}
+.slotcols:empty{display:none}
+.sce{margin-top:8px;padding:7px 10px 8px;border-radius:11px;border:1px solid rgba(217,180,126,.16);background:rgba(26,11,17,.55)}
+.sce-head{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:650;color:var(--ink);letter-spacing:-.005em}
+.sce-head b{flex:none;font-size:10px;font-weight:800;color:#25120b;background:linear-gradient(180deg,#f4d8a8,#c6955d);border-radius:999px;padding:1px 6px;letter-spacing:.02em}
+.sce-head .cb-name{margin-left:auto}
+.sce-row{display:flex;align-items:center;gap:7px;margin-top:6px;min-width:0}
+.sce-tag{flex:none;width:24px;font-size:10.5px;font-weight:700;color:var(--ink3)}
+
+@media (max-width:899px){
+  html,body{height:100%}
+  body{height:100dvh;overflow:hidden}
+  .zbar{height:44px;padding:0 12px}
+  .zbar-logo{font-size:16px;letter-spacing:.26em}
+  .zbar-logo small{font-size:9px}
+  .zbar-back{padding:6px 10px;font-size:11px}
+  .page{max-width:none;height:calc(100dvh - 44px - var(--dock-h,56px));padding:0;display:flex;flex-direction:column}
+  .layout{display:flex;flex-direction:column;flex:1;min-height:0}
+  .stage-col{padding:0;flex:none}
+  .stage-col-in{position:static;display:flex;justify-content:center}
+  .stage{width:min(100%, calc(38dvh * 16 / 9));border-radius:0;border-left:0;border-right:0;border-top:0}
+  .stage-top{padding:10px 11px 22px}
+  .stage-bot{display:none}
+  .stage-chip{display:inline-flex}
+  .stage-foot{position:fixed;left:8px;right:8px;bottom:calc(var(--dock-h,56px) + 8px);z-index:36;padding:0;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+  .stage-foot>*{pointer-events:auto}
+  #photoPick,#stageNote{display:none}
+  .fitbar{margin-top:0;background:linear-gradient(180deg,#2a121c,#150910);box-shadow:0 -10px 30px rgba(0,0,0,.72)}
+  .panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .intro{display:none}
+  .ptabs{display:flex;gap:6px;flex:none;padding:8px 10px 6px}
+  .ptabs-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px 20px}
+  .panel .sec{margin-top:10px}
+  .panel[data-tab="1"] #step2,.panel[data-tab="1"] #step3,
+  .panel[data-tab="2"] #step1,.panel[data-tab="2"] #step3,
+  .panel[data-tab="3"] #step1,.panel[data-tab="3"] #step2{display:none}
+  .bill,.fineprint{display:none}
+  .reset{display:block;margin:16px auto 0}
+  .dock{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+  .dock-in{flex-direction:row;align-items:center;gap:10px}
+  .dock-top{flex:1;align-items:center;gap:10px;min-width:0}
+  .dock-lead{display:none}
+  .dock-price span{font-size:9.5px;margin-bottom:1px}
+  .dock-price strong{font-size:21px}
+  .dock .cta{min-height:42px;padding:0 15px;font-size:13px;border-radius:11px}
+  .ztoast{bottom:calc(var(--dock-h,56px) + 18px)}
+  .zm{max-height:92dvh}
 }
 @media (max-width:520px){
   .base-grid{grid-template-columns:1fr;gap:8px}
@@ -341,7 +396,6 @@ img{-webkit-user-drag:none}
   .base-card .bc-tt{padding:10px 12px;justify-content:center;flex:1}
   .base-card .bc-tt em{margin-top:3px}
   .chips.grid2{grid-template-columns:1fr 1fr}
-  .chips.grid6{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fit-grid{grid-template-columns:1fr 1fr}
   .fit:last-child{grid-column:1/-1}
 }
@@ -364,6 +418,10 @@ img{-webkit-user-drag:none}
           <img class="fill base" id="baseImg" alt="ZÉMIRA 실사 스튜디오 화보 — 선택하신 베이스와 조합" width="1200" height="675" decoding="async">
           <img class="fill photo" id="photoImg" alt="내 펫 사진 미리보기" hidden>
           <div class="piece" id="piece"></div>
+          <button type="button" class="stage-chip" id="photoChip" aria-label="내 펫 사진으로 입혀보기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.2h2.6l1.5-2.2h7.8l1.5 2.2H20a1.4 1.4 0 0 1 1.4 1.4v8.2A1.4 1.4 0 0 1 20 19.2H4a1.4 1.4 0 0 1-1.4-1.4V9.6A1.4 1.4 0 0 1 4 8.2z"/><circle cx="12" cy="13.6" r="3.4"/></svg>
+            <span>사진 입혀보기</span>
+          </button>
           <div class="stage-top">
             <span class="stage-brand">ZÉMIRA<span>Atelier</span></span>
             <span class="mode-badge" id="modeBadge"><i></i>실사 스튜디오 모드</span>
@@ -411,6 +469,13 @@ img{-webkit-user-drag:none}
         <div class="disc"><span>아젠티움 935 실버</span><span>베이스 3종</span><span>1·2·3단 고정 규격</span><span>시그니처 참 11종</span><span>12개월 탄생석</span><span>한글·영문 각인</span></div>
       </div>
 
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="단계 선택">
+        <button type="button" class="ptab" data-tab="1" role="tab" aria-selected="true">01 베이스</button>
+        <button type="button" class="ptab" data-tab="2" role="tab" aria-selected="false">02 앞트임 줄</button>
+        <button type="button" class="ptab" data-tab="3" role="tab" aria-selected="false">03 참·각인</button>
+      </div>
+      <div class="ptabs-body" id="ptabsBody">
+
       <section class="sec" id="step1">
         <div class="sec-head"><span class="num">01</span><h2>베이스 선택</h2><span class="sec-note">3종 · 앞장식 100% 공용</span></div>
         <div class="base-grid" id="grpBase" role="group" aria-label="베이스"></div>
@@ -427,10 +492,12 @@ img{-webkit-user-drag:none}
         <div class="subrow">
           <p class="subhead"><span>2단 <small>중간 길이 · +1.2cm</small></span><span class="tierstate" id="tier2State">없음</span></p>
           <div class="chips grid2" id="grpTier2" role="group" aria-label="2단 줄 (중간 길이 +1.2cm)"></div>
+          <div class="colbar" id="colTier2" hidden></div>
         </div>
         <div class="subrow">
           <p class="subhead"><span>3단 <small>긴 길이 · +2.4cm · 진주 제외</small></span><span class="tierstate" id="tier3State">없음</span></p>
           <div class="chips grid2" id="grpTier3" role="group" aria-label="3단 줄 (긴 길이 +2.4cm · 진주 제외)"></div>
+          <div class="colbar" id="colTier3" hidden></div>
         </div>
         <p class="layernote" id="layerSummary"></p>
       </section>
@@ -440,14 +507,12 @@ img{-webkit-user-drag:none}
         <div class="subrow">
           <p class="subhead"><span>왼쪽 O링 참 <small id="cntL">0 / 2</small></span></p>
           <div class="chips row" id="grpCharmL" role="group" aria-label="왼쪽 O링 참"></div>
+          <div class="slotcols" id="colCharmL"></div>
         </div>
         <div class="subrow">
           <p class="subhead"><span>오른쪽 O링 참 <small id="cntR">0 / 2</small></span></p>
           <div class="chips row" id="grpCharmR" role="group" aria-label="오른쪽 O링 참"></div>
-        </div>
-        <div class="subrow">
-          <p class="subhead"><span>탄생석 <small>12개월 · 원형 참 / 밀그레인 참 / 네임택 스톤에 반영</small></span></p>
-          <div class="chips grid6" id="grpBio" role="group" aria-label="탄생석"></div>
+          <div class="slotcols" id="colCharmR"></div>
         </div>
         <div class="subrow">
           <p class="subhead"><span>네임택 각인 <small id="npNote">각인 · 끈끈이</small></span></p>
@@ -476,6 +541,7 @@ img{-webkit-user-drag:none}
       </section>
       <p class="fineprint">프로토타입 예상가입니다 (부가세 포함). 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 기준이며, 스톤 등급·사이즈·체인 길이에 따라 견적이 달라집니다. 실물 제작 전 디자인 컨펌을 거칩니다.</p>
       <button type="button" class="reset" id="resetBtn">조합 초기화</button>
+      </div>
     </section>
   </div>
 </main>
@@ -515,13 +581,40 @@ img{-webkit-user-drag:none}
 /* ============================================================
    ZÉMIRA ATELIER — 실사 스튜디오 2D 레이어 합성 엔진
    모든 레이어는 마스터 화보(1200×675, 16:9)와 같은 좌표계 위에서 겹칩니다.
+   참은 O링 하단 링 단면(5:20 / 6:40 방향)에 상단 일자형 고리가 걸리도록 배치합니다.
    ============================================================ */
 (function(){
 'use strict';
 var W=1200, H=675;
-var LINES = {"line1": {"file": "assets/layers/line1-chain.webp", "x": 300.9, "y": 290.2, "w": 594, "h": 72}, "pearl2": {"file": "assets/layers/line2-pearl.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 159}, "station3": {"file": "assets/layers/line3-station.webp", "x": 309.8, "y": 361.6, "w": 578, "h": 196}, "station2": {"file": "assets/layers/line2-station.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 150}, "pave2": {"file": "assets/layers/line2-pave.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 158}, "pave3": {"file": "assets/layers/line3-pave.webp", "x": 309.8, "y": 358.0, "w": 578, "h": 200}, "dchain2": {"file": "assets/layers/line2-chain.webp", "x": 327.7, "y": 345.5, "w": 537, "h": 170}, "dchain3": {"file": "assets/layers/line3-chain.webp", "x": 309.8, "y": 358.0, "w": 578, "h": 206}};
-var CHARMS = {"crest": {"file": "assets/layers/charm-crest.webp", "w": 121.4, "h": 150.0, "ox": -97.3, "oy": -10.7}, "milgrain": {"file": "assets/layers/charm-milgrain-orig.webp", "w": 76.8, "h": 116.1, "ox": -25.0, "oy": -10.7}, "heart": {"file": "assets/layers/charm-heart.webp", "w": 73.2, "h": 114.3, "ox": -76.6, "oy": 0.0}, "bone": {"file": "assets/layers/charm-bone.webp", "w": 135.7, "h": 105.4, "ox": -103.3, "oy": 0.0}, "star": {"file": "assets/layers/charm-star.webp", "w": 93.8, "h": 132.1, "ox": -96.0, "oy": 0.0}, "birthstone": {"file": "assets/layers/charm-birthstone-orig.webp", "w": 64.3, "h": 105.4, "ox": -67.1, "oy": 0.0}, "facetHeart": {"file": "assets/layers/charm-facetheart.webp", "w": 75.9, "h": 117.9, "ox": -102.9, "oy": 0.0}, "sunburst": {"file": "assets/layers/charm-sunburst.webp", "w": 87.5, "h": 117.9, "ox": -83.9, "oy": 0.0}, "lockkey": {"file": "assets/layers/charm-lockkey.webp", "w": 113.4, "h": 133.9, "ox": -99.5, "oy": 0.0}, "pearlDrop": {"file": "assets/layers/charm-pearldrop.webp", "w": 68.8, "h": 141.1, "ox": -96.8, "oy": 0.0}, "nameplate": {"file": "assets/layers/charm-nameplate.webp", "w": 78.6, "h": 153.6, "ox": -76.1, "oy": 0.0}};
-var MAC = 1200/1344;
+var LINES = {"line1":{"file":"assets/layers/line1-chain.webp","x":300.9,"y":290.2,"w":594,"h":72},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":327.7,"y":345.5,"w":537,"h":159},"station3":{"file":"assets/layers/line3-station.webp","x":309.8,"y":361.6,"w":578,"h":196,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":327.7,"y":345.5,"w":537,"h":150,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":327.7,"y":345.5,"w":537,"h":158,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":309.8,"y":358.0,"w":578,"h":200,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":327.7,"y":345.5,"w":537,"h":170},"dchain3":{"file":"assets/layers/line3-chain.webp","x":309.8,"y":358.0,"w":578,"h":206}};
+var CHARMS = {"crest":{"file":"assets/layers/charm-crest.webp","w":108.0,"h":147.3,"gx":60.0,"gy":23.1,"sw":121,"sh":165},"milgrain":{"file":"assets/layers/charm-milgrain-w.webp","w":70.5,"h":108.9,"gx":39.0,"gy":23.1,"sw":79,"sh":122,"stem":"charm-milgrain","stone":true},"heart":{"file":"assets/layers/charm-heart-w.webp","w":73.2,"h":114.3,"gx":39.56,"gy":23.56,"sw":82,"sh":128,"stem":"charm-heart","stone":true},"bone":{"file":"assets/layers/charm-bone-w.webp","w":135.7,"h":105.4,"gx":76.48,"gy":30.98,"sw":152,"sh":118,"stem":"charm-bone","stone":true},"star":{"file":"assets/layers/charm-star-w.webp","w":93.8,"h":132.1,"gx":51.74,"gy":21.85,"sw":105,"sh":148,"stem":"charm-star","stone":true},"birthstone":{"file":"assets/layers/charm-birthstone-w.webp","w":64.3,"h":105.4,"gx":35.04,"gy":23.08,"sw":72,"sh":118,"stem":"charm-birthstone","stone":true},"nameplate":{"file":"assets/layers/charm-nameplate-w.webp","w":78.6,"h":153.6,"gx":43.94,"gy":25.03,"sw":88,"sh":172,"stem":"charm-nameplate","stone":true},"facetHeart":{"file":"assets/layers/charm-facetheart-w.webp","w":75.9,"h":121.4,"gx":60.0,"gy":23.1,"sw":85,"sh":136,"stem":"charm-facetheart","stone":true},"sunburst":{"file":"assets/layers/charm-sunburst-w.webp","w":87.5,"h":127.7,"gx":49.0,"gy":23.1,"sw":98,"sh":143,"stem":"charm-sunburst","stone":true},"lockkey":{"file":"assets/layers/charm-lockkey.webp","w":113.4,"h":147.3,"gx":66.0,"gy":23.1,"sw":127,"sh":165,"dual":62.5,"gx1":31.0,"gx2":101.0},"pearlDrop":{"file":"assets/layers/charm-pearldrop-w-pw.webp","w":66.1,"h":130.4,"gx":40.0,"gy":23.1,"sw":74,"sh":146,"stem":"charm-pearldrop","stone":true,"pearl":true}};
+var SC = 1200/1344;
+
+/* ---------- O링 기하 (1200×675 캔버스 좌표) ---------- */
+var RINGS = { L:{x:282, y:316.2, r:51}, R:{x:918, y:316.2, r:51} };
+var SLOT_DEG = { L:[-20, 20], R:[20, -20] };   // 0 = 정6시, + = 화면 시계방향. slot0 = 6:40(바깥), slot1 = 5:20(안쪽)
+var DUAL_PAIR_DEG = 57;                         // 한 O링에 자물쇠&열쇠(듀얼 고리)와 다른 참이 함께 달릴 때 다른 참의 각도
+
+/* ---------- 스톤 / 진주 팔레트 ---------- */
+var STONES = [
+ {k:'w',  name:'화이트 다이아몬드', short:'화이트 다이아', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfd8e6 58%,#8b98b0 100%)'},
+ {k:'01', name:'가넷',        sw:'radial-gradient(circle at 34% 30%,#ffc1c9 0%,#8c1024 58%,#3e0710 100%)'},
+ {k:'02', name:'아메시스트',  sw:'radial-gradient(circle at 34% 30%,#ecd9ff 0%,#7b43c4 58%,#331a5c 100%)'},
+ {k:'03', name:'아쿠아마린',  sw:'radial-gradient(circle at 34% 30%,#e6fbff 0%,#4fb6d4 58%,#1d5a72 100%)'},
+ {k:'04', name:'다이아몬드',  sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfdcee 58%,#8698b4 100%)'},
+ {k:'05', name:'에메랄드',    sw:'radial-gradient(circle at 34% 30%,#d6ffe9 0%,#1c8a5a 58%,#0a3c28 100%)'},
+ {k:'06', name:'진주·문스톤', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#dfe3ee 58%,#a6adc0 100%)'},
+ {k:'07', name:'루비',        sw:'radial-gradient(circle at 34% 30%,#ffd3da 0%,#c11e3a 58%,#5c0a18 100%)'},
+ {k:'08', name:'페리도트',    sw:'radial-gradient(circle at 34% 30%,#f3ffc4 0%,#86ad24 58%,#3f5510 100%)'},
+ {k:'09', name:'블루 사파이어', sw:'radial-gradient(circle at 34% 30%,#cfdcff 0%,#1e46b8 58%,#0c1c5c 100%)'},
+ {k:'10', name:'핑크 투르말린', sw:'radial-gradient(circle at 34% 30%,#ffe4ec 0%,#d95f86 58%,#7a2846 100%)'},
+ {k:'11', name:'시트린',      sw:'radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)'},
+ {k:'12', name:'탄자나이트',  sw:'radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)'}
+];
+var PEARLS = [
+ {k:'pw', name:'화이트 진주', sw:'radial-gradient(circle at 34% 30%,#fffaf2 0%,#f0e4cf 58%,#cbb795 100%)'},
+ {k:'pb', name:'블랙 진주',   sw:'radial-gradient(circle at 34% 30%,#9a9ea8 0%,#2c2e34 56%,#0e0f12 100%)'}
+];
 
 var CAT = {
   base: [
@@ -531,10 +624,10 @@ var CAT = {
   ],
   tiers: {
     2: [
-      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 진주 한 줄',          add:30000, layer:'pearl2',   ic:'lPearl'},
-      {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤', add:45000, layer:'station2', ic:'lStation'},
-      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',           add:40000, layer:'pave2',    ic:'lPave'},
-      {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',     add:15000, layer:'dchain2',   ic:'lChain'}
+      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 진주 한 줄 · 화이트/블랙', add:30000, layer:'pearl2',   ic:'lPearl'},
+      {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤',     add:45000, layer:'station2', ic:'lStation'},
+      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',               add:40000, layer:'pave2',    ic:'lPave'},
+      {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',         add:15000, layer:'dchain2',   ic:'lChain'}
     ],
     3: [
       {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤', add:45000, layer:'station3', ic:'lStation'},
@@ -543,31 +636,17 @@ var CAT = {
     ]
   },
   charm: [
-    {id:'crest',       name:'황실 크레스트 코인', sub:'밀그레인 · 왕관 사자 양각', add:45000},
-    {id:'heart',       name:'하트 컷',          sub:'화이트 스톤 · 베젤 세팅',   add:35000},
-    {id:'bone',        name:'뼈다귀',           sub:'하트 컷 2석 · 유광 바',     add:40000},
-    {id:'star',        name:'별',               sub:'마퀴즈 5개 방사형',         add:50000},
-    {id:'birthstone',  name:'원형 탄생석',      sub:'12개월 탄생석 베젤',        add:30000, numbered:true},
-    {id:'nameplate',   name:'오벌 네임택',      sub:'이름 각인 + 탄생석 1알',    add:25000, numbered:true},
-    {id:'facetHeart',  name:'조각 하트',        sub:'다면 실버 + 스톤 1알',      add:45000},
-    {id:'sunburst',    name:'선버스트 코인',    sub:'밀그레인 · 방사 음각 라인',  add:40000},
-    {id:'lockkey',     name:'자물쇠 & 열쇠',    sub:'파베 라인 · 18C 시그니처',  add:50000},
-    {id:'pearlDrop',   name:'아코야 진주 드롭', sub:'스톤 1알 + 둥근 진주',      add:45000},
-    {id:'milgrainBio', name:'밀그레인 탄생석',  sub:'초미세 밀그레인 테두리',    add:35000, numbered:true, spriteKey:'milgrain'}
-  ],
-  bio: [
-    {id:'garnet',    m:1,  name:'가넷',        sw:'radial-gradient(circle at 34% 30%,#ffc1c9 0%,#8c1024 58%,#3e0710 100%)'},
-    {id:'amethyst',  m:2,  name:'아메시스트',  sw:'radial-gradient(circle at 34% 30%,#ecd9ff 0%,#7b43c4 58%,#331a5c 100%)'},
-    {id:'aquamarine',m:3,  name:'아쿠아마린',  sw:'radial-gradient(circle at 34% 30%,#e6fbff 0%,#4fb6d4 58%,#1d5a72 100%)'},
-    {id:'diamond',   m:4,  name:'다이아몬드',  sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfdcee 58%,#8698b4 100%)'},
-    {id:'emerald',   m:5,  name:'에메랄드',    sw:'radial-gradient(circle at 34% 30%,#d6ffe9 0%,#1c8a5a 58%,#0a3c28 100%)'},
-    {id:'moonstone', m:6,  name:'진주·문스톤', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#dfe3ee 58%,#a6adc0 100%)'},
-    {id:'ruby',      m:7,  name:'루비',        sw:'radial-gradient(circle at 34% 30%,#ffd3da 0%,#c11e3a 58%,#5c0a18 100%)'},
-    {id:'peridot',   m:8,  name:'페리도트',    sw:'radial-gradient(circle at 34% 30%,#f3ffc4 0%,#86ad24 58%,#3f5510 100%)'},
-    {id:'sapphire',  m:9,  name:'블루 사파이어', sw:'radial-gradient(circle at 34% 30%,#cfdcff 0%,#1e46b8 58%,#0c1c5c 100%)'},
-    {id:'tourmaline',m:10, name:'핑크 투르말린', sw:'radial-gradient(circle at 34% 30%,#ffe4ec 0%,#d95f86 58%,#7a2846 100%)'},
-    {id:'citrine',   m:11, name:'시트린',      sw:'radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)'},
-    {id:'tanzanite', m:12, name:'탄자나이트',  sw:'radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)'}
+    {id:'crest',       name:'황실 크레스트 코인', sub:'밀그레인 · 왕관 사자 양각', add:45000, sprite:'crest'},
+    {id:'heart',       name:'하트 컷',          sub:'스톤 컬러 선택 · 베젤 세팅', add:35000, sprite:'heart'},
+    {id:'bone',        name:'뼈다귀',           sub:'하트 컷 2석 · 유광 바',     add:40000, sprite:'bone'},
+    {id:'star',        name:'별',               sub:'마퀴즈 5개 방사형',         add:50000, sprite:'star'},
+    {id:'birthstone',  name:'원형 탄생석',      sub:'12개월 탄생석 베젤',        add:30000, sprite:'birthstone'},
+    {id:'nameplate',   name:'오벌 네임택',      sub:'이름 각인 + 탄생석 1알',    add:25000, sprite:'nameplate'},
+    {id:'facetHeart',  name:'조각 하트',        sub:'다면 실버 + 스톤 1알',      add:45000, sprite:'facetHeart'},
+    {id:'sunburst',    name:'선버스트 코인',    sub:'밀그레인 · 방사 음각 라인',  add:40000, sprite:'sunburst'},
+    {id:'lockkey',     name:'자물쇠 & 열쇠',    sub:'파베 라인 · 18C 시그니처',  add:50000, sprite:'lockkey'},
+    {id:'pearlDrop',   name:'아코야 진주 드롭', sub:'스톤 1알 + 둥근 진주',      add:45000, sprite:'pearlDrop'},
+    {id:'milgrainBio', name:'밀그레인 탄생석',  sub:'초미세 밀그레인 테두리',    add:35000, sprite:'milgrain'}
   ]
 };
 var BASE_PRICE = 199000;
@@ -579,45 +658,54 @@ var ICONS = {
   lStation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.8 8.2c3 4.6 15.4 4.6 18.4 0" stroke-width="1.2"/><rect x="5.6" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 7.4 12.4)"/><rect x="10.2" y="12.4" width="3.6" height="3.6" rx="1" transform="rotate(45 12 14.2)"/><rect x="14.8" y="10.6" width="3.6" height="3.6" rx="1" transform="rotate(45 16.6 12.4)"/></svg>'
 };
 
-// 황실 O링 6시 방향 앵커 (마스터 좌표 → 1200 기준). 0 = 안쪽 기본, 1 = 두 번째 참
-var ANCH = {
-  L: [{x:303*MAC, y:400*MAC}, {x:372*MAC, y:390*MAC}],
-  R: [{x:1070*MAC, y:398*MAC}, {x:977*MAC, y:390*MAC}]
-};
-var LINE_ORDER = ['line1'];   // 동적 레이어는 아래에서 조립
-
-var KEY='zemira.atelier.v2';
-var DEFAULTS={base:'leather', tier2:'pearl', tier3:'station', charmL:['crest'], charmR:['milgrainBio'], bio:'sapphire', name:'끈끈이', font:'sans'};
+var KEY='zemira.atelier.v3';
+var DEFAULTS={base:'leather', tier2:'pearl', tier3:'station', tier2Col:'pw', tier3Col:'w',
+  charmL:['crest'], charmR:['milgrainBio'],
+  slotCol:{L0:'w', L1:'w', R0:'09', R1:'w'},
+  slotPearl:{L0:'pw', L1:'pw', R0:'pw', R1:'pw'},
+  name:'끈끈이', font:'sans'};
 var state = JSON.parse(JSON.stringify(DEFAULTS));
 
 function $(id){ return document.getElementById(id); }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function byId(list,id){ for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]; return null; }
-function bioMonth(){ var b=byId(CAT.bio, state.bio)||CAT.bio[8]; return b.m; }
 function pad2(n){ return (n<10?'0':'')+n; }
 function charmObj(id){ return byId(CAT.charm,id); }
-function charmSpriteKey(id){ if(id==='milgrainBio') return 'milgrain'; return id; }
-function charmFile(id){
-  var c=charmObj(id); if(!c) return null;
-  if(c.numbered) return 'assets/layers/charm-'+charmSpriteKey(id)+'-'+pad2(bioMonth())+'.webp';
-  return CHARMS[charmSpriteKey(id)].file;
+function charmData(id){ var c=charmObj(id); return c ? CHARMS[c.sprite] : null; }
+function stoneBy(k){ for(var i=0;i<STONES.length;i++) if(STONES[i].k===k) return STONES[i]; return STONES[0]; }
+function pearlBy(k){ for(var i=0;i<PEARLS.length;i++) if(PEARLS[i].k===k) return PEARLS[i]; return PEARLS[0]; }
+function stoneLabel(k){ if(!k || k==='w') return STONES[0].short; var o=stoneBy(k); if(o.k===k) return parseInt(k,10)+'월 '+o.name; return STONES[0].short; }
+function pearlLabel(k){ return pearlBy(k).name; }
+function lineColorLabel(layer){
+  if(layer==='pearl2') return pearlLabel(state.tier2Col);
+  if(layer==='station2'||layer==='pave2') return stoneLabel(state.tier2Col);
+  if(layer==='station3'||layer==='pave3') return stoneLabel(state.tier3Col);
+  return '';
 }
+function slotColorLabel(side, idx, id){
+  var d=charmData(id); if(!d || !(d.stone||d.pearl)) return '';
+  var k=side+idx; var s=stoneLabel(state.slotCol[k]);
+  if(d.pearl) s += ' · '+pearlLabel(state.slotPearl[k]);
+  return s;
+}
+function defaultStone(id){ return (id==='birthstone'||id==='milgrainBio') ? '09' : 'w'; }
 
 /* ---------------- persistence ---------------- */
 function load(){
   try{
     var raw=localStorage.getItem(KEY); if(!raw) return;
-    var o=JSON.parse(raw);
-    if(o && typeof o==='object'){
-      if(byId(CAT.base,o.base)) state.base=o.base;
-      state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
-      state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
-      if(Array.isArray(o.charmL)) state.charmL=o.charmL.filter(function(x){return charmObj(x);}).slice(0,2);
-      if(Array.isArray(o.charmR)) state.charmR=o.charmR.filter(function(x){return charmObj(x);}).slice(0,2);
-      if(byId(CAT.bio,o.bio)) state.bio=o.bio;
-      if(typeof o.name==='string' && o.name.length<=10) state.name=o.name;
-      if(o.font==='sans'||o.font==='roman') state.font=o.font;
-    }
+    var o=JSON.parse(raw); if(!o || typeof o!=='object') return;
+    if(byId(CAT.base,o.base)) state.base=o.base;
+    state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
+    state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
+    if(Array.isArray(o.charmL)) state.charmL=o.charmL.filter(function(x){return charmObj(x);}).slice(0,2);
+    if(Array.isArray(o.charmR)) state.charmR=o.charmR.filter(function(x){return charmObj(x);}).slice(0,2);
+    if(typeof o.tier2Col==='string') state.tier2Col=o.tier2Col;
+    if(typeof o.tier3Col==='string') state.tier3Col=o.tier3Col;
+    if(o.slotCol && typeof o.slotCol==='object'){ ['L0','L1','R0','R1'].forEach(function(k){ if(typeof o.slotCol[k]==='string') state.slotCol[k]=o.slotCol[k]; }); }
+    if(o.slotPearl && typeof o.slotPearl==='object'){ ['L0','L1','R0','R1'].forEach(function(k){ if(typeof o.slotPearl[k]==='string') state.slotPearl[k]=o.slotPearl[k]; }); }
+    if(typeof o.name==='string' && o.name.length<=10) state.name=o.name;
+    if(o.font==='sans'||o.font==='roman') state.font=o.font;
   }catch(e){}
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
@@ -635,23 +723,24 @@ function buildStage(){
     piece.appendChild(im); lineEls[k]=im;
   });
   lineEls['line1'].hidden=false;
-  // charm slots: behind slot first, primary on top
   [['L',1],['L',0],['R',1],['R',0]].forEach(function(pair){
     var side=pair[0], idx=pair[1], key=side+idx;
-    var slot=document.createElement('div'); slot.className='charm-slot'+(side==='R'?' mirror':''); slot.hidden=true;
+    var slot=document.createElement('div'); slot.className='charm-slot'; slot.hidden=true;
     var im=document.createElement('img'); im.alt=''; im.decoding='async'; slot.appendChild(im);
     var eg=document.createElement('span'); eg.className='engrave'; eg.hidden=true; slot.appendChild(eg);
     piece.appendChild(slot);
     slotEls[key]={el:slot,img:im}; slotEngrave[key]=eg;
   });
 }
+function ringPoint(side, deg){ var R=RINGS[side], a=deg*Math.PI/180; return {x:R.x+R.r*Math.sin(a), y:R.y+R.r*Math.cos(a)}; }
 
-function placement(side, idx, spriteKey){
-  var c=CHARMS[spriteKey]; var A=ANCH[side][idx];
-  var left, top;
-  if(side==='L'){ left=A.x + c.ox; top=A.y + c.oy; }
-  else { left=A.x - c.w - c.ox; top=A.y + c.oy; }
-  return {left:left, top:top, w:c.w, h:c.h};
+function charmSrc(side, idx, id){
+  var d=charmData(id); if(!d) return '';
+  if(!d.stone) return d.file;
+  var k=side+idx;
+  var col=stoneBy(state.slotCol[k]).k;
+  if(d.pearl){ var p=pearlBy(state.slotPearl[k]).k; return 'assets/layers/'+d.stem+'-'+col+'-'+p+'.webp'; }
+  return 'assets/layers/'+d.stem+'-'+col+'.webp';
 }
 
 /* ---------------- render stage ---------------- */
@@ -661,22 +750,64 @@ function renderBase(){
   if(baseImg.getAttribute('src')!==b.img) baseImg.src=b.img;
   baseImg.alt='ZÉMIRA 실사 스튜디오 화보 — '+b.name+' 조합';
 }
+function lineSrc(key){
+  var info=LINES[key];
+  if(key==='pearl2') return state.tier2Col==='pb' ? info.file.replace('.webp','-b.webp') : info.file;
+  if(info && info.stone){
+    var col = (key==='station2'||key==='pave2') ? state.tier2Col : state.tier3Col;
+    var ok=false; for(var i=0;i<STONES.length;i++) if(STONES[i].k===col) ok=true;
+    if(col && col!=='w' && ok) return info.file.replace('.webp','-'+col+'.webp');
+  }
+  return info.file;
+}
+function isStoneKey(k){ for(var i=0;i<STONES.length;i++) if(STONES[i].k===k) return true; return false; }
+function normalizeTierCol(tier){
+  var t=byId(CAT.tiers[tier], state['tier'+tier]); var k='tier'+tier+'Col';
+  if(!t) return;
+  if(t.layer==='pearl2'){ if(!(state[k]==='pw'||state[k]==='pb')) state[k]='pw'; }
+  else if(t.layer==='station2'||t.layer==='pave2'||t.layer==='station3'||t.layer==='pave3'){ if(!isStoneKey(state[k])) state[k]='w'; }
+}
 function renderLines(){
   for(var k in lineEls) lineEls[k].hidden = (k!=='line1');
   if(state.tier2){ var t2=byId(CAT.tiers[2],state.tier2); if(t2 && lineEls[t2.layer]) lineEls[t2.layer].hidden=false; }
   if(state.tier3){ var t3=byId(CAT.tiers[3],state.tier3); if(t3 && lineEls[t3.layer]) lineEls[t3.layer].hidden=false; }
+  for(var k2 in lineEls){
+    if(lineEls[k2].hidden) continue;
+    var src=lineSrc(k2);
+    if(lineEls[k2].getAttribute('src')!==src) lineEls[k2].setAttribute('src', src);
+  }
 }
 function renderCharms(){
   var sides={L:state.charmL, R:state.charmR};
   ['L','R'].forEach(function(side){
+    var list=sides[side];
+    var dualIdx=-1;
+    for(var j=0;j<list.length;j++){ var dj=charmData(list[j]); if(dj && dj.dual!=null) dualIdx=j; }
     for(var i=0;i<2;i++){
-      var key=side+i, obj=slotEls[key], cid=sides[side][i];
-      if(!cid){ obj.el.hidden=true; obj.img.removeAttribute('src'); continue; }
-      var sk=charmSpriteKey(cid), file=charmFile(cid);
-      var p=placement(side, i, sk);
-      obj.el.style.left=(p.left/W*100)+'%'; obj.el.style.top=(p.top/H*100)+'%'; obj.el.style.width=(p.w/W*100)+'%';
+      var key=side+i, obj=slotEls[key], cid=list[i];
+      if(!cid){ obj.el.hidden=true; obj.img.removeAttribute('src'); var eg0=slotEngrave[key]; if(eg0) eg0.hidden=true; continue; }
+      var cd=charmData(cid);
+      if(!cd){ obj.el.hidden=true; continue; }
+      var left, top, rot=0;
+      if(cd.dual!=null){
+        var R=RINGS[side], half=cd.dual/2;
+        var yoff=Math.sqrt(Math.max(0, R.r*R.r - half*half));
+        left = R.x - half - cd.gx1*SC; top = R.y + yoff - cd.gy*SC; rot=0;
+      } else {
+        var deg = SLOT_DEG[side][i];
+        if(dualIdx>=0) deg = (side==='L' ? -DUAL_PAIR_DEG : DUAL_PAIR_DEG);
+        var P=ringPoint(side, deg);
+        left = P.x - cd.gx*SC; top = P.y - cd.gy*SC; rot = -deg;
+      }
+      obj.el.style.left=(left/W*100)+'%';
+      obj.el.style.top=(top/H*100)+'%';
+      obj.el.style.width=(cd.w/W*100)+'%';
+      obj.el.style.transformOrigin = ((cd.gx*SC)/cd.w*100).toFixed(3)+'% '+((cd.gy*SC)/cd.h*100).toFixed(3)+'%';
+      obj.el.style.transform = rot ? ('rotate('+rot+'deg)') : '';
+      obj.el.style.zIndex = (i===0 ? 3 : 2);
       obj.el.hidden=false;
-      if(obj.img.getAttribute('src')!==file) obj.img.src=file;
+      var src=charmSrc(side, i, cid);
+      if(obj.img.getAttribute('src')!==src) obj.img.setAttribute('src', src);
       var eg=slotEngrave[key];
       if(eg){
         if(cid==='nameplate'){
@@ -690,10 +821,10 @@ function renderCharms(){
   });
 }
 function fitEngrave(eg, slotEl){
-  var w=slotEl.getBoundingClientRect().width; if(!w) return;
+  var w=slotEl.offsetWidth; if(!w) return;
   var fs=w*0.235; eg.style.fontSize=fs+'px';
   var maxW=w*0.66, guard=0;
-  while(eg.getBoundingClientRect().width>maxW && fs>5 && guard++<24){ fs*=0.93; eg.style.fontSize=fs+'px'; }
+  while(eg.offsetWidth>maxW && fs>5 && guard++<24){ fs*=0.93; eg.style.fontSize=fs+'px'; }
 }
 
 /* ---------------- summary / pricing ---------------- */
@@ -708,21 +839,26 @@ function billRow(label, sub, add){
   var right = add>0 ? '<b class="up">+'+fmt(add)+'원</b>' : '<b>기본 포함</b>';
   return '<div class="bill-row"><span>'+label+' <i>'+sub+'</i></span>'+right+'</div>';
 }
-function charmBillRow(label, list){
+function charmWithColor(side, idx, id){
+  var c=charmObj(id); if(!c) return '';
+  var cl=slotColorLabel(side, idx, id);
+  return c.name+(cl?' ('+cl+')':'');
+}
+function charmBillRow(label, list, side){
   if(!list.length) return '<div class="bill-row"><span>'+label+' <i>없음</i></span><b>—</b></div>';
-  return '<div class="bill-row"><span>'+label+' '+list.length+'개 <i>'+charmNames(list).join(' + ')+'</i></span><b class="up">+'+fmt(charmSum(list))+'원</b></div>';
+  var parts=[];
+  for(var i=0;i<list.length;i++) parts.push(charmWithColor(side,i,list[i]));
+  return '<div class="bill-row"><span>'+label+' '+list.length+'개 <i>'+parts.join(' + ')+'</i></span><b class="up">+'+fmt(charmSum(list))+'원</b></div>';
 }
 function updateBill(){
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var rows='';
   rows+=billRow('베이스', bt.name, bt.add);
   var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
-  rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm', t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
-  rows+= t3 ? billRow('3단', t3.name+' · 긴 길이 +2.4cm', t3.add) : '<div class="bill-row"><span>3단 <i>없음</i></span><b>—</b></div>';
-  rows+=charmBillRow('왼쪽 O링 참', state.charmL);
-  rows+=charmBillRow('오른쪽 O링 참', state.charmR);
-  var bio=byId(CAT.bio,state.bio)||CAT.bio[8];
-  rows+=billRow('탄생석', bio.m+'월 '+bio.name, 0);
+  rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm · '+lineColorLabel(t2.layer), t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
+  rows+= t3 ? billRow('3단', t3.name+' · 긴 길이 +2.4cm · '+lineColorLabel(t3.layer), t3.add) : '<div class="bill-row"><span>3단 <i>없음</i></span><b>—</b></div>';
+  rows+=charmBillRow('왼쪽 O링 참', state.charmL, 'L');
+  rows+=charmBillRow('오른쪽 O링 참', state.charmR, 'R');
   var fn=state.font==='roman'?'로만 세리프':'산세리프';
   rows+=billRow('네임택 각인', (state.name||'—')+' · '+fn, 0);
   $('billRows').innerHTML=rows;
@@ -752,43 +888,19 @@ function renderTierChips(){
   var h=''; CAT.tiers[2].forEach(function(it){ h+=chipLayer(it,2); }); $('grpTier2').innerHTML=h;
   h=''; CAT.tiers[3].forEach(function(it){ h+=chipLayer(it,3); }); $('grpTier3').innerHTML=h;
 }
-function charmThumb(id){
-  return charmFile(id);
-}
+function charmThumb(id){ var d=charmData(id); return d ? d.file : ''; }
 function renderCharmChips(){
-  if(!state.bio) state.bio='sapphire';
   var h='';
   CAT.charm.forEach(function(c){
-    var n = c.id==='nameplate' ? '' : '';
     h+='<button type="button" class="chip multi charm" data-group="charmL" data-id="'+c.id+'" aria-pressed="false">'
       +'<span class="chip-n"></span>'
-      +'<span class="chip-thumb"><img src="'+charmFile(c.id)+'" alt="" data-thumb="'+c.id+'" loading="lazy"></span>'
+      +'<span class="chip-thumb"><img src="'+charmThumb(c.id)+'" alt="" data-thumb="'+c.id+'" loading="lazy"></span>'
       +'<span class="chip-tt"><b>'+c.name+'</b></span>'
       +'<span class="chip-add">+'+fmt(c.add)+'</span></button>';
   });
   $('grpCharmL').innerHTML=h;
   h=h.replace(/data-group="charmL"/g,'data-group="charmR"');
   $('grpCharmR').innerHTML=h;
-}
-function renderBioChips(){
-  var h='';
-  CAT.bio.forEach(function(b){
-    h+='<button type="button" class="chip bio" data-group="bio" data-id="'+b.id+'" aria-pressed="false">'
-      +'<span class="stone" style="background:'+b.sw+'"></span>'
-      +'<span class="chip-tt"><b>'+b.name+'</b><i>'+pad2(b.m)+'월</i></span></button>';
-  });
-  $('grpBio').innerHTML=h;
-}
-function updateCharmThumbs(){
-  var imgs=document.querySelectorAll('img[data-thumb]');
-  var month=pad2(bioMonth());
-  for(var i=0;i<imgs.length;i++){
-    var id=imgs[i].getAttribute('data-thumb'), c=charmObj(id);
-    if(c && c.numbered){
-      var src='assets/layers/charm-'+charmSpriteKey(id)+'-'+month+'.webp';
-      if(imgs[i].getAttribute('src')!==src) imgs[i].src=src;
-    }
-  }
 }
 function layerSummaryHTML(){
   var a=byId(CAT.tiers[2], state.tier2), b=byId(CAT.tiers[3], state.tier3);
@@ -797,11 +909,53 @@ function layerSummaryHTML(){
   if(a) return '<b>2줄</b> 레이어드 · 1단 실버 커브 체인 → <b>2단 '+a.name+'</b> · 중간 길이(+1.2cm) U자 드레이프';
   return '<b>2줄</b> 레이어드 · 1단 실버 커브 체인 → <b>3단 '+b.name+'</b> · 긴 길이(+2.4cm) U자 드레이프 (2단 비움)';
 }
+
+/* ---------------- stone / pearl colour bars ---------------- */
+function dotsHTML(kind, cur, attr){
+  var list = kind==='stone' ? STONES : PEARLS;
+  var h='<span class="dots">';
+  list.forEach(function(o){
+    h+='<button type="button" class="dot'+(o.k===cur?' on':'')+'" data-kind="'+kind+'" '+attr+' data-col="'+o.k+'" title="'+o.name+'" aria-label="'+o.name+'" aria-pressed="'+(o.k===cur)+'" style="background:'+o.sw+'"></button>';
+  });
+  return h+'</span>';
+}
+function renderColBars(){
+  var el2=$('colTier2');
+  var t2=byId(CAT.tiers[2], state.tier2);
+  if(t2 && (t2.layer==='station2'||t2.layer==='pave2')){
+    el2.hidden=false;
+    el2.innerHTML='<span class="cb-tag">2단 스톤 컬러</span>'+dotsHTML('stone', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+stoneLabel(state.tier2Col)+'</em>';
+  } else if(t2 && t2.layer==='pearl2'){
+    el2.hidden=false;
+    el2.innerHTML='<span class="cb-tag">2단 진주</span>'+dotsHTML('pearl', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+pearlLabel(state.tier2Col)+'</em>';
+  } else { el2.hidden=true; el2.innerHTML=''; }
+  var el3=$('colTier3');
+  var t3=byId(CAT.tiers[3], state.tier3);
+  if(t3 && (t3.layer==='station3'||t3.layer==='pave3')){
+    el3.hidden=false;
+    el3.innerHTML='<span class="cb-tag">3단 스톤 컬러</span>'+dotsHTML('stone', state.tier3Col, 'data-tier="3"')+'<em class="cb-name">'+stoneLabel(state.tier3Col)+'</em>';
+  } else { el3.hidden=true; el3.innerHTML=''; }
+  ['L','R'].forEach(function(side){
+    var host=$(side==='L'?'colCharmL':'colCharmR');
+    var list= side==='L'?state.charmL:state.charmR;
+    var h='';
+    for(var i=0;i<2;i++){
+      var cid=list[i]; if(!cid) continue;
+      var c=charmObj(cid), d=charmData(cid); if(!c||!d) continue;
+      if(!(d.stone||d.pearl)) continue;
+      var k=side+i, lab=(side==='L'?'좌':'우')+(i+1);
+      h+='<div class="sce"><div class="sce-head"><b>'+lab+'</b> '+c.name+' <em class="cb-name">'+stoneLabel(state.slotCol[k])+(d.pearl?' · '+pearlLabel(state.slotPearl[k]):'')+'</em></div>';
+      h+='<div class="sce-row"><span class="sce-tag">스톤</span>'+dotsHTML('stone', state.slotCol[k], 'data-slot="'+k+'"')+'</div>';
+      if(d.pearl) h+='<div class="sce-row"><span class="sce-tag">진주</span>'+dotsHTML('pearl', state.slotPearl[k], 'data-pearl="'+k+'"')+'</div>';
+      h+='</div>';
+    }
+    host.innerHTML=h;
+  });
+}
+
 function syncUI(){
-  // base
   var bcs=document.querySelectorAll('#grpBase .base-card');
   for(var i=0;i<bcs.length;i++) bcs[i].setAttribute('aria-pressed', bcs[i].getAttribute('data-base')===state.base?'true':'false');
-  // tiers
   ['grpTier2','grpTier3'].forEach(function(cid, idx){
     var tier=idx+2, sel=state['tier'+tier];
     var bs=document.querySelectorAll('#'+cid+' .chip');
@@ -813,7 +967,6 @@ function syncUI(){
   $('layerNote').textContent = tcnt===0 ? '1줄 · 기본 체인만' : (tcnt===1 ? '2줄 레이어드' : '3줄 풀 레이어드');
   $('layerNote').classList.toggle('on', tcnt>0);
   $('layerSummary').innerHTML=layerSummaryHTML();
-  // charms
   [['grpCharmL','charmL'],['grpCharmR','charmR']].forEach(function(pair){
     var bs=document.querySelectorAll('#'+pair[0]+' .chip'), list=state[pair[1]];
     for(var j=0;j<bs.length;j++){
@@ -824,31 +977,28 @@ function syncUI(){
   });
   $('cntL').textContent = state.charmL.length ? (state.charmL.length+' / 2 · '+charmNames(state.charmL).join(' + ')) : '0 / 2 · 비어 있음';
   $('cntR').textContent = state.charmR.length ? (state.charmR.length+' / 2 · '+charmNames(state.charmR).join(' + ')) : '0 / 2 · 비어 있음';
-  // bio
-  var bs=document.querySelectorAll('#grpBio .chip');
-  for(var b=0;b<bs.length;b++) bs[b].setAttribute('aria-pressed', bs[b].getAttribute('data-id')===state.bio?'true':'false');
-  // engraving / font
   $('fontSans').setAttribute('aria-pressed', state.font==='sans'?'true':'false');
   $('fontRoman').setAttribute('aria-pressed', state.font==='roman'?'true':'false');
   var hasName = state.charmL.indexOf('nameplate')>=0 || state.charmR.indexOf('nameplate')>=0;
   $('npNote').textContent = hasName ? (state.name ? '각인 · '+state.name : '이름을 입력해 주세요') : '네임택 참을 고르면 적용';
   $('npNote').classList.toggle('on', hasName);
   var inp=$('nameInput'); if(inp && document.activeElement!==inp && inp.value!==state.name) inp.value=state.name;
-  // live caption
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var parts=[bt.name];
   parts.push(tcnt===0 ? '1줄' : (tcnt===1 ? '2줄 레이어드' : '3줄 레이어드'));
   var allc=charmNames(state.charmL).concat(charmNames(state.charmR));
   if(allc.length) parts.push(allc.join(' · '));
   $('stageLive').textContent=parts.join('  ·  ');
+  renderColBars();
 }
 
 /* ---------------- state mutations ---------------- */
-function refreshAll(){ renderBase(); renderLines(); renderCharms(); updateCharmThumbs(); syncUI(); updateBill(); save(); }
+function refreshAll(){ renderBase(); renderLines(); renderCharms(); syncUI(); updateBill(); save(); }
 function toggleTier(tier, id){
   var list=CAT.tiers[tier], k='tier'+tier;
   if(!byId(list,id)) return;
   state[k] = (state[k]===id) ? '' : id;
+  normalizeTierCol(tier);
   refreshAll();
 }
 function toggleCharm(side, id){
@@ -861,8 +1011,16 @@ function toggleCharm(side, id){
       var k=state[other].indexOf('nameplate');
       if(k>=0){ var o=state[other].slice(); o.splice(k,1); state[other]=o; }
     }
-    if(arr.length>=2) arr.shift();
+    if(arr.length>=2){
+      arr.shift();
+      var s0=side.charAt(5).toUpperCase()+'0', s1=side.charAt(5).toUpperCase()+'1';
+      state.slotCol[s0]=state.slotCol[s1]; state.slotPearl[s0]=state.slotPearl[s1];
+    }
     arr.push(id);
+    var sd=side==='charmL'?'L':'R';
+    var nk=sd+(arr.length-1);
+    var d=charmData(id);
+    if(d && d.stone){ state.slotCol[nk]=defaultStone(id); if(d.pearl) state.slotPearl[nk]='pw'; }
   }
   state[side]=arr;
   refreshAll();
@@ -873,8 +1031,13 @@ function toggleCharm(side, id){
     else if(br.right>cr.right) cont.scrollLeft += (br.right-cr.right)+8; }
 }
 
-function refreshThumbsOnBio(){
-  updateCharmThumbs(); renderCharms();
+/* ---------------- tabs (mobile) ---------------- */
+function setTab(n){
+  var panel=document.querySelector('.panel'); if(!panel) return;
+  panel.setAttribute('data-tab', String(n));
+  var bs=document.querySelectorAll('.ptab');
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-selected', bs[i].getAttribute('data-tab')===String(n)?'true':'false');
+  var body=$('ptabsBody'); if(body) body.scrollTop=0;
 }
 
 /* ---------------- event wiring ---------------- */
@@ -901,11 +1064,17 @@ function wireEvents(){
     var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
     if(!el || el===this) return; toggleCharm('charmR', el.getAttribute('data-id'));
   });
-  $('grpBio').addEventListener('click', function(e){
-    var el=e.target; while(el && el!==this && !(el.classList&&el.classList.contains('chip'))) el=el.parentNode;
+  document.querySelector('.panel').addEventListener('click', function(e){
+    var el=e.target;
+    if(el && el.classList && el.classList.contains('ptab')){ setTab(el.getAttribute('data-tab')); return; }
+    while(el && el!==this && !(el.classList && el.classList.contains('dot'))) el=el.parentNode;
     if(!el || el===this) return;
-    var id=el.getAttribute('data-id'); if(!byId(CAT.bio,id)) return;
-    state.bio=id; refreshAll();
+    var col=el.getAttribute('data-col'), kind=el.getAttribute('data-kind');
+    var t=el.getAttribute('data-tier'), sl=el.getAttribute('data-slot'), pl=el.getAttribute('data-pearl');
+    if(t){ state['tier'+t+'Col']=col; }
+    else if(sl){ if(kind==='pearl') state.slotPearl[sl]=col; else state.slotCol[sl]=col; }
+    else if(pl){ state.slotPearl[pl]=col; }
+    refreshAll();
   });
   $('nameInput').addEventListener('input', function(){
     var v=this.value.replace(/[\r\n]/g,'').slice(0,10);
@@ -927,6 +1096,7 @@ function wireEvents(){
   });
   window.addEventListener('resize', function(){
     ['L0','L1','R0','R1'].forEach(function(k){ var eg=slotEngrave[k]; if(eg && !eg.hidden) fitEngrave(eg, slotEls[k].el); });
+    setDockH();
   });
 }
 
@@ -939,7 +1109,7 @@ function toast(msg){
 
 /* ---------------- photo fitting ---------------- */
 var photo={active:false, x:0, y:20, s:74};
-var photoImg=$('photoImg'), photoInput=$('photoInput'), fitbar=$('fitbar'), photoMsg=$('photoMsg'), modeBadge=$('modeBadge'), stageCap=$('stageCap');
+var photoImg=$('photoImg'), photoInput=$('photoInput'), fitbar=$('fitbar'), photoMsg=$('photoMsg'), modeBadge=$('modeBadge'), stageCap=$('stageCap'), photoChip=$('photoChip');
 function applyPhoto(){
   if(photo.active){
     piece.style.transform='translate('+photo.x+'%, '+photo.y+'%) scale('+(photo.s/100)+')';
@@ -956,6 +1126,7 @@ function enterPhoto(){
   photo.active=true;
   baseImg.hidden=true; photoImg.hidden=false;
   fitbar.hidden=false; $('photoPick').setAttribute('aria-expanded','true');
+  if(photoChip) photoChip.style.display='none';
   modeBadge.classList.add('photo'); modeBadge.innerHTML='<i></i>내 펫 사진 미리보기';
   stageCap.textContent='Photo Preview · Photo Fit';
   $('photoPick').style.display='none';
@@ -966,6 +1137,7 @@ function exitPhoto(){
   baseImg.hidden=false; photoImg.hidden=true; photoImg.removeAttribute('src');
   fitbar.hidden=true; photoInput.value='';
   $('photoPick').style.display=''; $('photoPick').setAttribute('aria-expanded','false');
+  if(photoChip) photoChip.style.display='';
   modeBadge.classList.remove('photo'); modeBadge.innerHTML='<i></i>실사 스튜디오 모드';
   stageCap.textContent='Argentium 935 · Burgundy Velvet Studio';
   photoMsg.hidden=true; photoMsg.textContent='';
@@ -974,6 +1146,7 @@ function exitPhoto(){
 function showPhotoMsg(t){ photoMsg.textContent=t||''; photoMsg.hidden=!t; }
 function wirePhoto(){
   $('photoPick').addEventListener('click', function(){ photoInput.click(); });
+  if(photoChip) photoChip.addEventListener('click', function(){ photoInput.click(); });
   photoInput.addEventListener('change', function(){
     var f=photoInput.files && photoInput.files[0]; photoInput.value='';
     if(!f) return;
@@ -1010,28 +1183,36 @@ function zmRow(k, v){ return '<div class="zm-row"><span class="k">'+k+'</span><s
 function buildSpec(){
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
-  var bio=byId(CAT.bio,state.bio)||CAT.bio[8];
   var nL=charmNames(state.charmL), nR=charmNames(state.charmR);
   var fontName = state.font==='roman' ? '로만 세리프' : '산세리프';
   var hasName = state.charmL.indexOf('nameplate')>=0 || state.charmR.indexOf('nameplate')>=0;
   var total = totalPrice();
   var lines=[], html='';
+  function sideStr(side, list){
+    var a=[];
+    for(var i=0;i<list.length;i++) a.push(charmWithColor(side, i, list[i]));
+    return a.join(' + ');
+  }
+  var sL = state.charmL.length ? esc(sideStr('L', state.charmL))+' <b>+'+fmt(charmSum(state.charmL))+'원</b>' : '<em>비어 있음</em>';
+  var sR = state.charmR.length ? esc(sideStr('R', state.charmR))+' <b>+'+fmt(charmSum(state.charmR))+'원</b>' : '<em>비어 있음</em>';
   lines.push('ZÉMIRA 커스텀 주문서 (데모)');
   lines.push('· 베이스: '+bt.name+(bt.add?' (+'+fmt(bt.add)+'원)':' (기본 포함)'));
   html+=zmRow('베이스', esc(bt.name)+(bt.add?' <b>+'+fmt(bt.add)+'원</b>':' <em>· 기본 포함</em>'));
   lines.push('· 1단: 실버 커브 체인 (기본 고정 포함)');
   html+=zmRow('1단', '실버 커브 체인 <em>· 1단 고정</em>');
-  if(t2){ lines.push('· 2단: '+t2.name+' (+'+fmt(t2.add)+'원)'); html+=zmRow('2단', esc(t2.name)+' <em>· 중간 길이 +1.2cm</em> <b>+'+fmt(t2.add)+'원</b>'); }
-  else html+=zmRow('2단', '<em>없음</em>');
-  if(t3){ lines.push('· 3단: '+t3.name+' (+'+fmt(t3.add)+'원)'); html+=zmRow('3단', esc(t3.name)+' <em>· 긴 길이 +2.4cm</em> <b>+'+fmt(t3.add)+'원</b>'); }
-  else html+=zmRow('3단', '<em>없음</em>');
-  var sL = state.charmL.length ? esc(nL.join(' + '))+' <b>+'+fmt(charmSum(state.charmL))+'원</b>' : '<em>비어 있음</em>';
-  var sR = state.charmR.length ? esc(nR.join(' + '))+' <b>+'+fmt(charmSum(state.charmR))+'원</b>' : '<em>비어 있음</em>';
-  lines.push('· 왼쪽 O링 참: '+(nL.length?nL.join(' + '):'없음')+(state.charmL.length?' (+'+fmt(charmSum(state.charmL))+'원)':''));
-  lines.push('· 오른쪽 O링 참: '+(nR.length?nR.join(' + '):'없음')+(state.charmR.length?' (+'+fmt(charmSum(state.charmR))+'원)':''));
+  if(t2){
+    var l2=lineColorLabel(t2.layer);
+    lines.push('· 2단: '+t2.name+(l2?' ('+l2+')':'')+' (+'+fmt(t2.add)+'원)');
+    html+=zmRow('2단', esc(t2.name)+(l2?' ('+esc(l2)+')':'')+' <em>· 중간 길이 +1.2cm</em> <b>+'+fmt(t2.add)+'원</b>');
+  } else html+=zmRow('2단', '<em>없음</em>');
+  if(t3){
+    var l3=lineColorLabel(t3.layer);
+    lines.push('· 3단: '+t3.name+(l3?' ('+l3+')':'')+' (+'+fmt(t3.add)+'원)');
+    html+=zmRow('3단', esc(t3.name)+(l3?' ('+esc(l3)+')':'')+' <em>· 긴 길이 +2.4cm</em> <b>+'+fmt(t3.add)+'원</b>');
+  } else html+=zmRow('3단', '<em>없음</em>');
+  lines.push('· 왼쪽 O링 참: '+(state.charmL.length?sideStr('L',state.charmL)+' (+'+fmt(charmSum(state.charmL))+'원)':'없음'));
+  lines.push('· 오른쪽 O링 참: '+(state.charmR.length?sideStr('R',state.charmR)+' (+'+fmt(charmSum(state.charmR))+'원)':'없음'));
   html+=zmRow('왼쪽 O링 참', sL); html+=zmRow('오른쪽 O링 참', sR);
-  lines.push('· 탄생석: '+bio.m+'월 '+bio.name);
-  html+=zmRow('탄생석', bio.m+'월 '+esc(bio.name)+' <em>· 탄생석 참 / 네임택 스톤</em>');
   var nm = hasName ? (esc(state.name||'—')+' <em>· '+fontName+' 각인</em>') : '<em>네임택 참 미선택</em>';
   lines.push('· 네임택 각인: '+(hasName?(state.name||'—')+' ('+fontName+')':'네임택 참 미선택'));
   html+=zmRow('네임택 각인', nm);
@@ -1076,25 +1257,31 @@ function wireModal(){
   });
 }
 
-/* ---------------- preload sprites ---------------- */
+/* ---------------- preload ---------------- */
 function preload(){
   var urls=[];
-  CAT.charm.forEach(function(c){ var f=charmFile(c.id); if(f && urls.indexOf(f)<0) urls.push(f); });
+  CAT.charm.forEach(function(c){ var d=CHARMS[c.sprite]; if(d && d.file && urls.indexOf(d.file)<0) urls.push(d.file); });
   Object.keys(LINES).forEach(function(k){ if(urls.indexOf(LINES[k].file)<0) urls.push(LINES[k].file); });
   CAT.base.forEach(function(b){ if(urls.indexOf(b.img)<0) urls.push(b.img); });
-  ['birthstone','milgrain','nameplate'].forEach(function(k){
-    for(var m=1;m<=12;m++){ var u='assets/layers/charm-'+k+'-'+pad2(m)+'.webp'; if(urls.indexOf(u)<0) urls.push(u); }
-  });
   urls.forEach(function(u){ var i=new Image(); i.src=u; });
+}
+
+/* ---------------- mobile layout helpers ---------------- */
+function setDockH(){
+  var d=$('dock'); if(!d) return;
+  document.documentElement.style.setProperty('--dock-h', d.offsetHeight+'px');
 }
 
 /* ---------------- boot ---------------- */
 load();
-renderBaseChips(); renderTierChips(); renderCharmChips(); renderBioChips();
+normalizeTierCol(2); normalizeTierCol(3);
+renderBaseChips(); renderTierChips(); renderCharmChips();
 buildStage();
 refreshAll();
+setTab(1);
 wireEvents(); wirePhoto(); wireModal(); preload();
-window.__zm = { state:function(){ return state; }, set:function(k,v){ state[k]=v; refreshAll(); }, toggleCharm:toggleCharm, toggleTier:toggleTier, total:totalPrice };
+setDockH(); setTimeout(setDockH, 400); window.addEventListener('load', setDockH);
+window.__zm = { state:function(){ return state; }, set:function(k,v){ state[k]=v; refreshAll(); }, toggleCharm:toggleCharm, toggleTier:toggleTier, total:totalPrice, setTab:setTab, setDockH:setDockH };
 })();
 </script>
 </body>
