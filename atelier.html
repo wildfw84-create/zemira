@@ -328,6 +328,10 @@ img{-webkit-user-drag:none}
 .rbtn small{font-size:9.5px;font-weight:400;color:var(--ink-3);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rbtn[aria-pressed="true"]{border-color:var(--wine-cta);background:var(--wine-cta);color:var(--cream)}
 .rbtn[aria-pressed="true"] small{color:rgba(251,246,236,.7)}
+.rbtn b{font-weight:500;font-size:11.5px;letter-spacing:0;white-space:nowrap}
+.rseg.wrap{flex-wrap:wrap}
+.rseg.wrap .rbtn{flex:1 1 calc(33.333% - 4px);min-width:104px;min-height:38px;padding:5px 8px}
+.cb-hint{flex:1 1 100%;font-size:10px;font-weight:400;color:var(--ink-3);line-height:1.55;letter-spacing:0}
 .pseg{display:flex;gap:5px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
 .pbtn{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 9px;border-radius:0;border:1px solid var(--line);background:var(--white);color:var(--ink-2);font-size:11px;font-weight:500;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:border-color .18s,background .18s,color .18s}
 .pbtn img{height:15px;width:auto;display:block;flex:none}
@@ -473,7 +477,7 @@ img{-webkit-user-drag:none}
         <p class="kicker">ZÉMIRA Custom Atelier</p>
         <h1>세 단계로 완성하는 <em>나만의 한 벌</em></h1>
         <p class="desc">① 베이스 → ② 가운데 앞트임 줄 → ③ 파츠(참)·각인 순서로 고릅니다. 모든 구성은 아젠티움 935 실버로 1:1 주문제작됩니다.</p>
-        <div class="disc"><span>아젠티움 935 실버</span><span>베이스 3종</span><span>1·2·3단 고정 규격</span><span>시그니처 참 13종</span><span>12개월 탄생석</span><span>한글·영문 각인</span></div>
+        <div class="disc"><span>아젠티움 935 실버</span><span>베이스 3종</span><span>1·2·3단 고정 규격</span><span>시그니처 참 13종</span><span>12개월 탄생석</span><span>한글·영문 각인</span><span>전 파츠 ZÉMIRA·935 홀마크</span></div>
       </div>
 
       <div class="ptabs" id="ptabs" role="tablist" aria-label="단계 선택">
@@ -488,8 +492,9 @@ img{-webkit-user-drag:none}
         <div class="base-grid" id="grpBase" role="group" aria-label="베이스"></div>
         <div class="colbar" id="colLeather" hidden></div>
         <div class="colbar" id="ringSizeBar" hidden></div>
+        <div class="colbar" id="chainSizeBar" hidden></div>
         <div class="colbar" id="colCord" hidden></div>
-        <p class="layernote">앞장식 3줄과 참은 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환됩니다. 고양이 슬림 코드·풀 실버 체인은 <b>슬림 O링</b> 고정, 넓은 가죽 칼라는 <b>S(슬림) / L(볼드) O링</b>을 고릅니다. 고양이 슬림 코드에는 목에 걸리면 스스로 분리되는 <b>자석 브레이크어웨이</b>가 기본 적용됩니다.</p>
+        <p class="layernote">앞장식 3줄과 참은 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환됩니다. 고양이 슬림 코드·풀 실버 체인은 <b>슬림 O링</b> 고정, 넓은 가죽 칼라는 <b>S(슬림) / L(볼드) O링</b>을 고릅니다. 고양이 슬림 코드에는 목에 걸리면 스스로 분리되는 <b>자석 브레이크어웨이</b>가 기본 적용됩니다. <b>풀 실버 체인</b>은 펫용 S·M·L(20~35cm) 또는 보호자용 42·45·50cm 중 길이를 고릅니다.</p>
       </section>
 
       <section class="sec" id="step2">
@@ -550,7 +555,7 @@ img{-webkit-user-drag:none}
         <div class="bill-total"><span>총 예상 금액</span><b id="billTotal">319,000원</b></div>
         <div class="bill-range"><span>스타터 <b>19.9만</b></span><i>~</i><span>풀 커스텀 <b>53.9만</b> (넓은 가죽 칼라·3줄 레이어드·참 4종 기준)</span></div>
       </section>
-      <p class="fineprint">프로토타입 예상가입니다 (부가세 포함). 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 기준이며, 스톤 등급·사이즈·체인 길이에 따라 견적이 달라집니다. 실물 제작 전 디자인 컨펌을 거칩니다.</p>
+      <p class="fineprint">프로토타입 예상가입니다 (부가세 포함). 아젠티움 935 실버 · 1:1 주문제작. <b>스톤 기준</b> — 작은 멜레 세팅(2·3단 파베 줄, 조각 하트, 선버스트 코인, 미니 자물쇠·열쇠, 파베 열쇠, 진주 드롭)은 <b>랩그로운 다이아몬드 (D–F / VS2+)</b>, 큰 팬시컷·메인 스톤(하트 컷, 뼈다귀, 별, 3단 솔리테어 펜던트 체인, 탄생석 참)의 화이트 스톤은 <b>하이 퀄리티 모이사나이트</b>가 기본이며 <b>랩그로운 다이아몬드 업그레이드 주문제작</b>이 가능합니다. 유색 탄생석은 천연·랩 컬러젬 기준. <b>전 파츠 ZÉMIRA · 935 홀마크 각인</b> — 넓은 가죽 엔드캡 겉면 <b>ZÉMIRA</b>, 슬림 엔드캡·O링 안쪽 <b>Z · 935</b>, 시그니처 참 13종·솔리테어 펜던트 뒷면 <b>ZÉMIRA · 935</b>. 스톤 등급·사이즈·체인 길이에 따라 견적이 달라집니다. 실물 제작 전 디자인 컨펌을 거칩니다.</p>
       <button type="button" class="reset" id="resetBtn">조합 초기화</button>
       </div>
     </section>
@@ -618,7 +623,7 @@ function applyRingMode(){ var m=ringMode(); RINGS=RINGS_MODE[m]; LINES = (m==='s
 
 /* ---------- 스톤 / 진주 팔레트 ---------- */
 var STONES = [
- {k:'w',  name:'화이트 다이아몬드', short:'화이트 다이아', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfd8e6 58%,#8b98b0 100%)'},
+ {k:'w',  name:'화이트', short:'화이트', sw:'radial-gradient(circle at 34% 30%,#ffffff 0%,#cfd8e6 58%,#8b98b0 100%)'},
  {k:'01', name:'가넷',        sw:'radial-gradient(circle at 34% 30%,#ffc1c9 0%,#8c1024 58%,#3e0710 100%)'},
  {k:'02', name:'아메시스트',  sw:'radial-gradient(circle at 34% 30%,#ecd9ff 0%,#7b43c4 58%,#331a5c 100%)'},
  {k:'03', name:'아쿠아마린',  sw:'radial-gradient(circle at 34% 30%,#e6fbff 0%,#4fb6d4 58%,#1d5a72 100%)'},
@@ -632,7 +637,7 @@ var STONES = [
  {k:'11', name:'시트린',      sw:'radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)'},
  {k:'12', name:'탄자나이트',  sw:'radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)'}
 ];
-/* 아코야 진주는 화이트 단일 */
+/* 천연 담수 진주는 화이트 단일 */
 var LEATHERS = [
  {k:'black',    name:'젯 블랙',      sub:'클래식 블랙 나파',    sw:'assets/layers/swatch-leather-black.webp',    css:'radial-gradient(circle at 34% 30%,#4a4a50 0%,#1a1a1d 58%,#070708 100%)'},
  {k:'burgundy', name:'딥 버건디',    sub:'ZÉMIRA 시그니처 와인',   sw:'assets/layers/swatch-leather-burgundy.webp', css:'radial-gradient(circle at 34% 30%,#a2354d 0%,#5e1526 58%,#2a0710 100%)'},
@@ -655,35 +660,35 @@ var CAT = {
     {id:'leather', name:'강아지 넓은 가죽 칼라', sub:'천연 나파 가죽 4컬러 · 실버 엔드캡·리벳', short:'+65,000원', add:65000, img:'assets/layers/base-leather-black.jpg',
       imgs:{black:'assets/layers/base-leather-black.jpg', burgundy:'assets/layers/base-leather-burgundy.webp', taupe:'assets/layers/base-leather-taupe.webp', ivory:'assets/layers/base-leather-ivory.webp'},
       imgsSlim:{black:'assets/layers/base-leather-black-slim.webp', burgundy:'assets/layers/base-leather-burgundy-slim.webp', taupe:'assets/layers/base-leather-taupe-slim.webp', ivory:'assets/layers/base-leather-ivory-slim.webp'}},
-    {id:'chain',   name:'풀 실버 체인',        sub:'아젠티움 935 실버 넥 체인',                     short:'+45,000원', add:45000, img:'assets/layers/base-chain-silver.jpg'}
+    {id:'chain',   name:'풀 실버 체인',        sub:'아젠티움 935 실버 넥 체인 · 펫용 / 보호자용', short:'+45,000원~', add:45000, img:'assets/layers/base-chain-silver.jpg'}
   ],
   tiers: {
     2: [
-      {id:'pearl',   name:'아코야 진주 줄',   sub:'촘촘한 화이트 아코야 진주 한 줄', add:30000, layer:'pearl2',   ic:'lPearl'},
+      {id:'pearl',   name:'천연 담수 진주 줄',   sub:'촘촘한 천연 담수 진주 한 줄', add:30000, layer:'pearl2',   ic:'lPearl'},
       {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤',     add:45000, layer:'station2', ic:'lStation'},
-      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',               add:40000, layer:'pave2',    ic:'lPave'},
+      {id:'pave',    name:'풀 파베 줄',       sub:'랩그로운 다이아 D–F·VS2+ 세팅',   add:40000, layer:'pave2',    ic:'lPave'},
       {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',         add:15000, layer:'dchain2',   ic:'lChain'}
     ],
     3: [
       {id:'station', name:'스테이션 파베 줄', sub:'얇은 체인 + 간격 베젤 스톤', add:45000, layer:'station3', ic:'lStation'},
-      {id:'pave',    name:'풀 파베 줄',       sub:'랩다이아 풀 세팅',           add:40000, layer:'pave3',    ic:'lPave'},
+      {id:'pave',    name:'풀 파베 줄',       sub:'랩그로운 다이아 D–F·VS2+ 세팅', add:40000, layer:'pave3',    ic:'lPave'},
       {id:'dchain',  name:'세컨드 실버 체인', sub:'실버 커브 체인 한 줄 더',     add:15000, layer:'dchain3',   ic:'lChain'},
-      {id:'soli',    name:'솔리테어 펜던트 체인', sub:'오벌 케이블 체인 + 중앙 펜던트 1알', add:40000, layer:'soli3', ic:'lPendant'}
+      {id:'soli',    name:'솔리테어 펜던트 체인', sub:'슬림 각체인 + 중앙 펜던트 1알', add:40000, layer:'soli3', ic:'lPendant'}
     ]
   },
   charm: [
-    {id:'crest',       name:'황실 크레스트 코인', sub:'밀그레인 · 왕관 사자 양각', add:45000, sprite:'crest'},
+    {id:'crest',       name:'황실 크레스트 코인', sub:'밀그레인 · Z 모노그램 실드', add:45000, sprite:'crest'},
     {id:'heart',       name:'하트 컷',          sub:'스톤 컬러 선택 · 베젤 세팅', add:35000, sprite:'heart'},
     {id:'bone',        name:'뼈다귀',           sub:'하트 컷 2석 · 유광 바',     add:40000, sprite:'bone'},
     {id:'star',        name:'별',               sub:'마퀴즈 5개 방사형',         add:50000, sprite:'star'},
     {id:'birthstone',  name:'원형 탄생석',      sub:'12개월 탄생석 베젤',        add:30000, sprite:'birthstone'},
     {id:'nameplate',   name:'오벌 네임택',      sub:'이름 각인 + 탄생석 1알',    add:25000, sprite:'nameplate'},
-    {id:'facetHeart',  name:'조각 하트',        sub:'다면 실버 + 스톤 1알',      add:45000, sprite:'facetHeart'},
+    {id:'facetHeart',  name:'조각 하트',        sub:'다면 실버 + 랩다이아 1알',   add:45000, sprite:'facetHeart'},
     {id:'sunburst',    name:'선버스트 코인',    sub:'밀그레인 · 방사 음각 라인',  add:40000, sprite:'sunburst'},
-    {id:'lock',        name:'미니 자물쇠',      sub:'파베 라인 · 18C 시그니처',  add:35000, sprite:'lock'},
-    {id:'key',         name:'미니 열쇠',        sub:'스톤 1알 · Z 비트 · 18C 시그니처', add:30000, sprite:'key'},
-    {id:'paveKey',     name:'파베 열쇠',        sub:'화이트 파베 세팅 · Z 비트',  add:45000, sprite:'paveKey'},
-    {id:'pearlDrop',   name:'아코야 진주 드롭', sub:'스톤 1알 + 둥근 진주',      add:45000, sprite:'pearlDrop'},
+    {id:'lock',        name:'미니 자물쇠',      sub:'랩다이아 파베 라인 · 18C',    add:35000, sprite:'lock'},
+    {id:'key',         name:'미니 열쇠',        sub:'랩다이아 1알 · Z 비트 · 18C', add:30000, sprite:'key'},
+    {id:'paveKey',     name:'파베 열쇠',        sub:'랩다이아 파베 세팅 · Z 비트', add:45000, sprite:'paveKey'},
+    {id:'pearlDrop',   name:'천연 담수 진주 드롭', sub:'랩다이아 1알 + 천연 담수 진주', add:45000, sprite:'pearlDrop'},
     {id:'milgrainBio', name:'밀그레인 탄생석',  sub:'초미세 밀그레인 테두리',    add:35000, sprite:'milgrain'}
   ]
 };
@@ -697,7 +702,7 @@ var ICONS = {
   lPendant:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.8c3.2 4.8 16 4.8 19.2 0"/><path d="M8.4 10.9a4.2 3.4 0 0 1 7.2 0"/><path d="M12 10.6l3.4 4.4c0 2.6-1.5 4.2-3.4 4.2s-3.4-1.6-3.4-4.2z"/></svg>'
 };
 
-var KEY='zemira.atelier.v4';
+var KEY='zemira.atelier.v5';
 var PEND_CUTS=[
   {id:'heart',   name:'하트',       btn:'하트'},
   {id:'oval',    name:'오벌(가로)',  btn:'오벌 가로'},
@@ -705,7 +710,33 @@ var PEND_CUTS=[
   {id:'round',   name:'원형',       btn:'원형'},
   {id:'emerald', name:'에메랄드(가로)', btn:'에메랄드 가로'}
 ];
-var DEFAULTS={base:'leather', leatherCol:'black', cordCol:'pink', ringSize:'L', tier2:'pearl', tier3:'station', tier2Col:'w', tier3Col:'w', tier3Cut:'heart',
+/* 풀 실버 체인 길이·규격 (펫용 S·M·L +45,000 / 보호자용 42·45·50cm +75,000 — 은 중량 증가분 반영) */
+var CHAIN_SIZES=[
+  {k:'petS', btn:'펫용 · S', sub:'20~24cm', name:'펫용 S', tag:'펫용 S · 20~24cm', add:45000},
+  {k:'petM', btn:'펫용 · M', sub:'25~29cm', name:'펫용 M', tag:'펫용 M · 25~29cm', add:45000},
+  {k:'petL', btn:'펫용 · L', sub:'30~35cm', name:'펫용 L', tag:'펫용 L · 30~35cm', add:45000},
+  {k:'g42',  btn:'보호자용 · 42cm', sub:'쇄골 · +75,000원', name:'보호자용 42cm', tag:'보호자용 42cm · 쇄골', add:75000},
+  {k:'g45',  btn:'보호자용 · 45cm', sub:'기본 · +75,000원', name:'보호자용 45cm', tag:'보호자용 45cm · 기본', add:75000},
+  {k:'g50',  btn:'보호자용 · 50cm', sub:'여유 · +75,000원', name:'보호자용 50cm', tag:'보호자용 50cm · 여유', add:75000}
+];
+function chainSizeBy(k){ for(var i=0;i<CHAIN_SIZES.length;i++) if(CHAIN_SIZES[i].k===k) return CHAIN_SIZES[i]; return null; }
+function chainSize(){ return chainSizeBy(state.chainSize) || chainSizeBy('petM') || CHAIN_SIZES[0]; }
+/* 작은 멜레 세팅 = 랩그로운 다이아몬드(D–F/VS2+), 큰 팬시컷·메인 스톤 = 모이사나이트 기본(랩다이아 업그레이드 가능), 탄생석 = 천연·랩 컬러젬 */
+var CHARM_STONE_CLASS={facetHeart:'melee', sunburst:'melee', key:'melee', paveKey:'melee', lock:'melee', pearlDrop:'melee',
+  heart:'main', bone:'main', star:'main', birthstone:'gem', nameplate:'gem', milgrainBio:'gem'};
+function charmStoneCtx(id){ return CHARM_STONE_CLASS[id] || 'melee'; }
+function stoneLabelCtx(k, ctx){
+  if(!k || k==='w'){
+    if(ctx==='melee') return '화이트 · 랩그로운 다이아몬드';
+    return '화이트 · 모이사나이트';
+  }
+  return stoneLabel(k);
+}
+var STONE_NOTE_MELEE='작은 멜레 세팅 — 랩그로운 다이아몬드 (D–F / VS2+)';
+var STONE_NOTE_MAIN='팬시컷·메인 스톤 — 하이 퀄리티 모이사나이트 기본 · 랩그로운 다이아몬드 업그레이드 주문제작 가능';
+var STONE_NOTE_GEM='탄생석 — 천연·랩 컬러젬 (04 다이아몬드는 랩그로운 다이아몬드)';
+
+var DEFAULTS={base:'leather', leatherCol:'black', cordCol:'pink', ringSize:'L', chainSize:'petM', tier2:'pearl', tier3:'station', tier2Col:'w', tier3Col:'w', tier3Cut:'heart',
   charmL:['crest'], charmR:['milgrainBio'],
   slotCol:{L0:'w', L1:'w', R0:'09', R1:'w'},
   name:'끈끈이', font:'sans'};
@@ -725,17 +756,23 @@ function baseLabel(b){
   b = b || byId(CAT.base, state.base) || CAT.base[0];
   if(b.id==='leather') return b.name+' ('+leatherBy(state.leatherCol).name+' · '+(ringMode()==='slim'?'S 슬림 O링':'L 볼드 O링')+')';
   if(b.id==='cord') return b.name+' ('+cordBy(state.cordCol).name+' · 슬림 O링)';
+  if(b.id==='chain') return b.name+' ('+chainSize().tag+' · 슬림 O링)';
   return b.name+' (슬림 O링)';
 }
+function baseAdd(b){
+  b = b || byId(CAT.base, state.base) || CAT.base[0];
+  if(b.id==='chain') return chainSize().add;
+  return b.add;
+}
 function lineColorLabel(layer){
-  if(layer==='station2'||layer==='pave2') return stoneLabel(state.tier2Col);
-  if(layer==='station3'||layer==='pave3') return stoneLabel(state.tier3Col);
-  if(layer==='soli3') return pendCutName(state.tier3Cut)+' · '+stoneLabel(state.tier3Col);
+  if(layer==='station2'||layer==='pave2') return stoneLabelCtx(state.tier2Col, 'melee');
+  if(layer==='station3'||layer==='pave3') return stoneLabelCtx(state.tier3Col, 'melee');
+  if(layer==='soli3') return pendCutName(state.tier3Cut)+' · '+stoneLabelCtx(state.tier3Col, 'main');
   return '';
 }
 function slotColorLabel(side, idx, id){
   var d=charmData(id); if(!d || !d.stone) return '';
-  var k=side+idx; return stoneLabel(state.slotCol[k]);
+  var k=side+idx; return stoneLabelCtx(state.slotCol[k], charmStoneCtx(id));
 }
 function defaultStone(id){ return (id==='birthstone'||id==='milgrainBio') ? '09' : 'w'; }
 function pendCutObj(id){ for(var i=0;i<PEND_CUTS.length;i++) if(PEND_CUTS[i].id===id) return PEND_CUTS[i]; return PEND_CUTS[0]; }
@@ -751,6 +788,7 @@ function load(){
     if(typeof o.leatherCol==='string' && leatherBy(o.leatherCol).k===o.leatherCol) state.leatherCol=o.leatherCol;
     if(typeof o.cordCol==='string' && cordBy(o.cordCol).k===o.cordCol) state.cordCol=o.cordCol;
     if(o.ringSize==='S'||o.ringSize==='L') state.ringSize=o.ringSize;
+    if(typeof o.chainSize==='string' && chainSizeBy(o.chainSize)) state.chainSize=o.chainSize;
     state.tier2 = (o.tier2 && byId(CAT.tiers[2],o.tier2)) ? o.tier2 : '';
     state.tier3 = (o.tier3 && byId(CAT.tiers[3],o.tier3)) ? o.tier3 : '';
     if(typeof o.tier3Cut==='string' && PENDANTS.cuts && PENDANTS.cuts[o.tier3Cut]) state.tier3Cut=o.tier3Cut;
@@ -932,7 +970,7 @@ function charmNames(list){ var o=[]; for(var i=0;i<list.length;i++){ var c=charm
 function totalPrice(){
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
-  return BASE_PRICE + bt.add + (t2?t2.add:0) + (t3?t3.add:0) + charmSum(state.charmL) + charmSum(state.charmR);
+  return BASE_PRICE + baseAdd(bt) + (t2?t2.add:0) + (t3?t3.add:0) + charmSum(state.charmL) + charmSum(state.charmR);
 }
 function billRow(label, sub, add){
   var right = add>0 ? '<b class="up">+'+fmt(add)+'원</b>' : '<b>기본 포함</b>';
@@ -952,7 +990,7 @@ function charmBillRow(label, list, side){
 function updateBill(){
   var bt=byId(CAT.base,state.base)||CAT.base[0];
   var rows='';
-  rows+=billRow('베이스', baseLabel(bt), bt.add);
+  rows+=billRow('베이스', baseLabel(bt), baseAdd(bt));
   var t2=byId(CAT.tiers[2],state.tier2), t3=byId(CAT.tiers[3],state.tier3);
   var l2c=t2?lineColorLabel(t2.layer):'', l3c=t3?lineColorLabel(t3.layer):'';
   rows+= t2 ? billRow('2단', t2.name+' · 중간 길이 +1.2cm'+(l2c?' · '+l2c:''), t2.add) : '<div class="bill-row"><span>2단 <i>없음</i></span><b>—</b></div>';
@@ -1054,11 +1092,25 @@ function renderColBars(){
         +'</span>';
     } else { elR.hidden=true; elR.innerHTML=''; }
   }
+  var elCS=$('chainSizeBar');
+  if(elCS){
+    if(state.base==='chain'){
+      var cs=chainSize();
+      elCS.hidden=false;
+      var hcs='<span class="cb-tag">체인 길이 · 규격</span><span class="rseg wrap" role="group" aria-label="풀 실버 체인 길이·규격 선택">';
+      CHAIN_SIZES.forEach(function(sz){
+        hcs+='<button type="button" class="rbtn'+(sz.k===cs.k?' on':'')+'" data-csize="'+sz.k+'" aria-pressed="'+(sz.k===cs.k)+'" title="'+sz.name+'"><b>'+sz.btn+'</b><small>'+sz.sub+'</small></button>';
+      });
+      hcs+='</span><em class="cb-name">'+cs.name+' <small>+'+fmt(cs.add)+'원</small></em>'
+        +'<span class="cb-hint">펫용 S·M·L(20~35cm) +45,000원 · 보호자용 42·45·50cm는 은 중량 증가분을 반영해 +75,000원. 스테이지 화보는 슬림 O링 기준이며, 선택한 길이는 주문서에 그대로 표기됩니다.</span>';
+      elCS.innerHTML=hcs;
+    } else { elCS.hidden=true; elCS.innerHTML=''; }
+  }
   var el2=$('colTier2');
   var t2=byId(CAT.tiers[2], state.tier2);
   if(t2 && (t2.layer==='station2'||t2.layer==='pave2')){
     el2.hidden=false;
-    el2.innerHTML='<span class="cb-tag">2단 스톤 컬러</span>'+dotsHTML('stone', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+stoneLabel(state.tier2Col)+'</em>';
+    el2.innerHTML='<span class="cb-tag">2단 스톤 컬러</span>'+dotsHTML('stone', state.tier2Col, 'data-tier="2"')+'<em class="cb-name">'+stoneLabelCtx(state.tier2Col, 'melee')+'</em>';
   } else { el2.hidden=true; el2.innerHTML=''; }
   var el3=$('colTier3');
   var t3=byId(CAT.tiers[3], state.tier3);
@@ -1076,7 +1128,7 @@ function renderColBars(){
   }
   if(t3 && (t3.layer==='station3'||t3.layer==='pave3'||t3.layer==='soli3')){
     el3.hidden=false;
-    el3.innerHTML='<span class="cb-tag">3단 스톤 컬러</span>'+dotsHTML('stone', state.tier3Col, 'data-tier="3"')+'<em class="cb-name">'+stoneLabel(state.tier3Col)+'</em>';
+    el3.innerHTML='<span class="cb-tag">3단 스톤 컬러</span>'+dotsHTML('stone', state.tier3Col, 'data-tier="3"')+'<em class="cb-name">'+stoneLabelCtx(state.tier3Col, t3.layer==='soli3'?'main':'melee')+'</em>';
   } else { el3.hidden=true; el3.innerHTML=''; }
   ['L','R'].forEach(function(side){
     var host=$(side==='L'?'colCharmL':'colCharmR');
@@ -1087,7 +1139,7 @@ function renderColBars(){
       var c=charmObj(cid), d=charmData(cid); if(!c||!d) continue;
       if(!d.stone) continue;
       var k=side+i, lab=(side==='L'?'좌':'우')+(i+1);
-      h+='<div class="sce"><div class="sce-head"><b>'+lab+'</b> '+c.name+' <em class="cb-name">'+stoneLabel(state.slotCol[k])+'</em></div>';
+      h+='<div class="sce"><div class="sce-head"><b>'+lab+'</b> '+c.name+' <em class="cb-name">'+stoneLabelCtx(state.slotCol[k], charmStoneCtx(cid))+'</em></div>';
       h+='<div class="sce-row"><span class="sce-tag">스톤</span>'+dotsHTML('stone', state.slotCol[k], 'data-slot="'+k+'"')+'</div>';
       h+='</div>';
     }
@@ -1225,6 +1277,8 @@ function wireEvents(){
     if(rsEl && rsEl!==this){
       var rs=rsEl.getAttribute('data-rsize');
       if(rs==='S'||rs==='L'){ state.ringSize=rs; refreshAll(); return; }
+      var cz=rsEl.getAttribute('data-csize');
+      if(cz && chainSizeBy(cz)){ state.chainSize=cz; refreshAll(); return; }
     }
     var pcEl=e.target;
     while(pcEl && pcEl!==this && !(pcEl.classList && pcEl.classList.contains('pbtn'))) pcEl=pcEl.parentNode;
@@ -1362,8 +1416,8 @@ function buildSpec(){
   var sL = state.charmL.length ? esc(sideStr('L', state.charmL))+' <b>+'+fmt(charmSum(state.charmL))+'원</b>' : '<em>비어 있음</em>';
   var sR = state.charmR.length ? esc(sideStr('R', state.charmR))+' <b>+'+fmt(charmSum(state.charmR))+'원</b>' : '<em>비어 있음</em>';
   lines.push('ZÉMIRA 커스텀 주문서 (데모)');
-  lines.push('· 베이스: '+baseLabel(bt)+(bt.add?' (+'+fmt(bt.add)+'원)':' (기본 포함)'));
-  html+=zmRow('베이스', esc(baseLabel(bt))+(bt.add?' <b>+'+fmt(bt.add)+'원</b>':' <em>· 기본 포함</em>'));
+  lines.push('· 베이스: '+baseLabel(bt)+(baseAdd(bt)?' (+'+fmt(baseAdd(bt))+'원)':' (기본 포함)'));
+  html+=zmRow('베이스', esc(baseLabel(bt))+(baseAdd(bt)?' <b>+'+fmt(baseAdd(bt))+'원</b>':' <em>· 기본 포함</em>'));
   lines.push('· 1단: 실버 커브 체인 (기본 고정 포함)');
   html+=zmRow('1단', '실버 커브 체인 <em>· 1단 고정</em>');
   if(t2){
@@ -1386,12 +1440,16 @@ function buildSpec(){
   html+='<div class="zm-notes"><h3>런칭 시 안내</h3><ul>'
     +'<li><b>실사 3D 렌더</b> — 공방 CAD(.glb)를 적용하면 런칭 시 이 화면이 실물과 같은 질감의 실사 3D 뷰어로 전환됩니다. (지금은 실물 화보 레이어 합성 2D)</li>'
     +'<li><b>AI 가상 피팅</b> — 내 펫 사진을 올리면 선택하신 조합을 착용한 화보를 런칭 시 AI 피팅으로 받아보실 수 있습니다. (데모에서는 사진 위에 얹어 미리보기)</li>'
-    +'<li><b>1:1 주문제작</b> — 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 기준, 예상 제작 납기 5~7영업일. 실물 제작 전 디자인 컨펌을 거칩니다.</li>'
+    +'<li><b>1:1 주문제작</b> — 아젠티움 935 실버, 예상 제작 납기 5~7영업일. 실물 제작 전 디자인 컨펌을 거칩니다.</li>'
+    +'<li><b>스톤 기준</b> — '+STONE_NOTE_MELEE+' / '+STONE_NOTE_MAIN+' / '+STONE_NOTE_GEM+'.</li>'
+    +'<li><b>전 파츠 ZÉMIRA · 935 홀마크</b> — 넓은 가죽 엔드캡 겉면 ZÉMIRA, 슬림 엔드캡·O링 안쪽 Z · 935, 시그니처 참 13종·솔리테어 펜던트 뒷면 ZÉMIRA · 935 레이저 각인.</li>'
     +'<li><b>예상가 안내</b> — 스톤 등급·사이즈·체인 길이에 따라 최종 견적이 달라질 수 있습니다.</li>'
     +'<li><b>결제 안내</b> — 이 데모 페이지에서는 주문·결제가 진행되지 않습니다.</li>'
     +'</ul></div>';
   lines.push('· 총 예상 금액: '+fmt(total)+'원 (VAT 포함)');
-  lines.push('· 견적 기준: 아젠티움 935 실버 · 랩그로운 다이아몬드 · 천연 탄생석 · 1:1 주문제작 (예상 납기 5~7영업일)');
+  lines.push('· 스톤 기준: '+STONE_NOTE_MELEE+' / '+STONE_NOTE_MAIN+' / '+STONE_NOTE_GEM);
+  lines.push('· 홀마크: 전 파츠 ZÉMIRA · 935 (넓은 가죽 엔드캡 겉면 ZÉMIRA / 슬림 엔드캡·O링 Z · 935 / 전 참 뒷면 ZÉMIRA · 935)');
+  lines.push('· 견적 기준: 아젠티움 935 실버 · 1:1 주문제작 (예상 납기 5~7영업일)');
   lines.push('※ 데모 화면입니다. 실제 주문·결제는 런칭 후 가능합니다.');
   return {html:html, text:lines.join('\n')};
 }
