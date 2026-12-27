@@ -597,11 +597,11 @@ img{-webkit-user-drag:none}
 (function(){
 'use strict';
 var W=1200, H=675;
-var LINES_BOLD = {"line1":{"file":"assets/layers/line1-chain-drape.webp","x":300.9,"y":290.2,"w":594,"h":130},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":327.7,"y":345.5,"w":537,"h":159},"station3":{"file":"assets/layers/line3-station.webp","x":309.8,"y":361.6,"w":578,"h":196,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":327.7,"y":345.5,"w":537,"h":150,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":327.7,"y":345.5,"w":537,"h":158,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":309.8,"y":358.0,"w":578,"h":200,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":327.7,"y":345.5,"w":537,"h":170},"dchain3":{"file":"assets/layers/line3-chain.webp","x":309.8,"y":358.0,"w":578,"h":206},"soli3":{"file":"assets/layers/line3-soli.webp","x":309.8,"y":338.0,"w":578.0,"h":226.0}};
-var LINES_SLIM = {"line1":{"file":"assets/layers/line1-chain-drape-slim.webp","x":277.1,"y":287.6,"w":647.9,"h":136},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":303.6,"y":332.5,"w":589.8,"h":159.0},"station3":{"file":"assets/layers/line3-station.webp","x":289.2,"y":345.6,"w":622.3,"h":196.0,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":303.6,"y":332.6,"w":589.7,"h":150.0,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":303.6,"y":332.4,"w":589.8,"h":158.0,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":289.3,"y":342.7,"w":621.7,"h":200.0,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":303.3,"y":333.5,"w":589.7,"h":170.0},"dchain3":{"file":"assets/layers/line3-chain.webp","x":289.8,"y":342.9,"w":621.0,"h":206.0},"soli3":{"file":"assets/layers/line3-soli.webp","x":289.8,"y":321.4,"w":621.0,"h":226.0}};
+var LINES_BOLD = {"line1":{"file":"assets/layers/line1-chain-drape.webp","x":300.9,"y":290.2,"w":594,"h":130},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":327.7,"y":345.5,"w":537,"h":159},"station3":{"file":"assets/layers/line3-station.webp","x":309.8,"y":361.6,"w":578,"h":196,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":327.7,"y":345.5,"w":537,"h":150,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":327.7,"y":345.5,"w":537,"h":158,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":309.8,"y":358.0,"w":578,"h":200,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":327.7,"y":345.5,"w":537,"h":170},"dchain3":{"file":"assets/layers/line3-chain.webp","x":309.8,"y":358.0,"w":578,"h":206},"soli3":{"file":"assets/layers/line3-soli.webp","x":283.8,"y":338.0,"w":630.0,"h":226.0}};
+var LINES_SLIM = {"line1":{"file":"assets/layers/line1-chain-drape-slim.webp","x":277.1,"y":287.6,"w":647.9,"h":136},"pearl2":{"file":"assets/layers/line2-pearl.webp","x":303.6,"y":332.5,"w":589.8,"h":159.0},"station3":{"file":"assets/layers/line3-station.webp","x":289.2,"y":345.6,"w":622.3,"h":196.0,"stone":true},"station2":{"file":"assets/layers/line2-station.webp","x":303.6,"y":332.6,"w":589.7,"h":150.0,"stone":true},"pave2":{"file":"assets/layers/line2-pave.webp","x":303.6,"y":332.4,"w":589.8,"h":158.0,"stone":true},"pave3":{"file":"assets/layers/line3-pave.webp","x":289.3,"y":342.7,"w":621.7,"h":200.0,"stone":true},"dchain2":{"file":"assets/layers/line2-chain.webp","x":303.3,"y":333.5,"w":589.7,"h":170.0},"dchain3":{"file":"assets/layers/line3-chain.webp","x":289.8,"y":342.9,"w":621.0,"h":206.0},"soli3":{"file":"assets/layers/line3-soli.webp","x":261.87,"y":321.4,"w":676.87,"h":226.0}};
 var LINES = LINES_BOLD;
 var CHARMS = {"crest":{"file":"assets/layers/charm-crest.webp","w":108.0,"h":147.3,"gx":60.0,"gy":23.1,"sw":121,"sh":165},"milgrain":{"file":"assets/layers/charm-milgrain-w.webp","w":70.5,"h":108.9,"gx":39.0,"gy":23.1,"sw":79,"sh":122,"stem":"charm-milgrain","stone":true},"heart":{"file":"assets/layers/charm-heart-w.webp","w":80.4,"h":114.3,"gx":44.75,"gy":24.66,"sw":90,"sh":128,"stem":"charm-heart","stone":true},"bone":{"file":"assets/layers/charm-bone-w.webp","w":135.7,"h":105.4,"gx":76.48,"gy":30.98,"sw":152,"sh":118,"stem":"charm-bone","stone":true},"star":{"file":"assets/layers/charm-star-w.webp","w":93.8,"h":132.1,"gx":51.74,"gy":21.85,"sw":105,"sh":148,"stem":"charm-star","stone":true},"birthstone":{"file":"assets/layers/charm-birthstone-w.webp","w":64.3,"h":105.4,"gx":35.04,"gy":23.08,"sw":72,"sh":118,"stem":"charm-birthstone","stone":true},"nameplate":{"file":"assets/layers/charm-nameplate-w.webp","w":78.6,"h":153.6,"gx":43.94,"gy":25.03,"sw":88,"sh":172,"stem":"charm-nameplate","stone":true},"facetHeart":{"file":"assets/layers/charm-facetheart-w.webp","w":75.9,"h":121.4,"gx":60.0,"gy":23.1,"sw":85,"sh":136,"stem":"charm-facetheart","stone":true},"sunburst":{"file":"assets/layers/charm-sunburst-w.webp","w":87.5,"h":127.7,"gx":49.0,"gy":23.1,"sw":98,"sh":143,"stem":"charm-sunburst","stone":true},"lock":{"file":"assets/layers/charm-lock.webp","w":58.0,"h":155.4,"gx":32.0,"gy":23.1,"sw":65,"sh":174,"rebuilt":true},"key":{"file":"assets/layers/charm-key.webp","w":54.5,"h":175.0,"gx":28.58,"gy":43.26,"sw":61,"sh":196,"rebuilt":true},"paveKey":{"file":"assets/layers/charm-pave-key.webp","w":71.4,"h":175.0,"gx":39.3,"gy":41.52,"sw":80,"sh":196,"rebuilt":true},"pearlDrop":{"file":"assets/layers/charm-pearldrop-w.webp","w":63.4,"h":132.1,"gx":35.0,"gy":23.1,"sw":71,"sh":148,"stem":"charm-pearldrop","stone":true}};
-var PENDANTS = {"cx":288.5,"cy":205.72,"cuts":{"heart":{"w":58,"h":42,"px":28.79,"py":6.21},"oval":{"w":68,"h":36,"px":33.92,"py":17.95},"marquise":{"w":69,"h":31,"px":34.61,"py":15.57},"emerald":{"w":64,"h":34,"px":31.96,"py":16.95},"round":{"w":58,"h":40,"px":29.04,"py":19.33}},"baseW":578};
+var PENDANTS = {"cx":314.5,"cy":205.72,"baseW":630,"cuts":{"heart":{"w":58,"h":42,"px":28.79,"py":6.21,"d":47.27},"oval":{"w":53,"h":36,"px":26.4,"py":6.18,"d":40.38},"marquise":{"w":52,"h":31,"px":25.95,"py":5.08,"d":39.59},"emerald":{"w":49,"h":34,"px":24.57,"py":5.47,"d":38.0},"round":{"w":43,"h":40,"px":21.48,"py":5.86,"d":31.25}}};
 var SC = 1200/1344;
 
 /* ---------- O링 기하 (1200×675 캔버스 좌표) ----------
@@ -773,7 +773,7 @@ function buildStage(){
   order.forEach(function(k){
     var info=LINES[k]; if(!info) return;
     var im=document.createElement('img');
-    im.className='layer'; im.alt=''; im.decoding='async'; im.src=info.file; im.hidden=true;
+    im.className='layer'; im.alt=''; im.decoding='async'; im.src=(k==='soli3' ? lineSrc(k) : info.file); im.hidden=true;
     im.style.left=(info.x/W*100)+'%'; im.style.top=(info.y/H*100)+'%'; im.style.width=(info.w/W*100)+'%';
     piece.appendChild(im); lineEls[k]=im;
   });
@@ -826,8 +826,10 @@ function renderBase(){
     }
   }
 }
+function soliCut(){ return (PENDANTS.cuts && PENDANTS.cuts[state.tier3Cut]) ? state.tier3Cut : PEND_CUTS[0].id; }
 function lineSrc(key){
   var info=LINES[key];
+  if(info && key==='soli3'){ return info.file.replace('.webp','-'+soliCut()+'.webp'); }
   if(info && info.stone){
     var col = (key==='station2'||key==='pave2') ? state.tier2Col : state.tier3Col;
     var ok=false; for(var i=0;i<STONES.length;i++) if(STONES[i].k===col) ok=true;
@@ -862,9 +864,9 @@ function renderPendant(){
   if(!pendEl) return;
   var info=LINES.soli3;
   if(!soliOn() || !info || !PENDANTS.cuts){ pendEl.hidden=true; return; }
-  var cutId=PENDANTS.cuts[state.tier3Cut] ? state.tier3Cut : PEND_CUTS[0].id;
+  var cutId=soliCut();
   var cd=PENDANTS.cuts[cutId]; if(!cd){ pendEl.hidden=true; return; }
-  var k=info.w/578.0;
+  var k=info.w/(PENDANTS.baseW||578);
   var col=isStoneKey(state.tier3Col) ? state.tier3Col : 'w';
   var w=cd.w*k;
   pendEl.style.left=((info.x+(PENDANTS.cx-cd.px)*k)/W*100)+'%';
@@ -1425,8 +1427,9 @@ function wireModal(){
 function preload(){
   var urls=[];
   CAT.charm.forEach(function(c){ var d=CHARMS[c.sprite]; if(d && d.file && urls.indexOf(d.file)<0) urls.push(d.file); });
-  Object.keys(LINES).forEach(function(k){ if(urls.indexOf(LINES[k].file)<0) urls.push(LINES[k].file); });
-  if(PENDANTS.cuts){ PEND_CUTS.forEach(function(pc){ var u='assets/layers/pend-'+pc.id+'-w.webp'; if(urls.indexOf(u)<0) urls.push(u); }); }
+  Object.keys(LINES).forEach(function(k){ if(k==='soli3') return; if(urls.indexOf(LINES[k].file)<0) urls.push(LINES[k].file); });
+  if(PENDANTS.cuts){ PEND_CUTS.forEach(function(pc){ var u='assets/layers/pend-'+pc.id+'-w.webp'; if(urls.indexOf(u)<0) urls.push(u);
+    var cu='assets/layers/line3-soli-'+pc.id+'.webp'; if(urls.indexOf(cu)<0) urls.push(cu); }); }
   CAT.base.forEach(function(b){ if(urls.indexOf(b.img)<0) urls.push(b.img); if(b.imgs) for(var k in b.imgs) if(urls.indexOf(b.imgs[k])<0) urls.push(b.imgs[k]); });
   urls.forEach(function(u){ var i=new Image(); i.src=u; });
 }
