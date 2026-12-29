@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZÉMIRA — 하이엔드 펫 주얼리 하우스 | The Imperial Devotion</title>
+<meta name="description" content="1770년 예카테리나 대제와 반려견 제미라의 황실 스토리에서 태어난 하이엔드 펫 주얼리 하우스 ZÉMIRA. 아젠티움 935 실버, 1:1 주문제작, 실사 스튜디오 아틀리에에서 나만의 조합을 완성하세요.">
+<meta name="theme-color" content="#f5f1e8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZÉMIRA — The Imperial Devotion">
+<meta property="og:description" content="나와 내 작은 가족을 위한 주얼리. 1770년 예카테리나 대제와 반려견 제미라의 황실 스토리에서 태어난 하이엔드 펫 주얼리 하우스 ZÉMIRA.">
+<meta property="og:image" content="https://wildfw84-create.github.io/zemira/assets/hero-modern.jpg">
+<meta property="og:url" content="https://wildfw84-create.github.io/zemira/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400..500;1,400..500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<style>
+/* ============================================================
+   ZÉMIRA — The Imperial Devotion (Launch Demo)
+   명품 하이 주얼리 10곳 벤치마크 반영 리디자인
+   캔버스: 웜 아이보리 #f5f1e8 · 화이트 #fcfbf8 · 잉크 #1d1c1c
+   딥 와인 #2a0912 / #3d0c19 — 시그니처 포인트 (Hero · Heritage · Atelier 밴드 · Footer · 주요 버튼 · 아틀리에 스테이지)
+   골드 #9a7b46 — 1px 헤어라인 · 라벨 전용 (그라데이션 · 글로우 금지)
+   Display: Bodoni Moda (영문) · Italic: Cormorant Garamond · 한글/UI/Body: Pretendard 고딕
+   ============================================================ */
+:root{
+  /* canvas */
+  --white:#fcfbf8; --ivory:#f5f1e8; --stone:#eae4d8;
+  /* ink */
+  --ink:#1d1c1c; --ink-2:#4d4843; --ink-3:#857e76;
+  /* signature wine — point colour */
+  --wine-deep:#170609; --wine:#2a0912; --wine-cta:#3d0c19; --wine-2:#521326;
+  --cream:#fbf6ec; --on-d-2:#ded5c8; --on-d-3:rgba(232,221,205,.6);
+  /* gold — hairline · small label only */
+  --gold:#9a7b46; --gold-soft:#c8ad80;
+  /* lines */
+  --line:rgba(29,28,28,.16); --line-soft:rgba(29,28,28,.09);
+  --line-on-dark:rgba(200,173,128,.24);
+  /* type */
+  --serif:"Bodoni Moda","Cormorant Garamond","Pretendard",-apple-system,sans-serif;
+  --display:var(--serif);
+  --kr-display:var(--serif);
+  --display-it:"Cormorant Garamond","Bodoni Moda","Pretendard",-apple-system,sans-serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --maxw:1280px; --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.68;letter-spacing:0;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(61,12,25,.18)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--white);padding:8px 14px;border-radius:0;text-decoration:none;font-size:13px}
+.skip:focus{left:12px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.001s!important}
+}
+
+/* ---------- header (chaumet-style clean ivory 3-part bar, centered logo) ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:#fcfbf8;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.site-head.scrolled{box-shadow:0 10px 26px -24px rgba(29,28,28,.5)}
+.head-in{max-width:1320px;margin:0 auto;height:84px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.logo{grid-column:2;grid-row:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo .wm{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:.22em;padding-left:.22em;line-height:1}
+.logo .yr{font-family:var(--sans);font-weight:500;font-size:8.5px;letter-spacing:.44em;text-indent:.44em;line-height:1;color:var(--gold)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+.nav-l{grid-column:1;grid-row:1;justify-content:flex-start}
+.nav-r{grid-column:3;grid-row:1;justify-content:flex-end}
+.nav a{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink-2);padding:6px 0;transition:color .25s}
+.nav a:hover{color:var(--wine-cta)}
+.menu-btn{display:none;grid-column:1;grid-row:1;justify-self:start;width:44px;height:44px;margin-left:-10px;border:0;background:transparent;cursor:pointer;padding:0;position:relative}
+.menu-btn span{position:absolute;left:11px;right:11px;height:1px;background:var(--ink);transition:transform .3s,opacity .3s}
+.menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:26px}
+body.menu-open .site-head{background:var(--wine-deep);border-bottom-color:var(--line-on-dark)}
+body.menu-open .site-head .logo{color:var(--cream)}
+body.menu-open .menu-btn span{background:var(--cream)}
+body.menu-open .menu-btn span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+body.menu-open .menu-btn span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+.head-at{display:none;grid-column:3;grid-row:1;justify-self:end;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none}
+
+/* mobile nav overlay */
+.mnav{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;padding:96px var(--pad) 44px;
+  background:var(--wine-deep);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a.mlink{display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:15px 0;border-bottom:1px solid var(--line-on-dark);
+  font-family:var(--kr-display);font-size:clamp(24px,7vw,32px);font-weight:300;color:var(--cream);letter-spacing:-.01em;
+  opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.mnav.open a.mlink{opacity:1;transform:none}
+.mnav a.mlink i{font-family:var(--display);font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gold-soft)}
+.mnav a.mlink small{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--on-d-3);margin-left:auto}
+.mnav-foot{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.mnav-foot .btn{width:100%}
+
+/* ---------- buttons & links ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 26px;border-radius:0;
+  font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  border:1px solid transparent;transition:background .25s,color .25s,border-color .25s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-solid{background:var(--wine-cta);color:var(--cream);border-color:var(--wine-cta)}
+.btn-solid:hover{background:var(--wine-2);border-color:var(--wine-2)}
+.btn-line{background:transparent;color:var(--cream);border-color:rgba(251,246,236,.7)}
+.btn-line:hover{background:var(--cream);color:var(--wine-deep);border-color:var(--cream)}
+.btn-line-ink{background:transparent;color:var(--ink);border-color:rgba(29,28,28,.55)}
+.btn-line-ink:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn .arr{display:inline-block;transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.more{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:5px;transition:color .25s;white-space:nowrap}
+.more:hover{color:var(--wine-cta)}
+.dark .more{color:var(--cream)}
+.dark .more:hover{color:var(--gold-soft)}
+.more .arr{display:inline-block;transition:transform .25s}
+.more:hover .arr{transform:translateX(4px)}
+
+/* ---------- shared type ---------- */
+.sec{position:relative;padding:clamp(96px,10vw,168px) 0}
+.kicker{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.h2{margin:0;font-family:var(--kr-display);font-weight:300;font-size:clamp(26px,2.8vw,40px);line-height:1.42;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.h2 em{font-family:var(--display-it);font-style:italic;font-weight:400;letter-spacing:0;color:var(--gold)}
+.lead{margin:24px 0 0;max-width:46ch;font-size:15.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.small-caps{font-family:var(--sans);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.paper{background:var(--white);color:var(--ink)}
+
+/* wine signature blocks */
+.dark{background:var(--wine-deep);color:var(--cream)}
+.dark .h2{color:var(--cream)}
+.dark .h2 em{color:var(--gold-soft)}
+.dark .lead{color:var(--on-d-2)}
+.dark .kicker{color:var(--gold-soft)}
+.dark .btn-solid{background:var(--cream);color:var(--wine-deep);border-color:var(--cream)}
+.dark .btn-solid:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+
+/* ---------- hero (chaumet/cartier style — clear full-bleed photo, small centered copy at bottom) ---------- */
+.hero{position:relative;display:block;isolation:isolate;background:var(--wine-deep);overflow:hidden;color:var(--cream);
+  height:clamp(560px, calc(100svh - 84px), 880px)}
+.hero-visual{position:absolute;inset:0;margin:0}
+.hero-visual img{position:absolute;left:0;bottom:0;width:100%;height:130%;object-fit:cover;object-position:50% 100%;animation:heroIn 2.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{transform:scale(1.05)}to{transform:scale(1)}}
+.hero-visual::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,3,6,0) 0%,rgba(15,3,6,0) 54%,rgba(15,3,6,.16) 64%,rgba(15,3,6,.50) 74%,rgba(15,3,6,.70) 84%,rgba(15,3,6,.84) 94%,rgba(15,3,6,.90) 100%)}
+.hero-copy{position:relative;z-index:2;height:100%;max-width:1320px;margin:0 auto;padding:56px var(--pad) clamp(20px,2.8vh,44px);
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.hero-copy>*{max-width:700px}
+.hero-kicker{margin:0 0 16px;font-family:var(--sans);font-weight:400;font-size:10.5px;letter-spacing:.32em;text-indent:.32em;
+  text-transform:uppercase;color:rgba(251,246,236,.92);text-shadow:0 1px 16px rgba(8,2,4,.6)}
+.hero h1{margin:0;font-family:var(--kr-display);font-weight:300;font-size:clamp(22px,2.1vw,28px);line-height:1.5;letter-spacing:.01em;color:#fdf8ee;word-break:keep-all;text-shadow:0 1px 20px rgba(8,2,4,.55)}
+.hero h1>span{display:block}
+.hero-sub{margin:14px 0 0;font-family:var(--sans);font-weight:300;font-size:13.5px;line-height:1.75;letter-spacing:.005em;color:rgba(251,246,236,.9);word-break:keep-all;text-shadow:0 1px 16px rgba(8,2,4,.6)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:22px}
+.hero-dot{color:rgba(251,246,236,.55);font-size:12px;line-height:1}
+.hero .more{font-family:var(--sans);font-weight:400;font-size:12.5px;letter-spacing:.08em;color:#fdf8ee;padding-bottom:4px;text-shadow:0 1px 14px rgba(8,2,4,.65)}
+.hero .more:hover{color:var(--gold-soft)}
+
+/* ---------- hero info strip (thin ivory bar) ---------- */
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0;padding:14px var(--pad);
+  background:var(--white);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.hero-meta span{display:inline-flex;align-items:center;padding:0 18px}
+.hero-meta span+span{border-left:1px solid var(--line)}
+
+/* ---------- notice strip ---------- */
+.ticker{background:var(--wine-deep);border-top:1px solid var(--line-on-dark);color:rgba(240,230,215,.82)}
+.ticker-in{max-width:var(--maxw);margin:0 auto;padding:12px var(--pad);min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ticker-in span{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ticker-in .t-short{display:none}
+
+/* ---------- 01 signature (white) ---------- */
+.signature{background:var(--white);color:var(--ink)}
+.sig-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,70px);align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.sig-head .lead{margin-top:0}
+.sig-carousel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(18px,2.2vw,28px)}
+.sig-rail{--sig-gap:clamp(10px,1.6vw,22px);--sig-per:4;grid-area:1/1;display:flex;gap:var(--sig-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.sig-rail::-webkit-scrollbar{display:none}
+.sig-rail:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.sig-tile{flex:0 0 calc((100% - (var(--sig-per) - 1) * var(--sig-gap)) / var(--sig-per));scroll-snap-align:start;border:1px solid var(--line);background:var(--ivory);border-radius:0;display:flex;flex-direction:column;min-width:0;transition:border-color .25s}
+.sig-tile[hidden]{display:none}
+.sig-tile:hover{border-color:rgba(61,12,25,.45)}
+.sig-img{aspect-ratio:4/5;overflow:hidden;background:#f5f1e8}
+.sig-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .3s}
+.sig-tile:hover .sig-img img{transform:scale(1.03)}
+.sig-tt{padding:16px 16px 18px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px}
+.sig-tt h3{grid-column:1/-1;margin:0;font-family:var(--kr-display);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+.sig-tt span{font-size:12px;color:var(--ink-3)}
+.sig-tt em{font-style:normal;font-family:var(--display);font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sig-arrow{grid-area:1/1;align-self:center;z-index:2;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 0 2px;border:1px solid var(--line);border-radius:50%;background:rgba(252,251,248,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s,border-color .25s,opacity .25s}
+.sig-prev{justify-self:start;margin-left:clamp(6px,1vw,14px)}
+.sig-next{justify-self:end;margin-right:clamp(6px,1vw,14px)}
+.sig-arrow:not([disabled]):hover{background:var(--wine-cta);border-color:var(--wine-cta);color:var(--cream)}
+.sig-arrow:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.sig-arrow[disabled]{opacity:.26;cursor:default}
+.sig-ctl{grid-area:2/1;display:flex;align-items:center;gap:14px;margin-top:18px}
+.sig-count{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--display);font-size:12.5px;letter-spacing:.1em;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sig-count b{font-weight:400;font-size:16px;color:var(--ink)}
+.sig-count i{font-style:normal;opacity:.55}
+.sig-track{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.sig-track i{position:absolute;left:0;top:0;bottom:0;display:block;width:36%;background:var(--gold)}
+.sig-all{margin-top:clamp(40px,5vw,72px);padding-top:clamp(26px,3.2vw,42px);border-top:1px solid var(--line)}
+.sig-all-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 20px}
+.sig-all-head .small-caps{margin:0;font-size:11.5px}
+.sig-note{margin:18px 0 0;font-size:12px;color:var(--ink-3);line-height:1.7}
+.stone-std{margin:22px 0 0;padding:18px 20px;border:1px solid var(--line);background:var(--white)}
+.stone-std h3{margin:0 0 10px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.stone-std ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.stone-std li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.stone-std li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.stone-std li b{color:var(--ink);font-weight:600}
+.bio-wrap{margin-top:clamp(44px,5.5vw,80px);padding-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.bio-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin:0 0 26px}
+.bio-title h3{margin:0;font-family:var(--kr-display);font-weight:400;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;color:var(--ink)}
+.bio-title span{font-family:var(--display-it);font-style:italic;font-size:15.5px;color:var(--gold)}
+.bio-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 8px}
+.bio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+.bio .stone{width:clamp(34px,3.2vw,46px);aspect-ratio:1;border-radius:50%;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.28)}
+.bio .stone::after{content:"";position:absolute;left:22%;top:16%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.bio .mo{font-family:var(--display);font-size:11px;letter-spacing:.18em;color:var(--gold)}
+.bio .nm{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-2);line-height:1.3;word-break:keep-all}
+
+/* ---------- 02 heritage (wine editorial block) ---------- */
+.heritage{background:var(--wine);color:var(--cream)}
+.her-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,72px);align-items:center}
+.her-copy .lead{margin-top:26px;max-width:44ch}
+.her-quote{margin:34px 0 0;padding:4px 0 4px 24px;border-left:1px solid var(--gold-soft);background:none}
+.her-quote p{margin:0;font-family:var(--kr-display);font-weight:300;font-size:clamp(18px,1.8vw,22px);line-height:1.6;color:var(--cream);letter-spacing:-.01em;word-break:keep-all}
+.her-quote cite{display:block;margin-top:12px;font-style:normal;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.her-fig{position:relative;margin:0}
+.her-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.her-fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--on-d-3)}
+.her-fig figcaption b{color:var(--gold-soft);font-weight:500}
+.her-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(44px,6vw,84px);border-top:1px solid var(--line-on-dark)}
+.her-fact{padding:30px clamp(16px,2.4vw,36px) 6px 0}
+.her-fact+.her-fact{padding-left:clamp(16px,2.4vw,36px);border-left:1px solid var(--line-on-dark)}
+.her-fact .rn{display:block;font-family:var(--display);font-size:12px;letter-spacing:.2em;color:var(--gold-soft);margin-bottom:14px}
+.her-fact h3{margin:0 0 10px;font-family:var(--kr-display);font-weight:400;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.01em;color:var(--cream)}
+.her-fact p{margin:0;font-size:14px;line-height:1.75;color:var(--on-d-2);word-break:keep-all}
+
+/* ---------- 03 craft (ivory) ---------- */
+.craft{background:var(--ivory)}
+.craft-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.craft-head .lead{margin-top:0}
+.craft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.craft-card{padding:clamp(24px,2.6vw,36px) clamp(20px,2.2vw,30px) clamp(26px,2.8vw,38px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.craft-card .no{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:22px}
+.craft-card .no::after{content:"";flex:1;height:1px;background:var(--line)}
+.craft-card h3{margin:0 0 6px;font-family:var(--kr-display);font-weight:400;font-size:clamp(19px,1.7vw,22px);letter-spacing:-.01em;color:var(--ink)}
+.craft-card .en{display:block;font-family:var(--display-it);font-style:italic;font-size:15px;letter-spacing:.02em;color:var(--gold);margin-bottom:12px}
+.craft-card p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.craft-card p b{color:var(--ink);font-weight:600}
+.craft-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:16px 20px;border:1px solid var(--line);background:var(--white)}
+.craft-note b{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.craft-note span{font-size:13px;color:var(--ink-2)}
+
+/* ---------- 04 lookbook (white) ---------- */
+.lookbook{background:var(--white);color:var(--ink)}
+.lb-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:clamp(36px,4.5vw,60px)}
+.lb-head .lead{margin-top:16px}
+.lb-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.lb-item{grid-column:span 6;display:flex;flex-direction:column;min-width:0}
+.lb-item.port{grid-column:span 4}
+.lb-item.text{grid-column:span 4}
+.lb-item.w7{grid-column:span 7}
+.lb-item.w5{grid-column:span 5}
+.lb-shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-soft);background:var(--ivory);overflow:hidden;cursor:zoom-in;border-radius:0}
+.lb-shot img{width:100%;height:100%;object-fit:cover;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,6,0) 60%,rgba(10,4,6,.32) 100%);opacity:.7;transition:opacity .3s;pointer-events:none}
+.lb-shot:hover img{transform:scale(1.03)}
+.lb-shot:hover::after{opacity:.2}
+.lb-shot .zoom{position:absolute;right:14px;bottom:14px;z-index:2;width:34px;height:34px;border-radius:0;border:1px solid rgba(251,246,236,.7);
+  display:grid;place-items:center;color:var(--cream);background:rgba(23,6,9,.55);font-size:16px;line-height:1;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.lb-shot:hover .zoom,.lb-shot:focus-visible .zoom{opacity:1;transform:none}
+.lb-shot.port{aspect-ratio:4/5}
+.lb-shot.wide{aspect-ratio:16/9}
+.lb-shot.sq{aspect-ratio:4/3}
+.lb-cap{padding:16px 2px 0}
+.lb-cap .no{display:block;font-family:var(--display);font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.lb-cap h3{margin:0;font-family:var(--kr-display);font-weight:400;font-size:clamp(18px,1.7vw,22px);letter-spacing:-.01em;color:var(--ink)}
+.lb-cap p{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.lb-link{color:var(--wine-cta);text-decoration:underline;text-underline-offset:3px}
+.lb-item.lb-text-card{grid-column:span 12;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,64px);
+  padding:clamp(24px,2.8vw,40px) clamp(22px,3vw,44px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:var(--ivory)}
+.lb-item.lb-text-card .lb-text-in{flex:1 1 54%;min-width:0}
+.lb-item.lb-text-card>p{flex:1 1 46%;margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.lb-text-card .qm{font-family:var(--display-it);font-style:italic;font-size:clamp(22px,2.2vw,29px);line-height:1.45;color:var(--ink);margin:0}
+.lb-text-card .qm small{display:block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:14px}
+
+/* ---------- 05 architecture (ivory) ---------- */
+.architecture{background:var(--ivory)}
+.arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(32px,4vw,54px)}
+.base-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:0;background:var(--white);min-width:0;transition:border-color .25s}
+.base-card:hover{border-color:rgba(61,12,25,.4)}
+.base-card .bc-img{margin:0;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.base-card .bc-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.base-card:hover .bc-img img{transform:scale(1.03)}
+.base-card .bc-body{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,28px);flex:1}
+.base-card .tag{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.base-card h3{margin:0;font-family:var(--kr-display);font-weight:400;font-size:clamp(20px,1.9vw,24px);letter-spacing:-.01em;color:var(--ink)}
+.base-card p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.base-card .dots{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.base-card .dots i{width:16px;height:16px;border-radius:0;border:1px solid rgba(29,28,28,.14)}
+.base-card .pr{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink-3)}
+.base-card .pr b{font-family:var(--display);font-size:16px;color:var(--ink);font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.layer-table{margin-top:clamp(28px,3.4vw,46px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.layer-row{display:grid;grid-template-columns:110px 1fr;gap:16px 26px;padding:24px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.layer-row:last-child{border-bottom:0}
+.layer-k{display:flex;flex-direction:column;gap:4px}
+.layer-k b{font-family:var(--display);font-size:13px;letter-spacing:.14em;color:var(--gold)}
+.layer-k span{font-size:12px;color:var(--ink-3)}
+.layer-v{display:flex;flex-wrap:wrap;gap:8px 10px}
+.pill{display:inline-flex;align-items:baseline;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:0;background:var(--white);font-size:13px;color:var(--ink)}
+.pill small{font-size:11px;color:var(--ink-3)}
+.pill b{font-family:var(--display);font-weight:500;font-size:12.5px;color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.pill.fixed{border-color:var(--wine-cta);background:var(--wine-cta);color:var(--cream)}
+.pill.fixed small{color:rgba(251,246,236,.62)}
+.pill.fixed b{color:var(--cream)}
+.price-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3.4vw,44px);border:1px solid var(--line);border-radius:0;background:var(--white)}
+.price-band>div{padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:6px}
+.price-band>div+div{border-left:1px solid var(--line-soft)}
+.price-band span{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.price-band b{font-family:var(--display);font-weight:500;font-size:clamp(23px,2.4vw,32px);color:var(--ink);letter-spacing:.01em;line-height:1.2;font-variant-numeric:tabular-nums}
+.price-band small{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+
+/* ---------- 06 atelier band (wine-deep) ---------- */
+.atelier{background:var(--wine-deep);color:var(--cream);overflow:hidden}
+.at-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,72px);align-items:center}
+.at-steps{display:flex;flex-direction:column;margin:30px 0 0;border-top:1px solid var(--line-on-dark)}
+.at-step{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line-on-dark);align-items:baseline}
+.at-step b{font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--gold-soft)}
+.at-step span{font-size:14.5px;color:var(--cream);line-height:1.65}
+.at-step span small{display:block;font-size:12.5px;color:var(--on-d-3);margin-top:2px}
+.at-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px}
+.at-note{margin-top:22px;padding:16px 18px;border:1px solid var(--line-on-dark);border-radius:0;background:transparent;font-size:12.5px;line-height:1.75;color:var(--on-d-2);word-break:keep-all}
+.at-note b{color:var(--gold-soft);font-weight:600}
+.at-fig{position:relative;margin:0}
+.at-fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.at-fig figcaption{margin-top:12px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--on-d-3);display:flex;justify-content:space-between;gap:12px}
+.at-fig figcaption b{color:var(--gold-soft);font-weight:500}
+.at-fig .badge{position:absolute;left:18px;top:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:0;
+  border:1px solid var(--line-on-dark);background:rgba(23,6,9,.72);
+  font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;color:var(--gold-soft);text-transform:uppercase}
+
+/* ---------- journal (ivory) ---------- */
+.journal{background:var(--ivory);color:var(--ink)}
+.jr-list{border-top:1px solid var(--line);margin-top:12px}
+.jr-item{display:grid;grid-template-columns:150px 1fr;gap:12px 24px;padding:22px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.jr-item time{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--gold);font-variant-numeric:tabular-nums}
+.jr-item h3{margin:0 0 4px;font-family:var(--kr-display);font-weight:400;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.01em;color:var(--ink)}
+.jr-item p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+
+/* ---------- faq (white) ---------- */
+.faq{background:var(--white);color:var(--ink)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 2px;
+  font-family:var(--kr-display);font-weight:400;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.01em;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{position:relative;flex:none;width:18px;height:18px}
+.faq summary .ic::before,.faq summary .ic::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold);transition:transform .3s}
+.faq summary .ic::after{transform:rotate(90deg)}
+.faq details[open] summary .ic::after{transform:rotate(0deg)}
+.faq details p{margin:0;padding:0 2px 24px;font-size:14.5px;line-height:1.8;color:var(--ink-2);word-break:keep-all;max-width:64ch}
+.faq details p b{color:var(--ink);font-weight:600}
+
+/* ---------- footer (wine-deep) ---------- */
+.site-foot{background:var(--wine-deep);border-top:1px solid var(--line-on-dark);color:var(--cream);padding:clamp(56px,6vw,88px) 0 32px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px clamp(20px,3.5vw,56px);align-items:start}
+.foot-brand .fl{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:.2em;padding-left:.2em;color:var(--cream);line-height:1}
+.foot-brand .fl small{display:block;margin-top:7px;font-family:var(--sans);font-weight:500;font-size:8.5px;letter-spacing:.44em;color:var(--gold-soft);line-height:1}
+.foot-brand p{margin:16px 0 0;max-width:34ch;font-size:13px;line-height:1.8;color:var(--on-d-2);word-break:keep-all}
+.foot-brand .tag{margin-top:16px;font-family:var(--display-it);font-style:italic;font-size:15.5px;color:var(--gold-soft)}
+.foot-col h4{margin:0 0 14px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.foot-col a{display:block;padding:5px 0;text-decoration:none;font-size:13px;color:var(--on-d-2);transition:color .25s}
+.foot-col a:hover{color:var(--cream)}
+.news{margin-top:24px}
+.news label{display:block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px}
+.news-row{display:flex;align-items:center;gap:12px;max-width:340px;border-bottom:1px solid var(--line-on-dark)}
+.news input{flex:1;min-width:0;border:0;background:transparent;color:var(--cream);font-family:var(--sans);font-size:13px;padding:10px 0;outline:0}
+.news input::placeholder{color:rgba(244,236,223,.4)}
+.news button{border:0;background:transparent;color:var(--cream);font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:8px 0;white-space:nowrap}
+.news button:hover{color:var(--gold-soft)}
+.news-msg{margin:8px 0 0;font-size:11.5px;color:var(--gold-soft);min-height:1em}
+.foot-legal{margin-top:clamp(36px,4vw,56px);padding-top:22px;border-top:1px solid var(--line-on-dark);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;
+  font-size:11px;line-height:1.75;color:rgba(244,236,223,.55)}
+.foot-legal p{margin:0;max-width:82ch;word-break:keep-all}
+.foot-legal b{color:rgba(244,236,223,.82);font-weight:500}
+.demo-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line-on-dark);border-radius:0;
+  font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:clamp(16px,4vw,44px);
+  background:rgba(12,4,7,.95);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%}
+.lb img{max-width:min(1180px,92vw);max-height:76vh;object-fit:contain;border:0}
+.lb figcaption{text-align:center;max-width:64ch}
+.lb figcaption b{display:block;font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--gold-soft);margin-bottom:6px}
+.lb figcaption span{font-family:var(--kr-display);font-weight:300;font-size:18px;color:var(--cream);display:block;margin-bottom:4px}
+.lb figcaption small{font-size:12.5px;color:var(--on-d-2);line-height:1.7;display:block}
+.lb-x{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:0;border:1px solid var(--line-on-dark);background:rgba(23,6,9,.7);
+  color:var(--cream);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:0;border:1px solid var(--line-on-dark);
+  background:rgba(23,6,9,.7);color:var(--cream);font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:2}
+.lb-nav.prev{left:clamp(8px,2vw,24px)} .lb-nav.next{right:clamp(8px,2vw,24px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .nav{display:none}
+  .menu-btn{display:block}
+  .head-at{display:block}
+  .head-in{height:68px}
+  .logo{gap:4px}
+  .logo .wm{font-size:20px}
+  .logo .yr{font-size:7.5px;letter-spacing:.4em;text-indent:.4em}
+  .hero{height:clamp(480px, calc(100svh - 68px), 820px)}
+  .hero-copy{max-width:none;padding:44px 22px 24px}
+  .hero h1{font-size:24px}
+  .her-grid,.at-grid{grid-template-columns:1fr}
+  .her-fig{order:-1}
+  .at-fig{max-width:560px;margin:0 auto}
+  .craft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sig-rail{--sig-per:2.1}
+  .arch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lb-item.port{grid-column:span 6}
+  .lb-item.lb-text-card{flex-direction:row}
+  .foot-top{grid-template-columns:1fr 1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+  .bio-grid{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
+}
+@media (max-width:760px){
+  .hero{height:calc(100svh - 68px);min-height:500px;max-height:none}
+  .hero-visual img{object-position:52.5% 100%}
+  .hero-copy{padding:36px 20px 30px}
+  .hero h1{font-size:22px;line-height:1.52}
+  .hero-sub{font-size:13px;line-height:1.72;margin-top:12px}
+  .hero-kicker{font-size:9.5px;letter-spacing:.26em;text-indent:.26em;margin-bottom:14px}
+  .hero-actions{gap:8px 16px;margin-top:18px}
+  .hero .more{font-size:12px}
+  .hero-meta{font-size:9.5px;letter-spacing:.1em;padding:11px 8px}
+  .hero-meta span{padding:0 10px}
+  .t-full{display:none}
+  .ticker-in .t-short{display:inline}
+  .ticker-in span{font-size:10.5px;letter-spacing:.08em}
+  .craft-head,.sig-head,.faq-grid{grid-template-columns:1fr}
+  .craft-grid{grid-template-columns:1fr}
+  .sig-rail{--sig-per:1.3;--sig-gap:10px}
+  .sig-arrow{grid-area:2/1;align-self:start;width:40px;height:40px;margin-top:14px;font-size:16px}
+  .sig-prev{justify-self:end;margin-right:48px}
+  .sig-next{justify-self:end}
+  .sig-ctl{padding-right:96px;margin-top:14px;min-height:40px}
+  .her-facts{grid-template-columns:1fr;border-top:1px solid var(--line-on-dark)}
+  .her-fact{padding:22px 0 10px}
+  .her-fact+.her-fact{padding-left:0;border-left:0;border-top:1px solid var(--line-on-dark)}
+  .lb-grid{gap:28px 0}
+  .lb-item.port,.lb-item.w7,.lb-item.w5,.lb-item.lb-text-card{grid-column:span 12}
+  .lb-item.lb-text-card{flex-direction:column;align-items:stretch}
+  .bio-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}
+  .arch-grid{grid-template-columns:1fr}
+  .layer-row{grid-template-columns:1fr;gap:10px}
+  .layer-k{flex-direction:row;align-items:baseline;gap:10px}
+  .price-band{grid-template-columns:1fr}
+  .price-band>div+div{border-left:0;border-top:1px solid var(--line-soft)}
+  .jr-item{grid-template-columns:1fr;gap:4px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .lb-nav{display:none}
+  .btn{min-height:46px;padding:0 20px}
+  .hero-actions{gap:8px 14px}
+  .at-actions{flex-direction:column;align-items:stretch}
+  .at-actions .more{align-self:center}
+  .sec{padding:clamp(80px,17vw,112px) 0}
+}
+@media (min-width:600px) and (max-width:760px){
+  .sig-rail{--sig-per:2}
+}
+@media (max-width:420px){
+  .bio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sig-rail{--sig-gap:8px}
+  .sig-tt{padding:12px 12px 14px}
+  .sig-tt h3{font-size:17px}
+  .sig-tt em{font-size:13px}
+  .sig-count b{font-size:15px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head" id="siteHead">
+  <div class="head-in">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <nav class="nav nav-l" aria-label="좌측 메뉴">
+      <a href="#heritage">Heritage</a>
+      <a href="#craft">Craft</a>
+      <a href="#lookbook">Lookbook</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="ZÉMIRA 홈"><span class="wm">ZÉMIRA</span><small class="yr">1770</small></a>
+    <nav class="nav nav-r" aria-label="우측 메뉴">
+      <a href="#signature">Signature</a>
+      <a href="#architecture">Architecture</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <a class="head-at" href="atelier.html">Atelier</a>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <a class="mlink" href="#signature"><i>01</i>Signature<small>참 · 탄생석</small></a>
+  <a class="mlink" href="#heritage"><i>02</i>Heritage<small>황실의 서사</small></a>
+  <a class="mlink" href="#craft"><i>03</i>Craft<small>소재와 안전</small></a>
+  <a class="mlink" href="#lookbook"><i>04</i>Lookbook<small>화보</small></a>
+  <a class="mlink" href="#architecture"><i>05</i>Architecture<small>베이스 · 레이어</small></a>
+  <a class="mlink" href="#atelier"><i>06</i>Atelier<small>커스텀</small></a>
+  <div class="mnav-foot">
+    <a class="btn btn-line" href="atelier.html">아틀리에에서 커스텀하기 <span class="arr">→</span></a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-label="ZÉMIRA">
+    <figure class="hero-visual">
+      <img src="assets/hero-modern.jpg" alt="화이트 셔츠를 입은 모델과 흰 고양이가 커플 주얼리를 나눠 착용한 스튜디오 화보 — 모델은 925 실버 커브 체인과 작고 아담한 푸시게이트 O링, 실버 체인·천연 담수 진주·스테이션 베젤 3줄 레이어드에 왼쪽 O링의 화이트 하트 컷 다이아몬드 베젤 참과 미니 실버 열쇠 참, 고양이는 목 뒤에서 양옆 엔드캡·O링까지만 이어지는 베이비 핑크 1.8mm 슬림 코드(정면은 가죽 없이 흰 털 위로 3줄 레이어드)와 작고 아담한 푸시게이트 O링, 왼쪽 O링의 미니 실버 자물쇠 참과 유광 실버 하트 참(오른쪽 O링은 비움)" width="1600" height="900" fetchpriority="high">
+    </figure>
+    <div class="hero-copy">
+      <p class="hero-kicker">The Modern Bond · 1770</p>
+      <h1>나와 내 작은 가족을 위한 주얼리</h1>
+      <p class="hero-sub">예카테리나 대제가 제미라에게 바친 맹세를, 아젠티움 935 실버로 다시 세공합니다.</p>
+      <div class="hero-actions">
+        <a class="more on-dark" href="atelier.html">아틀리에에서 커스텀하기</a>
+        <span class="hero-dot" aria-hidden="true">·</span>
+        <a class="more on-dark" href="#signature">시그니처 컬렉션 보기</a>
+      </div>
+    </div>
+  </section>
+  <p class="hero-meta">
+    <span>Argentium 935 Silver</span>
+    <span>1:1 주문제작</span>
+    <span>199,000원~</span>
+  </p>
+
+  <!-- ============ NOTICE STRIP ============ -->
+  <div class="ticker" aria-label="ZÉMIRA의 약속">
+    <div class="ticker-in">
+      <span class="t-full">전 제품 1:1 주문제작 · 아젠티움 935 실버 · 1·2·3단 고정 규격 · 예상 제작 5–7영업일 · 199,000원~</span>
+      <span class="t-short">1:1 주문제작 · 아젠티움 935 실버 · 5–7영업일 제작</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 SIGNATURE / COLLECTION ============ -->
+  <section class="sec paper signature" id="signature">
+    <div class="wrap">
+      <div class="sig-head">
+        <div>
+          <p class="kicker reveal">01 — The Signature</p>
+          <h2 class="h2 reveal">열세 개의 참,<br>열세 개의 빛.</h2>
+        </div>
+        <p class="lead reveal d1">모든 참은 아젠티움 935 실버 베젤 일체형. O링 하나에 최대 두 개, 왼쪽과 오른쪽에 서로 다른 이야기를 얹습니다. 전 참 뒷면에는 <b>ZÉMIRA · 935</b> 홀마크를 새깁니다.</p>
+      </div>
+
+      <div class="sig-all reveal">
+        <div class="sig-all-head">
+          <h3 class="small-caps">Signature Charms — All 13</h3>
+          <a class="more" href="atelier.html">아틀리에에서 조합해 보기 <span class="arr">→</span></a>
+        </div>
+
+        <div class="sig-carousel" id="sigCarousel" role="region" aria-roledescription="carousel" aria-label="시그니처 참 13종">
+          <div class="sig-rail" id="sigRail" tabindex="0" aria-label="시그니처 참 13종 — 좌우로 넘겨 보세요">
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_heart.jpg" alt="하트 컷 참 — 하트 컷 화이트 모이사나이트 베젤과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>하트 컷</h3><span>화이트 모이사나이트 · 베젤</span><em>+35,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_bone.jpg" alt="뼈다귀 참 — 양쪽 하트 컷 화이트 모이사나이트와 가운데 유광 실버 바, 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>뼈다귀</h3><span>하트 컷 2석 · 유광 바</span><em>+40,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_star.jpg" alt="별 참 — 마퀴즈 컷 화이트 모이사나이트 5개 방사형 베젤과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>별</h3><span>마퀴즈 5개 방사형</span><em>+50,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_birthstone.jpg" alt="원형 탄생석 참 — 라운드 천연 블루 사파이어 베젤과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>원형 탄생석</h3><span>12개월 탄생석 베젤</span><em>+30,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_nameplate.jpg" alt="오벌 네임택 참 — 유광 오벌 실버 네임택과 상단 블루 사파이어 탄생석, 일자형 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>오벌 네임택</h3><span>이름 각인 + 탄생석 1알</span><em>+25,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_sculpted_heart.jpg" alt="조각 하트 참 — 다면 유광 실버 하트와 작은 랩그로운 다이아몬드 1알, 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>조각 하트</h3><span>다면 실버 + 랩다이아 1알</span><em>+45,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_sunburst.jpg" alt="선버스트 코인 참 — 밀그레인 테두리와 방사형 음각 라인, 중앙 랩그로운 다이아몬드 1알, 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>선버스트 코인</h3><span>밀그레인 · 방사 음각 라인</span><em>+40,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_lock.jpg" alt="미니 자물쇠 참 — 랩그로운 다이아몬드 파베 라인 미니 실버 자물쇠와 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>미니 자물쇠</h3><span>랩다이아 파베 · 18C 시그니처</span><em>+35,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_key.jpg" alt="미니 열쇠 참 — 트레포일 보우에 랩그로운 다이아몬드 1알, Z 모양 열쇠 이빨과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>미니 열쇠</h3><span>랩다이아 1알 · Z 비트 · 18C</span><em>+30,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_pave_key.jpg" alt="파베 열쇠 참 — 랩그로운 다이아몬드 파베 세팅 오벌 헤드와 샤프트, Z 모양 열쇠 이빨과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>파베 열쇠</h3><span>랩다이아 파베 세팅 · Z 비트</span><em>+45,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_crest.jpg" alt="황실 크레스트 코인 참 — 밀그레인 테두리, 왕관과 두 사자, Z 모노그램 방패 양각 코인과 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>황실 크레스트 코인</h3><span>밀그레인 · Z 모노그램 실드</span><em>+45,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_pearl_drop.jpg" alt="천연 담수 진주 드롭 참 — 작은 랩그로운 다이아몬드 베젤과 둥근 천연 담수 진주, 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>천연 담수 진주 드롭</h3><span>랩다이아 1알 + 천연 담수 진주</span><em>+45,000</em></div>
+            </article>
+            <article class="sig-tile">
+              <div class="sig-img"><img src="assets/sig_milgrain.jpg" alt="밀그레인 탄생석 참 — 초미세 밀그레인 베젤 테두리와 천연 블루 사파이어 탄생석, 일자형 실버 고리" width="895" height="1120" loading="lazy" decoding="async"></div>
+              <div class="sig-tt"><h3>밀그레인 탄생석</h3><span>초미세 밀그레인 테두리</span><em>+35,000</em></div>
+            </article>
+          </div>
+          <button type="button" class="sig-arrow sig-prev" id="sigPrev" aria-label="이전 참 보기" aria-controls="sigRail"><span aria-hidden="true">←</span></button>
+          <button type="button" class="sig-arrow sig-next" id="sigNext" aria-label="다음 참 보기" aria-controls="sigRail"><span aria-hidden="true">→</span></button>
+          <div class="sig-ctl">
+            <span class="sig-count" aria-live="polite" aria-atomic="true"><b id="sigCur">01</b><i>/</i><span id="sigTot">13</span></span>
+            <span class="sig-track" aria-hidden="true"><i id="sigBar"></i></span>
+          </div>
+        </div>
+
+        <p class="sig-note">표시된 금액은 기본 세트(199,000원, O링 2개·1단 실버 커브 체인 포함)에 참을 추가할 때 더해지는 예상 추가 금액입니다. 아젠티움 935 실버 · 전 참 뒷면 ZÉMIRA · 935 홀마크 각인 · 1:1 주문제작.</p>
+        <div class="stone-std reveal">
+          <h3>Stone &amp; Hallmark Standards</h3>
+          <ul>
+            <li><b>작은 멜레 세팅 — 랩그로운 다이아몬드 (D–F / VS2+)</b> · 2·3단 파베 줄(스테이션·풀 파베), 조각 하트, 선버스트 코인, 미니 자물쇠, 미니 열쇠, 파베 열쇠, 진주 드롭의 작은 스톤.</li>
+            <li><b>큰 팬시컷 · 메인 스톤 — 하이 퀄리티 모이사나이트 (기본)</b> · 하트 컷, 뼈다귀, 별, 3단 솔리테어 펜던트 체인, 원형·밀그레인 탄생석, 오벌 네임택의 화이트 스톤. <b>랩그로운 다이아몬드 업그레이드 주문제작 가능.</b> 유색 탄생석은 천연·랩 컬러젬.</li>
+            <li><b>전 파츠 ZÉMIRA · 935 홀마크 각인</b> · 넓은 가죽 엔드캡 겉면 ZÉMIRA, 슬림 엔드캡·O링 안쪽 Z · 935, 시그니처 참 13종·솔리테어 펜던트 뒷면 ZÉMIRA · 935.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-wrap reveal">
+        <div class="bio-title">
+          <h3>12개월 탄생석</h3>
+          <span>Twelve Months of Light — 우리 아이가 태어난 달의 빛</span>
+        </div>
+        <div class="bio-grid">
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ffc1c9 0%,#8c1024 58%,#3e0710 100%)"></span><span class="mo">01</span><span class="nm">가넷</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ecd9ff 0%,#7b43c4 58%,#331a5c 100%)"></span><span class="mo">02</span><span class="nm">아메시스트</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#e6fbff 0%,#4fb6d4 58%,#1d5a72 100%)"></span><span class="mo">03</span><span class="nm">아쿠아마린</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ffffff 0%,#cfdcee 58%,#8698b4 100%)"></span><span class="mo">04</span><span class="nm">다이아몬드</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#d6ffe9 0%,#1c8a5a 58%,#0a3c28 100%)"></span><span class="mo">05</span><span class="nm">에메랄드</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ffffff 0%,#dfe3ee 58%,#a6adc0 100%)"></span><span class="mo">06</span><span class="nm">진주·문스톤</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ffd3da 0%,#c11e3a 58%,#5c0a18 100%)"></span><span class="mo">07</span><span class="nm">루비</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#f3ffc4 0%,#86ad24 58%,#3f5510 100%)"></span><span class="mo">08</span><span class="nm">페리도트</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#cfdcff 0%,#1e46b8 58%,#0c1c5c 100%)"></span><span class="mo">09</span><span class="nm">블루 사파이어</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#ffe4ec 0%,#d95f86 58%,#7a2846 100%)"></span><span class="mo">10</span><span class="nm">핑크 투르말린</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#fff6c9 0%,#e3a02a 58%,#7e520c 100%)"></span><span class="mo">11</span><span class="nm">시트린</span></div>
+          <div class="bio"><span class="stone" style="background:radial-gradient(circle at 34% 30%,#e0d6ff 0%,#5b46c9 58%,#2a1d68 100%)"></span><span class="mo">12</span><span class="nm">탄자나이트</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 HERITAGE (deep wine editorial) ============ -->
+  <section class="sec dark heritage" id="heritage">
+    <div class="wrap">
+      <div class="her-grid">
+        <div class="her-copy">
+          <p class="kicker reveal">02 — Heritage</p>
+          <h2 class="h2 reveal">1770년, 황제의 가장 고귀한 동반자 <em>제미라.</em></h2>
+          <p class="lead reveal d1">세상을 호령하던 예카테리나 대제에게 단 하나의 성역이 있었습니다. 이탈리안 그레이하운드 제미라(ZÉMIRA)입니다.</p>
+          <blockquote class="her-quote reveal d2">
+            <p>“위대한 황제가 바친 영원한 맹세,<br>그 250년의 유산을 세공하다.”</p>
+            <cite>ZÉMIRA Manifesto — The Imperial Devotion</cite>
+          </blockquote>
+        </div>
+        <figure class="her-fig reveal d1">
+          <img src="assets/fine-jewelry-charms-4.jpg" alt="버건디 벨벳 트레이 위에 놓인 선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1344" height="756" loading="lazy">
+          <figcaption><b>Fine Jewelry Charms</b><span>Sunburst · Padlock &amp; Key · Hoop · Roman Bar</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="her-facts">
+        <article class="her-fact reveal">
+          <span class="rn">Ⅰ</span>
+          <h3>대리석 조각상</h3>
+          <p>황제는 제미라를 위해 이탈리아 대리석으로 실물 크기의 조각상을 깎게 했습니다.</p>
+        </article>
+        <article class="her-fact reveal d1">
+          <span class="rn">Ⅱ</span>
+          <h3>차르스코예 셀로의 피라미드</h3>
+          <p>제미라가 잠들자 황실 영지에 피라미드 묘지를 세워 영원히 기렸습니다.</p>
+        </article>
+        <article class="her-fact reveal d2">
+          <span class="rn">Ⅲ</span>
+          <h3>황실의 지위</h3>
+          <p>제미라는 국사를 논하는 자리에 동석한 황실의 일원이었습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 CRAFT ============ -->
+  <section class="sec craft" id="craft">
+    <div class="wrap">
+      <div class="craft-head">
+        <div>
+          <p class="kicker reveal">03 — Craft &amp; Safety</p>
+          <h2 class="h2 reveal">반려견의 목에 닿는 금속은,<br>타협하지 않습니다.</h2>
+        </div>
+        <p class="lead reveal d1">모든 제품은 아젠티움 935 실버로 1:1 주문제작됩니다. 매일 목에 닿는 주얼리이기에 안전과 내구성의 기준을 먼저 세웠습니다.</p>
+      </div>
+
+      <div class="craft-grid">
+        <article class="craft-card reveal">
+          <span class="no">01</span>
+          <h3>아젠티움 935 실버</h3><span class="en">Argentium 935 Silver</span>
+          <p>은 93.5%에 게르마늄을 더한 차세대 실버. 도금층이 없어 벗겨질 염려가 없고, 가장 밝은 화이트 톤을 오래 유지합니다.</p>
+        </article>
+        <article class="craft-card reveal d1">
+          <span class="no">02</span>
+          <h3>푸시 게이트 O링</h3><span class="en">100% Compatible</span>
+          <p>스프링이 내장된 원터치 잠금. 세 가지 베이스 모두 같은 O링 규격으로 100% 호환됩니다.</p>
+        </article>
+        <article class="craft-card reveal d2">
+          <span class="no">03</span>
+          <h3>자석 브레이크어웨이</h3><span class="en">Cat Safety Release</span>
+          <p>고양이 슬림 코드 전용. 목에 걸리면 엔드캡과 O링 사이의 자석이 스스로 분리됩니다.</p>
+        </article>
+        <article class="craft-card reveal">
+          <span class="no">04</span>
+          <h3>1·2·3단 고정 규격</h3><span class="en">Layered Length Standard</span>
+          <p>2단(+1.2cm)과 3단(+2.4cm) 길이를 규격화해, 어떤 조합을 얹어도 세 줄이 서로 겹치지 않고 층을 이룹니다.</p>
+        </article>
+        <article class="craft-card reveal d1">
+          <span class="no">05</span>
+          <h3>베젤 일체형 시그니처 참 13종</h3><span class="en">Signature Charms</span>
+          <p>스톤을 감싸는 베젤 일체형 세팅으로 흔들리거나 빠지지 않으며, O링 하나에 최대 두 개를 답니다.</p>
+        </article>
+        <article class="craft-card reveal d2">
+          <span class="no">06</span>
+          <h3>12개월 탄생석 · 네임 각인</h3><span class="en">Birthstone &amp; Engraving</span>
+          <p>1월 가넷부터 12월 탄자나이트까지. 오벌 네임택에는 반려견의 이름을 한글·영문 최대 10자로 새깁니다.</p>
+        </article>
+        <article class="craft-card reveal">
+          <span class="no">07</span>
+          <h3>스톤 기준</h3><span class="en">Stone Standard</span>
+          <p>작은 멜레 세팅(2·3단 파베 줄, 조각 하트, 선버스트 코인, 미니 자물쇠·열쇠, 파베 열쇠, 진주 드롭)은 <b>랩그로운 다이아몬드(D–F / VS2+)</b>. 큰 팬시컷·메인 스톤(하트 컷, 뼈다귀, 별, 3단 솔리테어 펜던트 체인)은 <b>하이 퀄리티 모이사나이트</b>가 기본이며, <b>랩그로운 다이아몬드 업그레이드 주문제작</b>이 가능합니다. 유색 탄생석은 천연·랩 컬러젬.</p>
+        </article>
+        <article class="craft-card reveal d1">
+          <span class="no">08</span>
+          <h3>전 파츠 홀마크 각인</h3><span class="en">ZÉMIRA · 935 Hallmark</span>
+          <p>모든 파츠에 브랜드와 순도 각인이 들어갑니다. 넓은 가죽 엔드캡 겉면 <b>ZÉMIRA</b>, 슬림 엔드캡·O링 안쪽 <b>Z · 935</b>, 시그니처 참 13종과 솔리테어 펜던트 뒷면 <b>ZÉMIRA · 935</b> 레이저 각인.</p>
+        </article>
+      </div>
+
+      <div class="craft-note reveal">
+        <b>Safety First</b>
+        <span>뾰족한 형태나 목에 걸림 위험이 있는 디자인은 라인업에서 제외했습니다. 모든 참은 둥근 마감과 베젤 세팅을 원칙으로 합니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 LOOKBOOK (paper/white) ============ -->
+  <section class="sec paper lookbook" id="lookbook">
+    <div class="wrap">
+      <div class="lb-head">
+        <div>
+          <p class="kicker reveal">04 — Collection Lookbook</p>
+          <h2 class="h2 reveal">화보로 미리 보는<br><em>The Imperial Lookbook.</em></h2>
+          <p class="lead reveal d1">실제 아이의 이름과 탄생석, 취향에 맞춰 완성된 조합들. 이미지를 눌러 크게 감상하세요.</p>
+        </div>
+        <a class="more reveal d2" href="atelier.html">내 조합으로 만들기 <span class="arr">→</span></a>
+      </div>
+
+      <div class="lb-grid">
+        <figure class="lb-item port reveal">
+          <button type="button" class="lb-shot port" data-lb="0" aria-label="화보 크게 보기: 황실 살롱의 끈끈이">
+            <img src="assets/cat-imperial-salon.jpg" alt="18세기 황실 주얼리 살롱 배경에서 베이비 핑크 슬림 코드와 한글 '끈끈이' 네임택, 조각 하트, 사파이어, 진주 줄을 찬 치즈태비 고양이" width="895" height="1120" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 01 — Imperial Salon · Cat</span>
+            <h3>끈끈이의 네임택</h3>
+            <p>베이비 핑크 슬림 코드 · 한글 각인 ‘끈끈이’ · 조각 하트 · 9월 블루 사파이어 · 2단 천연 담수 진주 줄.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-item port reveal d1">
+          <button type="button" class="lb-shot port" data-lb="1" aria-label="화보 크게 보기: 황실 살롱의 이탈리안 그레이하운드">
+            <img src="assets/dog-imperial-salon.jpg" alt="18세기 황실 주얼리 살롱 배경에서 블랙 가죽 칼라와 3줄 레이어드 주얼리를 찬 이탈리안 그레이하운드" width="864" height="1152" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 02 — Imperial Salon · Hound</span>
+            <h3>제미라의 후예</h3>
+            <p>블랙 가죽 칼라 · 1단 실버 커브 체인 · 2단 천연 담수 진주 줄 · 3단 스테이션 파베 줄 · 황실 크레스트 코인 · 사파이어.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-item port reveal d2">
+          <button type="button" class="lb-shot port" data-lb="2" aria-label="화보 크게 보기: 딥 포레스트 그린 코드 COCO 네임택">
+            <img src="assets/cat-coco-forest-green.jpg" alt="딥 포레스트 그린 슬림 가죽 코드에 영문 'COCO' 네임택, 조각 하트, 사파이어, 진주 줄을 찬 치즈태비 고양이" width="820" height="1026" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 03 — Deep Forest Code</span>
+            <h3>COCO의 네임택</h3>
+            <p>딥 포레스트 그린 슬림 코드 · 로만 세리프 각인 ‘COCO’ · 조각 하트 · 9월 블루 사파이어 · 2단 천연 담수 진주 줄.</p>
+          </figcaption>
+        </figure>
+
+        <div class="lb-item text lb-text-card reveal">
+          <div class="lb-text-in">
+            <p class="qm"><small>ZÉMIRA Atelier</small>“세 벌의 옷을 한 번에 입는 대신, 한 벌의 주얼리를 매일 다르게.”</p>
+          </div>
+          <p>베이스·줄·참·탄생석·각인까지, <b>3D 아틀리에</b>에서 조합하면 실물 화보 위에서 바로 바뀝니다.</p>
+        </div>
+
+        <figure class="lb-item w7 reveal">
+          <button type="button" class="lb-shot wide" data-lb="3" aria-label="화보 크게 보기: 베젤 일체형 5종 참 컬렉션">
+            <img src="assets/bezel-collection-5.jpg" alt="버건디 벨벳 트레이 위 베젤 일체형 참 다섯 개: 하트 컷, 뼈다귀, 별, 원형 탄생석, COCO 오벌 네임택" width="1344" height="756" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 04 — Bezel Collection</span>
+            <h3>베젤 일체형 시그니처 참 5종</h3>
+            <p>하트 컷 · 뼈다귀 · 별 · 원형 탄생석 · 오벌 네임택.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-item w5 reveal d1">
+          <button type="button" class="lb-shot sq" data-lb="4" aria-label="화보 크게 보기: 시그니처 참 4종 세트">
+            <img src="assets/signature-charms-4.jpg" alt="황실 크레스트 코인, 사파이어 베젤, 파베 뼈다귀, 천연 담수 진주 드롭 참 네 개" width="1152" height="864" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 05 — Signature Charms</span>
+            <h3>황실의 네 가지 상징</h3>
+            <p>황실 크레스트 코인 · 사파이어 베젤 · 파베 뼈다귀 · 천연 담수 진주 드롭.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-item w7 reveal">
+          <button type="button" class="lb-shot wide" data-lb="5" aria-label="화보 크게 보기: 파인 주얼리 참 4종 세트">
+            <img src="assets/fine-jewelry-charms-4.jpg" alt="선버스트 코인, 자물쇠와 열쇠, 스톤 후프, 로만 바 참" width="1344" height="756" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 06 — Fine Jewelry Charms</span>
+            <h3>선버스트 · 자물쇠 &amp; 열쇠</h3>
+            <p>방사형 음각 라인의 선버스트 코인과 파베 라인 자물쇠·열쇠, 스톤 후프, 로만 바.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-item w5 reveal d1">
+          <button type="button" class="lb-shot wide" data-lb="6" aria-label="화보 크게 보기: 블랙 가죽 칼라 3줄 레이어드">
+            <img src="assets/hero-black-leather.jpg" alt="블랙 가죽 칼라에 실버 커브 체인, 천연 담수 진주 줄, 스테이션 파베 줄 3줄 레이어드와 황실 크레스트 코인, 사파이어 참" width="1344" height="756" loading="lazy">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption class="lb-cap">
+            <span class="no">No. 07 — The Atelier Composition</span>
+            <h3>블랙 가죽 칼라 · 3줄 레이어드</h3>
+            <p>1단 실버 커브 체인 · 2단 천연 담수 진주 줄 · 3단 스테이션 파베 줄 · 황실 크레스트 코인 · 사파이어. <a class="lb-link" href="atelier.html">이 조합 그대로 커스텀하기 →</a></p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 ARCHITECTURE (ivory) ============ -->
+  <section class="sec architecture" id="architecture">
+    <div class="wrap">
+      <p class="kicker reveal">05 — The Architecture</p>
+      <h2 class="h2 reveal">베이스 3종, 그리고<br>한 벌의 레이어.</h2>
+      <p class="lead reveal d1">같은 O링, 같은 참. 베이스만 바꾸면 고양이의 슬림 코드가 강아지의 넓은 칼라가 되고, 산책용 실버 체인이 됩니다.</p>
+
+      <div class="arch-grid">
+        <article class="base-card reveal">
+          <figure class="bc-img"><img src="assets/arch-base-cord.jpg" alt="베이비 핑크 고양이 슬림 코드와 실버 O링" width="1344" height="756" loading="lazy"></figure>
+          <div class="bc-body">
+            <span class="tag">Base 01 — Cat</span>
+            <h3>고양이 슬림 코드</h3>
+            <p>1.8mm 나파 가죽에 자석 브레이크어웨이를 더한 초슬림 코드.</p>
+            <div class="dots" aria-label="컬러: 베이비 핑크, 딥 포레스트 그린, 에토프 베이지, 블랙">
+              <i style="background:#F2C6CE" title="베이비 핑크"></i><i style="background:#1B4D3E" title="딥 포레스트 그린"></i><i style="background:#B8A898" title="에토프 베이지"></i><i style="background:#1E1E22" title="블랙"></i>
+            </div>
+            <div class="pr"><span>기본 세트 포함 · 4컬러</span><b>199,000원~</b></div>
+          </div>
+        </article>
+        <article class="base-card reveal d1">
+          <figure class="bc-img"><img src="assets/arch-base-leather-black.jpg" alt="블랙 넓은 가죽 칼라와 실버 엔드캡·리벳·O링" width="1344" height="756" loading="lazy"></figure>
+          <div class="bc-body">
+            <span class="tag">Base 02 — Dog</span>
+            <h3>강아지 넓은 가죽 칼라</h3>
+            <p>천연 가죽 4컬러에 실버 엔드캡과 리벳을 더한 넓은 칼라.</p>
+            <div class="dots" aria-label="컬러: 베이비 핑크, 딥 포레스트 그린, 에토프 베이지, 블랙">
+              <i style="background:#F2C6CE" title="베이비 핑크"></i><i style="background:#1B4D3E" title="딥 포레스트 그린"></i><i style="background:#B8A898" title="에토프 베이지"></i><i style="background:#1E1E22" title="블랙"></i>
+            </div>
+            <div class="pr"><span>베이스 업그레이드</span><b>+65,000원</b></div>
+          </div>
+        </article>
+        <article class="base-card reveal d2">
+          <figure class="bc-img"><img src="assets/arch-base-chain-silver.jpg" alt="아젠티움 935 실버 넥 체인과 O링" width="1344" height="756" loading="lazy"></figure>
+          <div class="bc-body">
+            <span class="tag">Base 03 — Chain</span>
+            <h3>풀 실버 체인</h3>
+            <p>아젠티움 935 실버로 만든 넥 체인. 1단 커브 체인과 같은 굵기의 슬림 커브 링크로 목 뒤를 감쌉니다. 펫용 S·M·L(20~35cm) 또는 보호자용 42·45·50cm 길이 선택.</p>
+            <div class="dots" aria-label="아젠티움 935 실버">
+              <i style="background:radial-gradient(circle at 34% 30%,#ffffff,#cfd3da 55%,#8d929c)"></i>
+            </div>
+            <div class="pr"><span>펫용 S·M·L +45,000 · 보호자용 42·45·50cm +75,000</span><b>+45,000원~</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="layer-table reveal">
+        <div class="layer-row">
+          <div class="layer-k"><b>1단</b><span>가장 짧은 길이 · 고정</span></div>
+          <div class="layer-v"><span class="pill fixed">실버 커브 체인 <small>기본 고정</small> <b>포함</b></span></div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-k"><b>2단</b><span>중간 길이 · +1.2cm</span></div>
+          <div class="layer-v">
+            <span class="pill">천연 담수 진주 줄 <small>촘촘한 진주 한 줄</small> <b>+30,000</b></span>
+            <span class="pill">스테이션 파베 줄 <small>얇은 체인 + 간격 베젤 스톤</small> <b>+45,000</b></span>
+            <span class="pill">풀 파베 줄 <small>랩그로운 다이아몬드 풀 세팅</small> <b>+40,000</b></span>
+            <span class="pill">세컨드 실버 체인 <small>실버 커브 체인 한 줄 더</small> <b>+15,000</b></span>
+          </div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-k"><b>3단</b><span>긴 길이 · +2.4cm</span></div>
+          <div class="layer-v">
+            <span class="pill">스테이션 파베 줄 <small>진주 제외</small> <b>+45,000</b></span>
+            <span class="pill">풀 파베 줄 <small>랩그로운 다이아몬드 풀 세팅</small> <b>+40,000</b></span>
+            <span class="pill">세컨드 실버 체인 <small>실버 커브 체인 한 줄 더</small> <b>+15,000</b></span>
+            <span class="pill">솔리테어 펜던트 체인 <small>슬림 각체인 + 중앙 펜던트 1알 · 모이사나이트</small> <b>+40,000</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-band reveal">
+        <div><span>Starter</span><b>199,000원</b><small>고양이 슬림 코드 · O링 2개 · 1단 실버 커브 체인 · 참 조합</small></div>
+        <div><span>Full Custom</span><b>539,000원</b><small>넓은 가죽 칼라 · 3줄 레이어드 · 참 4종 기준 예상가</small></div>
+        <div><span>Atelier</span><b>5~7영업일</b><small>1:1 주문제작 · 실물 제작 전 디자인 컨펌</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ATELIER (deep wine band) ============ -->
+  <section class="sec dark atelier" id="atelier">
+    <div class="wrap">
+      <div class="at-grid">
+        <div>
+          <p class="kicker reveal">06 — Custom Atelier</p>
+          <h2 class="h2 reveal">당신의 손끝에서<br>완성되는 <em>한 벌.</em></h2>
+          <p class="lead reveal d1">베이스와 컬러, 1·2·3단 줄, 참과 탄생석, 각인까지. 세 단계로 고르면 총 예상 금액과 주문서가 실시간으로 정리됩니다.</p>
+
+          <div class="at-steps reveal d1">
+            <div class="at-step"><b>01</b><span>베이스 선택<small>고양이 슬림 코드 · 강아지 넓은 가죽 칼라 · 풀 실버 체인</small></span></div>
+            <div class="at-step"><b>02</b><span>가운데 앞트임 줄<small>1단 고정 · 2단(+1.2cm) · 3단(+2.4cm) 고정 규격</small></span></div>
+            <div class="at-step"><b>03</b><span>파츠(참) &amp; 각인<small>시그니처 참 13종 · 12개월 탄생석 · 한글·영문 네임 각인</small></span></div>
+          </div>
+
+          <div class="at-actions reveal d2">
+            <a class="btn btn-line" href="atelier.html">3D 아틀리에 커스텀하기 <span class="arr">→</span></a>
+            <a class="more on-dark" href="atelier.html">아틀리에 열기 <span class="arr">→</span></a>
+          </div>
+
+          <p class="at-note reveal d2"><b>솔직하게 안내드립니다.</b> 지금 화면은 실제 스튜디오 화보를 레이어로 합성한 <b>실사 스튜디오 모드(2D)</b>입니다. 런칭 시에는 공방의 실제 CAD(.glb)를 적용한 실사 3D 뷰어와 AI 가상 피팅으로 전환됩니다.</p>
+        </div>
+        <figure class="at-fig reveal d1">
+          <span class="badge">Real Studio · 2D</span>
+          <img src="assets/atelier-preview.jpg" alt="ZÉMIRA 아틀리에 실사 스튜디오 모드 미리보기 — 버건디 벨벳 위 실버 O링과 진주·스테이션 파베 3줄 레이어드" width="1200" height="675" loading="lazy">
+          <figcaption><b>ZÉMIRA Atelier · Real Studio Mode</b><span>실사 화보 레이어 합성</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL (paper/white) ============ -->
+  <section class="sec journal" id="journal">
+    <div class="wrap">
+      <p class="kicker reveal">Journal</p>
+      <h2 class="h2 reveal">Maison Journal</h2>
+      <div class="jr-list reveal d1">
+        <article class="jr-item">
+          <time datetime="2026-12-26">2026.12.26</time>
+          <div>
+            <h3>ZÉMIRA 런칭 데모 공개</h3>
+            <p>브랜드 스토리와 컬렉션 룩북, 실사 스튜디오 아틀리에를 담은 런칭 전 데모 사이트를 공개합니다.</p>
+          </div>
+        </article>
+        <article class="jr-item">
+          <time datetime="2026-12-26">2026.12.26</time>
+          <div>
+            <h3>실사 스튜디오 아틀리에</h3>
+            <p>실제 스튜디오 화보를 레이어로 합성해, 옵션을 바꾸면 화보 위의 조합이 실시간으로 다시 그려집니다.</p>
+          </div>
+        </article>
+        <article class="jr-item">
+          <time datetime="2026-12-26">2026.12.26</time>
+          <div>
+            <h3>아젠티움 935 실버 컬렉션 노트</h3>
+            <p>도금 없는 화이트 톤. 은 93.5%와 게르마늄의 합금으로 매일 목에 닿는 주얼리의 기준을 세웁니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ (paper/white) ============ -->
+  <section class="sec paper faq" id="faq">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div>
+          <p class="kicker reveal">Questions</p>
+          <h2 class="h2 reveal">주문 전에<br>많이 묻는 것들.</h2>
+        </div>
+        <div class="faq-list reveal d1">
+          <details open>
+            <summary>소재는 무엇인가요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>모든 제품은 <b>아젠티움 935 실버</b>(은 93.5% + 게르마늄)로 1:1 주문제작됩니다. 도금이 없어 벗겨질 염려가 없습니다. 스톤은 작은 멜레 세팅(2·3단 파베 줄, 조각 하트, 선버스트 코인, 미니 자물쇠·열쇠, 파베 열쇠, 진주 드롭)에 <b>랩그로운 다이아몬드(D–F / VS2+)</b>, 큰 팬시컷·메인 스톤(하트 컷, 뼈다귀, 별, 3단 솔리테어 펜던트 체인)에 <b>하이 퀄리티 모이사나이트</b>가 기본이며 <b>랩그로운 다이아몬드 업그레이드 주문제작</b>이 가능합니다. 유색 탄생석은 천연·랩 컬러젬입니다. 모든 파츠에 <b>ZÉMIRA · 935 홀마크</b>를 새깁니다 — 넓은 가죽 엔드캡 겉면 ZÉMIRA, 슬림 엔드캡·O링 안쪽 Z · 935, 시그니처 참·솔리테어 펜던트 뒷면 ZÉMIRA · 935. 스톤 등급·사이즈·체인 길이에 따라 최종 견적이 달라질 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>강아지·고양이 모두 착용할 수 있나요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>네. 고양이 슬림 코드, 강아지 넓은 가죽 칼라, 풀 실버 체인 모두 <b>같은 푸시 게이트 O링 규격</b>으로 100% 호환되어, 앞장식과 참을 그대로 옮겨 쓸 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>목에 걸리면 위험하지 않나요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>고양이 슬림 코드에는 <b>자석 브레이크어웨이</b>가 적용되어 목에 걸리면 자석이 스스로 분리됩니다. 참은 둥근 마감과 베젤 일체형 세팅을 원칙으로 하며, 뾰족하거나 걸림 위험이 있는 디자인은 라인업에서 제외했습니다.</p>
+          </details>
+          <details>
+            <summary>네임택 각인은 어떻게 되나요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>오벌 네임택에 <b>한글·영문 최대 10자</b>까지 새길 수 있습니다. 서체는 산세리프와 로만 세리프 중 선택하며, 탄생석 1알이 함께 세팅됩니다.</p>
+          </details>
+          <details>
+            <summary>제작 기간과 가격은요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>기본 세트는 <b>199,000원</b>부터 시작하며, 풀 커스텀은 약 <b>539,000원</b> 수준입니다. 1:1 주문제작으로 예상 제작 납기 <b>5~7영업일</b>이며, 실물 제작 전에 디자인을 컨펌합니다. 현재 가격은 런칭 전 프로토타입 예상가입니다.</p>
+          </details>
+          <details>
+            <summary>지금 바로 주문할 수 있나요? <span class="ic" aria-hidden="true"></span></summary>
+            <p>이 페이지는 런칭 전 <b>브랜드 데모 사이트</b>입니다. 3D 아틀리에에서 조합을 완성하고 주문서를 확인·복사해 볼 수 있지만, 실제 주문과 결제는 런칭 후 오픈됩니다.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="fl">ZÉMIRA<small>1770</small></div>
+        <p>1770년 예카테리나 대제와 반려견 제미라의 황실 스토리에서 태어난 하이엔드 펫 주얼리 하우스. 아젠티움 935 실버, 1:1 주문제작.</p>
+        <div class="tag">The Imperial Devotion — 가장 완벽한 결속.</div>
+        <form class="news" id="newsForm" novalidate>
+          <label for="newsEmail">Newsletter</label>
+          <div class="news-row">
+            <input type="email" id="newsEmail" name="email" placeholder="이메일 주소" autocomplete="email">
+            <button type="submit">구독 <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#signature">Signature &amp; Birthstone</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#craft">Craft &amp; Safety</a>
+        <a href="#lookbook">Lookbook</a>
+      </div>
+      <div class="foot-col">
+        <h4>Maison</h4>
+        <a href="#architecture">Base &amp; Layers</a>
+        <a href="#journal">Maison Journal</a>
+        <a href="atelier.html">Custom Atelier</a>
+      </div>
+      <div class="foot-col">
+        <h4>Service</h4>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#atelier">1:1 주문제작 안내</a>
+        <a href="#architecture">제작 납기 5~7영업일</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p><b>본 페이지는 런칭 전 브랜드 데모 사이트입니다.</b> 표시된 가격은 아젠티움 935 실버 · 멜레 세팅 랩그로운 다이아몬드(D–F / VS2+) · 메인 스톤 하이 퀄리티 모이사나이트(랩그로운 다이아몬드 업그레이드 가능) · 천연·랩 컬러젬 탄생석 기준의 프로토타입 예상가이며, 옵션·사양·디자인은 실제 제작 과정에서 조정될 수 있습니다. 현재 온라인 주문과 결제는 제공되지 않습니다.</p>
+      <span class="demo-chip">Launch Demo · v0.3</span>
+      <p>© 2026 ZÉMIRA. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="화보 크게 보기" aria-hidden="true">
+  <button type="button" class="lb-x" id="lbX" aria-label="닫기">✕</button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="이전 화보">‹</button>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="다음 화보">›</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><b id="lbNo"></b><span id="lbTitle"></span><small id="lbDesc"></small></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+'use strict';
+var doc=document, body=doc.body;
+
+/* header scrolled state */
+var head=doc.getElementById('siteHead');
+function onScroll(){ head.classList.toggle('scrolled', window.scrollY>24); }
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* mobile menu */
+var menuBtn=doc.getElementById('menuBtn'), mnav=doc.getElementById('mnav');
+function setMenu(open){
+  body.classList.toggle('menu-open', open);
+  mnav.classList.toggle('open', open);
+  mnav.setAttribute('aria-hidden', open?'false':'true');
+  menuBtn.setAttribute('aria-expanded', open?'true':'false');
+  menuBtn.setAttribute('aria-label', open?'메뉴 닫기':'메뉴 열기');
+  body.style.overflow = open ? 'hidden' : '';
+}
+menuBtn.addEventListener('click', function(){ setMenu(!mnav.classList.contains('open')); });
+var mlinks=mnav.querySelectorAll('a'); for(var i=0;i<mlinks.length;i++) mlinks[i].addEventListener('click', function(){ setMenu(false); });
+doc.addEventListener('keydown', function(e){ if(e.key==='Escape'){ if(mnav.classList.contains('open')) setMenu(false); } });
+
+/* reveal on scroll */
+var revs=doc.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){ if(entries[i].isIntersecting){ entries[i].target.classList.add('in'); io.unobserve(entries[i].target); } }
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  for(var r=0;r<revs.length;r++) io.observe(revs[r]);
+} else { for(var k=0;k<revs.length;k++) revs[k].classList.add('in'); }
+
+/* lightbox */
+var shots=doc.querySelectorAll('[data-lb]');
+var items=[];
+for(var s=0;s<shots.length;s++){
+  var btn=shots[s], fig=btn.parentNode, img=btn.querySelector('img'), cap=fig.querySelector('.lb-cap');
+  items.push({src:img.getAttribute('src'), alt:img.getAttribute('alt'), no:cap.querySelector('.no').textContent, title:cap.querySelector('h3').textContent, desc:cap.querySelector('p').textContent});
+  (function(idx){ btn.addEventListener('click', function(){ openLb(idx); }); })(s);
+}
+var lb=doc.getElementById('lb'), lbImg=doc.getElementById('lbImg'), lbNo=doc.getElementById('lbNo'), lbTitle=doc.getElementById('lbTitle'), lbDesc=doc.getElementById('lbDesc');
+var cur=0;
+function showLb(i){
+  cur=(i+items.length)%items.length;
+  var it=items[cur];
+  lbImg.src=it.src; lbImg.alt=it.alt;
+  lbNo.textContent=it.no; lbTitle.textContent=it.title; lbDesc.textContent=it.desc;
+}
+function openLb(i){ showLb(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); body.style.overflow='hidden'; doc.getElementById('lbX').focus(); }
+function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); body.style.overflow=''; }
+doc.getElementById('lbX').addEventListener('click', closeLb);
+doc.getElementById('lbPrev').addEventListener('click', function(){ showLb(cur-1); });
+doc.getElementById('lbNext').addEventListener('click', function(){ showLb(cur+1); });
+lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+doc.addEventListener('keydown', function(e){
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  else if(e.key==='ArrowLeft') showLb(cur-1);
+  else if(e.key==='ArrowRight') showLb(cur+1);
+});
+
+/* signature charms carousel — 13 charms, horizontal slide */
+(function(){
+  var rail=doc.getElementById('sigRail');
+  if(!rail) return;
+  var prev=doc.getElementById('sigPrev'), next=doc.getElementById('sigNext');
+  var curEl=doc.getElementById('sigCur'), bar=doc.getElementById('sigBar');
+  var tiles=rail.querySelectorAll('.sig-tile:not([hidden])');
+  var totEl=doc.getElementById('sigTot');
+  if(totEl) totEl.textContent=pad2(tiles.length);
+  function stepPx(){
+    if(tiles.length<2) return (tiles[0] && tiles[0].getBoundingClientRect().width)||1;
+    var a=tiles[0].getBoundingClientRect(), b=tiles[1].getBoundingClientRect();
+    return (b.left-a.left)||a.width||1;
+  }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function maxScroll(){ return Math.max(0, rail.scrollWidth-rail.clientWidth); }
+  function indexAt(){ return Math.max(0, Math.min(tiles.length-1, Math.round(rail.scrollLeft/stepPx()))); }
+  function perView(){ return Math.max(1, Math.round(rail.clientWidth/stepPx())); }
+  function sync(){
+    var mx=maxScroll(), i=indexAt();
+    if(curEl) curEl.textContent=pad2(i+1);
+    if(prev) prev.disabled=rail.scrollLeft<=1;
+    if(next) next.disabled=rail.scrollLeft>=mx-1;
+    if(bar){
+      var frac=rail.scrollWidth>0 ? Math.min(1, rail.clientWidth/rail.scrollWidth) : 1;
+      var p=mx>0 ? Math.max(0, Math.min(1, rail.scrollLeft/mx)) : 0;
+      bar.style.width=(frac*100).toFixed(2)+'%';
+      bar.style.left=(p*(1-frac)*100).toFixed(2)+'%';
+    }
+  }
+  function go(dir){
+    var step=stepPx(), mx=maxScroll(), i=indexAt(), v=perView();
+    var target = dir>0 ? Math.min(mx, (i+v)*step) : Math.max(0, (i-v)*step);
+    if(rail.scrollTo){ rail.scrollTo({left:target, top:0, behavior:'smooth'}); } else { rail.scrollLeft=target; }
+  }
+  var raf=null;
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=null; sync(); }); }
+  rail.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  if(prev) prev.addEventListener('click', function(){ go(-1); });
+  if(next) next.addEventListener('click', function(){ go(1); });
+  rail.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(1); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); }
+  });
+  if('ResizeObserver' in window){ new ResizeObserver(onScroll).observe(rail); }
+  sync();
+})();
+
+/* newsletter (demo notice only) */
+var newsForm=doc.getElementById('newsForm'), newsMsg=doc.getElementById('newsMsg'), newsEmail=doc.getElementById('newsEmail');
+if(newsForm){
+  newsForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v=(newsEmail.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ newsMsg.textContent='이메일 주소를 확인해 주세요.'; return; }
+    newsMsg.textContent='런칭 전 데모입니다. 뉴스레터 구독은 런칭 후 오픈됩니다.';
+    newsEmail.value='';
+  });
+}
+})();
+</script>
+</body>
+</html>
